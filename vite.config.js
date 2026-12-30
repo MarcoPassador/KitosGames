@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import { RUTAS_CATEGORIAS } from "./src/datos/plataformas.js";
 
 const juegos = JSON.parse(readFileSync("src/datos/juegos.json", "utf8"));
@@ -39,4 +39,5 @@ const paginas = () => {
 export default defineConfig({
   base: "/KitosGames/",
   plugins: [react(), paginas()],
+  test: { include: ["src/**/*.test.js"] },
 });
