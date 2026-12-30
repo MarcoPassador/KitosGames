@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { dibujo } from "../juego/dibujos";
+import { dibujo } from "../juego/pintor";
 
 const Dibujo = ({ nombre }) => {
   const lienzo = useRef(null);

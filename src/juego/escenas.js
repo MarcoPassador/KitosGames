@@ -1,4 +1,4 @@
-import { apoyar } from "./dibujos";
+import { apoyar } from "./pintor";
 
 const ESCENAS = {
   bosque: { piso: "#5f9a4b", manchas: ["#6fae58", "#528a41"], fondo: "#2c5a30", decorado: ["arbol"] },

@@ -1536,6 +1536,10 @@ a.boton-agregado:hover {
         height: 84px;
     }
 
+    .escena_opciones-1 {
+        margin-block: -12px;
+    }
+
     .escena_opciones-1 .opcion {
         gap: 108px;
     }
