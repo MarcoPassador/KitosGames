@@ -17,6 +17,15 @@ El diseño no cambia en esta etapa.
 ## Etapa 2: código
 Componentes ordenados, carrito que se conserva al recargar, y avisos de carga y de error.
 
+- **Orden:** `paginas` tiene una pantalla por dirección, `componentes` las piezas compartidas y `contextos` los juegos y el carrito.
+- **Juegos:** se piden una sola vez al entrar. Las categorías, las fichas y el carrito usan esa misma lista.
+- **Carga y error:** mientras llegan, lo dice. Si fallan o tardan más de 10 segundos, avisa y ofrece reintentar sin recargar la página.
+- **Sin resultados:** una categoría vacía, un juego que no existe y un carrito vacío lo dicen y ofrecen volver a Inicio.
+- **Carrito:** se conserva al recargar y se comparte entre pestañas. Guarda solo juego y cantidad; nombre, precio y stock salen siempre del catálogo. Lo que ya no existe no se muestra, y la cantidad nunca supera el stock.
+- **Compra:** mientras se envía, el botón queda bloqueado. Si falla, avisa y conserva el carrito y los datos. Una orden que falló no se envía sola más tarde.
+
+El diseño general no cambia en esta etapa.
+
 ## Etapa 3: diseño
 Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 
