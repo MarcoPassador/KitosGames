@@ -29,7 +29,7 @@ El diseño general no cambia en esta etapa.
 ## Etapa 3: diseño
 Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 
-- **Identidad:** la máquina arcade del logo, con su palanca y sus botones. Rojo del logo, crema de tablero y verde petróleo de pantalla. Righteous en títulos y Yantramanav en textos, las dos del proyecto original.
+- **Identidad:** la máquina arcade del logo, con su palanca y sus botones. Rojo del logo, crema de tablero y verde petróleo de pantalla. Saira en títulos y textos: formas algo cuadradas, cercanas a los videojuegos, pero sobria. Reemplaza a Righteous y Yantramanav, las del proyecto original.
 - **Logo:** el mismo dibujo, redibujado como vector para que se vea nítido.
 - **Portada:** una máquina con marquesina, pantalla y tablero. La pantalla muestra un juego del catálogo, la palanca pasa al anterior o al siguiente y los botones llevan a cada plataforma. Nada cambia solo.
 - **Tarjeta:** portada, nombre, plataforma, precio y "Agregar", que suma una unidad. La portada y el nombre llevan a la ficha.
@@ -43,13 +43,28 @@ Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 ## Etapa 4: catálogo
 Más juegos, varias plataformas por juego, descripciones y portadas parejas y livianas.
 
-- **Juegos:** 16, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
+- **Juegos:** 40, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
+- **Plataformas:** PC, PS5, PS4, Xbox Series X|S, Xbox One, Switch 2 y Switch. El menú las agrupa en PC, PlayStation, Xbox y Nintendo; el filtro permite elegir la marca o una consola.
+- **Géneros:** un filtro más, junto a los de plataforma, precio y orden.
 - **Descripciones:** propias, cortas y en el tono del sitio.
 - **Portadas:** todas de 600 x 900, en WebP y en dos tamaños, servidas desde el sitio.
 - **Direcciones:** las fichas llevan el nombre del juego, como `/detalle/elden-ring`.
 - **Otros juegos:** en la ficha aparecen primero los del mismo género.
 - **Firebase:** el catálogo nuevo va en una colección propia, `catalogo`. La colección `juegos` no se modifica, porque la usa la versión 1.0.
 - **Respaldo:** si Firebase no responde en 6 segundos o el catálogo está vacío, se usa la copia local. El aviso de error aparece solo si tampoco se puede leer la copia.
+
+### Recomendador: ¿Qué juego hoy?
+Una máquina arcade recomienda un juego a partir de cinco preguntas. Es opcional.
+
+- **Inicio:** en lugar de la máquina, un banner fijo con la invitación y el botón "Empezar a jugar". Reemplaza a la portada de la etapa 3.
+- **Máquina:** tiene su propia página, `/jugar`.
+- **Controles:** la palanca mueve la marca entre las opciones y el botón rojo elige, igual en todas las preguntas. También se puede tocar la opción, o usar las flechas del teclado y Enter. Los otros dos botones vuelven una pregunta y reinician.
+- **Preguntas:** plataforma, desafío, duración, ritmo y mundo.
+- **Cálculo:** cada juego tiene un valor de -2 a 2 en los cuatro gustos. Gana el que coincide con más respuestas; si empatan, el que las cumple con más fuerza.
+- **Qué puede salir:** solo juegos con stock que funcionen en la plataforma elegida. PS5, Xbox Series y Switch 2 incluyen los de la consola anterior, y el resultado lo aclara.
+- **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad y cuántos son. Se pasa de uno a otro con la palanca.
+- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=ps4-desafio-corta-accion-fantasia`. Sirve para compartir el resultado, y el botón atrás del navegador vuelve una pregunta.
+- **Datos:** no usa servicios externos ni guarda nada de quien juega.
 
 ## Etapa 5: carrito y compra
 Cantidades, validación clara y una sola orden por compra. La orden no guarda datos personales.

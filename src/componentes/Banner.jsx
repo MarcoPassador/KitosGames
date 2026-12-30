@@ -1,0 +1,28 @@
+import { Link } from "react-router";
+import { useJuegos } from "../contextos/JuegosContext";
+import Portada from "./Portada";
+
+const Banner = () => {
+  const { juegos } = useJuegos();
+
+  return (
+    <section className="banner">
+      <div className="banner_datos">
+        <h1 className="banner_titulo">Elegí tu próxima partida</h1>
+        <p className="banner_texto">
+          ¿No sabés cuál? Respondé cinco preguntas y la máquina te recomienda un juego.
+        </p>
+        <Link className="boton" to="/jugar">
+          Empezar a jugar
+        </Link>
+      </div>
+      <div className="banner_portadas">
+        {juegos.slice(8, 13).map((juego) => (
+          <Portada key={juego.id} juego={juego} tamanos="170px" />
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default Banner;

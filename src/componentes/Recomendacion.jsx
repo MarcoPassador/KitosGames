@@ -1,0 +1,83 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import { buscarPlataforma } from "../datos/plataformas";
+import { PREGUNTAS } from "../datos/recomendador";
+import { precio } from "../utiles/formato";
+import BotonCarrito from "./BotonCarrito";
+import Portada from "./Portada";
+
+const GUSTOS = PREGUNTAS.length - 1;
+const LISTA = new Intl.ListFormat("es");
+
+const CopiarLink = () => {
+  const [texto, setTexto] = useState("Copiar link del resultado");
+
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setTexto("Link copiado");
+    } catch {
+      setTexto("No se pudo copiar");
+    }
+  };
+
+  return (
+    <button className="recomendacion_link" onClick={copiar}>
+      <span role="status">{texto}</span>
+    </button>
+  );
+};
+
+const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
+  const { juego, motivos, version } = sugeridos[marcada];
+
+  return (
+    <div className="recomendacion">
+      <Portada className="recomendacion_portada" key={juego.id} juego={juego} tamanos="240px" conTexto />
+      <div className="recomendacion_datos">
+        <h2 className="recomendacion_nombre" ref={refFoco} tabIndex={-1}>
+          <span className="maquina_dato">
+            {marcada === 0 ? "La máquina te recomienda" : "También te puede gustar"}
+          </span>
+          {juego.name}
+        </h2>
+        <p className="recomendacion_motivo">
+          Porque buscás {LISTA.format(motivos)}.{" "}
+          <span className="recomendacion_total">
+            Coincide en {motivos.length} de tus {GUSTOS} gustos.
+            {version !== plataforma &&
+              ` Es la versión de ${buscarPlataforma(version).nombre}, que funciona en tu ${buscarPlataforma(plataforma).nombre}.`}
+          </span>
+        </p>
+        <p className="recomendacion_precio">{precio(juego.price)}</p>
+        <div className="recomendacion_compra">
+          <BotonCarrito key={juego.id} juego={juego} texto="Agregar al carrito" />
+          <Link
+            className="boton boton-linea"
+            to={`/detalle/${juego.id}`}
+            aria-label={`Ver juego: ${juego.name}`}
+          >
+            Ver juego
+          </Link>
+        </div>
+        <CopiarLink />
+      </div>
+      <ul className="recomendacion_sugeridos" aria-label="Juegos sugeridos">
+        {sugeridos.map(({ juego: otro }, i) => (
+          <li key={otro.id}>
+            <button
+              className="recomendacion_sugerido"
+              aria-label={otro.name}
+              aria-current={i === marcada}
+              onClick={() => marcar(i)}
+            >
+              <Portada juego={otro} tamanos="64px" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default Recomendacion;

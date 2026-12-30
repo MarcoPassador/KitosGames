@@ -1,21 +1,20 @@
-import Arcade from "../componentes/Arcade";
+import Banner from "../componentes/Banner";
 import Catalogo from "../componentes/Catalogo";
-import { useJuegos } from "../contextos/JuegosContext";
+import ConJuegos from "../componentes/ConJuegos";
 import { useTitulo } from "../utiles/useTitulo";
 
 const Inicio = () => {
-  const { situacion } = useJuegos();
   useTitulo();
 
   return (
     <>
-      <Arcade />
-      {situacion === "listo" && (
-        <section className="seccion">
-          <h2 className="titulo">Todos los juegos</h2>
+      <Banner />
+      <section className="seccion">
+        <h2 className="titulo">Todos los juegos</h2>
+        <ConJuegos>
           <Catalogo />
-        </section>
-      )}
+        </ConJuegos>
+      </section>
     </>
   );
 };

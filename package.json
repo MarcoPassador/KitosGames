@@ -10,8 +10,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@fontsource/righteous": "^6.0.0",
-    "@fontsource/yantramanav": "^6.0.0",
+    "@fontsource/saira": "^6.0.2",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",

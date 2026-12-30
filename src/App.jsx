@@ -9,6 +9,7 @@ import Categoria from "./paginas/Categoria";
 import Compra from "./paginas/Compra";
 import Ficha from "./paginas/Ficha";
 import Inicio from "./paginas/Inicio";
+import Jugar from "./paginas/Jugar";
 
 const VolverArriba = () => {
   const { pathname } = useLocation();
@@ -34,6 +35,7 @@ const App = () => (
         <main id="contenido" className="contenido" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Inicio />} />
+            <Route path="/jugar" element={<Jugar />} />
             <Route path="/juegos" element={<Categoria />} />
             <Route path="/juegos/:categoria" element={<Categoria />} />
             <Route path="/detalle/:id" element={<Ficha />} />

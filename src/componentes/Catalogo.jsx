@@ -1,7 +1,7 @@
 import { useId } from "react";
-import { Link, NavLink, useLocation, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
-import { PLATAFORMAS } from "../datos/plataformas";
+import { buscarCategoria, MARCAS } from "../datos/plataformas";
 import { simplificar } from "../utiles/formato";
 import { Aviso } from "./Aviso";
 import TarjetaJuego from "./TarjetaJuego";
@@ -9,7 +9,8 @@ import TarjetaJuego from "./TarjetaJuego";
 const PRECIOS = [
   { valor: "0-4000", nombre: "Hasta $4.000", minimo: 0, maximo: 4000 },
   { valor: "4001-6000", nombre: "$4.001 a $6.000", minimo: 4001, maximo: 6000 },
-  { valor: "6001-", nombre: "Más de $6.000", minimo: 6001, maximo: Infinity },
+  { valor: "6001-7000", nombre: "$6.001 a $7.000", minimo: 6001, maximo: 7000 },
+  { valor: "7001-", nombre: "Más de $7.000", minimo: 7001, maximo: Infinity },
 ];
 
 const ORDENES = {
@@ -18,46 +19,49 @@ const ORDENES = {
   nombre: { nombre: "Nombre", comparar: (a, b) => a.name.localeCompare(b.name, "es") },
 };
 
-const filtrar = (juegos, { categoria, buscar, rango, orden }) => {
+const filtrar = (juegos, { categoria, buscar, genero, rango, orden }) => {
   const texto = simplificar(buscar);
+  const consolas = buscarCategoria(categoria)?.consolas;
 
   const visibles = juegos.filter(
-    ({ name, platforms, price }) =>
-      (!categoria || platforms.includes(categoria)) &&
+    ({ name, platforms, genre, price }) =>
+      (!consolas || consolas.some((id) => platforms.includes(id))) &&
       simplificar(name).includes(texto) &&
+      (!genero || genre === genero) &&
       (!rango || (price >= rango.minimo && price <= rango.maximo))
   );
 
   return orden ? visibles.sort(orden.comparar) : visibles;
 };
 
-const Selector = ({ nombre, valor, vacio, opciones, cambiar }) => {
+const Selector = ({ nombre, valor, vacio, cambiar, children }) => {
   const id = useId();
   return (
     <div className="campo">
       <label htmlFor={id}>{nombre}</label>
       <select id={id} value={valor} onChange={(e) => cambiar(e.target.value)}>
         <option value="">{vacio}</option>
-        {opciones.map((opcion) => (
-          <option key={opcion.valor} value={opcion.valor}>
-            {opcion.nombre}
-          </option>
-        ))}
+        {children}
       </select>
     </div>
   );
 };
 
-const Catalogo = ({ categoria, tituloTarjeta }) => {
+const Opcion = ({ id, nombre }) => <option value={id}>{nombre}</option>;
+
+const Catalogo = ({ categoria = "", tituloTarjeta }) => {
   const { juegos } = useJuegos();
   const { search } = useLocation();
+  const navegar = useNavigate();
   const [parametros, setParametros] = useSearchParams();
   const idBuscar = useId();
 
+  const generos = [...new Set(juegos.map(({ genre }) => genre))].sort((a, b) => a.localeCompare(b, "es"));
   const buscar = parametros.get("buscar") ?? "";
+  const genero = generos.find((nombre) => nombre === parametros.get("genero")) ?? "";
   const rango = PRECIOS.find(({ valor }) => valor === parametros.get("precio"));
   const claveOrden = Object.hasOwn(ORDENES, parametros.get("orden") ?? "") ? parametros.get("orden") : "";
-  const visibles = filtrar(juegos, { categoria, buscar, rango, orden: ORDENES[claveOrden] });
+  const visibles = filtrar(juegos, { categoria, buscar, genero, rango, orden: ORDENES[claveOrden] });
 
   const cambiar = (clave, valor) => {
     const nuevos = new URLSearchParams(parametros);
@@ -80,37 +84,55 @@ const Catalogo = ({ categoria, tituloTarjeta }) => {
             onChange={(e) => cambiar("buscar", e.target.value)}
           />
         </div>
-        <div className="campo filtros_plataformas">
-          <span id="filtro-plataforma">Plataforma</span>
-          <nav className="opciones" aria-labelledby="filtro-plataforma">
-            <Link
-              className="opcion"
-              to={{ pathname: "/juegos", search }}
-              aria-current={categoria ? undefined : "page"}
-            >
-              Todas
-            </Link>
-            {PLATAFORMAS.map(({ id, nombre }) => (
-              <NavLink className="opcion" key={id} to={{ pathname: `/juegos/${id}`, search }}>
-                {nombre}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+        <Selector
+          nombre="Plataforma"
+          vacio="Todas"
+          valor={categoria}
+          cambiar={(id) => navegar({ pathname: id ? `/juegos/${id}` : "/juegos", search })}
+        >
+          {MARCAS.map(({ id, nombre, consolas }) =>
+            consolas.length === 1 ? (
+              <Opcion key={id} id={id} nombre={nombre} />
+            ) : (
+              <optgroup key={id} label={nombre}>
+                <Opcion id={id} nombre={`Todo ${nombre}`} />
+                {consolas.map((consola) => (
+                  <Opcion key={consola.id} {...consola} />
+                ))}
+              </optgroup>
+            )
+          )}
+        </Selector>
+        <Selector
+          nombre="Género"
+          vacio="Todos"
+          valor={genero}
+          cambiar={(valor) => cambiar("genero", valor)}
+        >
+          {generos.map((nombre) => (
+            <Opcion key={nombre} id={nombre} nombre={nombre} />
+          ))}
+        </Selector>
         <Selector
           nombre="Precio"
           vacio="Todos"
           valor={rango?.valor ?? ""}
-          opciones={PRECIOS}
           cambiar={(valor) => cambiar("precio", valor)}
-        />
+        >
+          {PRECIOS.map(({ valor, nombre }) => (
+            <Opcion key={valor} id={valor} nombre={nombre} />
+          ))}
+        </Selector>
         <Selector
           nombre="Ordenar"
           vacio="Destacados"
           valor={claveOrden}
-          opciones={Object.entries(ORDENES).map(([valor, { nombre }]) => ({ valor, nombre }))}
           cambiar={(valor) => cambiar("orden", valor)}
-        />
+        >
+          {Object.entries(ORDENES).map(([valor, { nombre }]) => (
+            <Opcion key={valor} id={valor} nombre={nombre} />
+          ))}
+        </Selector>
       </div>
       <p className="catalogo_total" role="status">
         {visibles.length === 1 ? "1 juego" : `${visibles.length} juegos`}

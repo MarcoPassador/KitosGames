@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { RUTAS_CATEGORIAS } from "./src/datos/plataformas.js";
 
 const juegos = JSON.parse(readFileSync("src/datos/juegos.json", "utf8"));
 
@@ -9,11 +10,10 @@ const RUTAS = [
   "404",
   "carrito",
   "checkout",
+  "jugar",
   "juegos",
   "juegos/index",
-  "juegos/pc",
-  "juegos/ps4",
-  "juegos/xbox",
+  ...RUTAS_CATEGORIAS.map((id) => `juegos/${id}`),
   ...juegos.map(({ id }) => `detalle/${id}`),
 ];
 

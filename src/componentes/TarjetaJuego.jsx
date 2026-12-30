@@ -15,7 +15,7 @@ const TarjetaJuego = ({ juego, Titulo = "h3" }) => (
       />
       <Titulo className="tarjeta_nombre">{juego.name}</Titulo>
     </Link>
-    <Plataformas ids={juego.platforms} soloIconos />
+    <Plataformas ids={juego.platforms} porMarca />
     <p className="tarjeta_precio">{precio(juego.price)}</p>
     <BotonCarrito juego={juego} texto="Agregar" className="tarjeta_boton" />
   </li>
