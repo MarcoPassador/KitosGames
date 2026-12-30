@@ -29,6 +29,17 @@ El diseño general no cambia en esta etapa.
 ## Etapa 3: diseño
 Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 
+- **Identidad:** la máquina arcade del logo, con su palanca y sus botones. Rojo del logo, crema de tablero y verde petróleo de pantalla. Righteous en títulos y Yantramanav en textos, las dos del proyecto original.
+- **Logo:** el mismo dibujo, redibujado como vector para que se vea nítido.
+- **Portada:** una máquina con marquesina, pantalla y tablero. La pantalla muestra un juego del catálogo, la palanca pasa al anterior o al siguiente y los botones llevan a cada plataforma. Nada cambia solo.
+- **Tarjeta:** portada, nombre, plataforma, precio y "Agregar", que suma una unidad. La portada y el nombre llevan a la ficha.
+- **Buscador y filtros:** nombre, sin importar tildes ni mayúsculas, plataforma, precio y orden. Quedan en la dirección, así se pueden compartir y se conservan al volver. Sin resultados, lo dice y ofrece limpiarlos.
+- **Todos los juegos:** suma la dirección `/juegos`.
+- **Ficha:** portada, plataforma, precio, descripción, stock, cantidad y otros juegos.
+- **Agregar al carrito:** el botón pasa a "Ver en el carrito" y el contador se actualiza, sin ventana que interrumpa.
+- **Carrito y compra:** toman el nuevo estilo; su funcionamiento se trabaja en la etapa 5.
+- Cada página tiene su título y abre desde arriba.
+
 ## Etapa 4: catálogo
 Más juegos, varias plataformas por juego, descripciones y portadas parejas y livianas.
 

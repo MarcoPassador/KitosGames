@@ -6,10 +6,10 @@ export const Aviso = ({ children }) => (
   </div>
 );
 
-export const AvisoVacio = ({ children }) => (
+export const AvisoVacio = ({ children, Titulo = "p" }) => (
   <Aviso>
-    <h2>{children}</h2>
-    <Link className="counterCart" to="/">
+    <Titulo className="aviso_titulo">{children}</Titulo>
+    <Link className="boton" to="/juegos">
       Ver todos los juegos
     </Link>
   </Aviso>

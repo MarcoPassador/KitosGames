@@ -4,11 +4,13 @@ import { AvisoVacio } from "../componentes/Aviso";
 import ConJuegos from "../componentes/ConJuegos";
 import { useCarrito } from "../contextos/CarritoContext";
 import { crearOrden } from "../datos/tienda";
+import { precio } from "../utiles/formato";
+import { useTitulo } from "../utiles/useTitulo";
 
 const CAMPOS = [
-  { nombre: "nombre", tipo: "text", minimo: 2, invalido: "Nombre invalido" },
-  { nombre: "apellido", tipo: "text", minimo: 2, invalido: "Apellido invalido" },
-  { nombre: "email", tipo: "email", minimo: 5, invalido: "Email invalido" },
+  { nombre: "nombre", etiqueta: "Nombre", tipo: "text", completar: "given-name", minimo: 2 },
+  { nombre: "apellido", etiqueta: "Apellido", tipo: "text", completar: "family-name", minimo: 2 },
+  { nombre: "email", etiqueta: "Email", tipo: "email", completar: "email", minimo: 5 },
 ];
 
 const armarOrden = (datos, renglones, total) => ({
@@ -29,6 +31,7 @@ const Compra = () => {
   const [datos, setDatos] = useState({ nombre: "", apellido: "", email: "" });
   const [situacion, setSituacion] = useState("lista");
   const enviando = useRef(false);
+  useTitulo("Finalizar compra");
 
   const enviar = async (e) => {
     e.preventDefault();
@@ -36,7 +39,7 @@ const Compra = () => {
 
     const erroneo = CAMPOS.find(({ nombre, minimo }) => datos[nombre].trim().length < minimo);
     if (erroneo) {
-      alert(erroneo.invalido);
+      alert(`Revisá este dato: ${erroneo.etiqueta}`);
       return;
     }
 
@@ -59,58 +62,53 @@ const Compra = () => {
   };
 
   return (
-    <div className="divCheck">
-      <h2>Checkout</h2>
+    <div className="angosto">
+      <h1 className="titulo">Finalizar compra</h1>
       <ConJuegos>
         {renglones.length === 0 ? (
           <AvisoVacio>Tu carrito está vacío</AvisoVacio>
         ) : (
-          <div className="divForm">
-            <h3 className="tituCheck">Ingrese sus datos</h3>
-            <form className="formCheck" onSubmit={enviar}>
-              {CAMPOS.map(({ nombre, tipo }) => (
-                <div className="inputCheck" key={nombre}>
+          <div className="compra">
+            <form className="compra_datos" onSubmit={enviar}>
+              <h2 className="compra_titulo">Tus datos</h2>
+              {CAMPOS.map(({ nombre, etiqueta, tipo, completar }) => (
+                <div className="campo" key={nombre}>
+                  <label htmlFor={nombre}>{etiqueta}</label>
                   <input
+                    id={nombre}
                     type={tipo}
                     name={nombre}
-                    placeholder={`Ingresar ${nombre}`}
-                    aria-label={`Ingresar ${nombre}`}
-                    className="inputsCheck"
+                    autoComplete={completar}
                     value={datos[nombre]}
                     onChange={(e) => setDatos({ ...datos, [nombre]: e.target.value })}
                   />
                 </div>
               ))}
               {situacion === "error" && (
-                <p className="errorCheck" role="alert">
+                <p className="compra_error" role="alert">
                   No pudimos registrar tu orden. Tu carrito sigue guardado: volvé a intentar.
                 </p>
               )}
-              <input
-                type="submit"
-                className="btnCheck"
-                value={situacion === "enviando" ? "Enviando..." : "Finalizar"}
-                disabled={situacion === "enviando"}
-              />
+              <button className="boton" disabled={situacion === "enviando"}>
+                {situacion === "enviando" ? "Enviando..." : "Finalizar"}
+              </button>
             </form>
-            <div className="divResu">
-              <h3>Su resumen de compra:</h3>
-              {renglones.map(({ id, name, cantidad, subtotal }) => (
-                <div className="resuCheck" key={id}>
-                  <span>
-                    <b>Nombre :</b>
-                    {name}
-                  </span>
-                  <span>
-                    <b>Cantidad: </b>
-                    {cantidad}
-                  </span>
-                  <span>
-                    <b>Subtotal: </b>$ {subtotal}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <section className="compra_resumen">
+              <h2 className="compra_titulo">Tu compra</h2>
+              <ul>
+                {renglones.map(({ id, name, cantidad, subtotal }) => (
+                  <li key={id}>
+                    <span>
+                      {cantidad} x {name}
+                    </span>
+                    <span>{precio(subtotal)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="total">
+                Total <strong>{precio(total)}</strong>
+              </p>
+            </section>
           </div>
         )}
       </ConJuegos>

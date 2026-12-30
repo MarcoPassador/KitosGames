@@ -9,6 +9,8 @@ const RUTAS = [
   "404",
   "carrito",
   "checkout",
+  "juegos",
+  "juegos/index",
   "juegos/pc",
   "juegos/ps4",
   "juegos/xbox",

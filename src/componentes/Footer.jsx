@@ -1,10 +1,18 @@
-import { Link } from "react-router";
+import Logo from "./Logo";
 
 const Footer = () => (
-  <footer>
-    <span>Copyright©</span>
-    <Link to="/">Volver al Inicio</Link>
-    <a href="#">Terminos y Condiciones</a>
+  <footer className="footer">
+    <div className="footer_barra">
+      <Logo />
+      <p>
+        Tienda de demostración: los precios y el stock son de ejemplo.
+        <br />
+        Proyecto de <a href="https://github.com/MarcoPassador">Marco Passador</a>.
+      </p>
+      <button className="footer_subir" onClick={() => window.scrollTo(0, 0)}>
+        Volver arriba
+      </button>
+    </div>
   </footer>
 );
 

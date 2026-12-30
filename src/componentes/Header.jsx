@@ -1,31 +1,26 @@
-import { Link } from "react-router";
-import logo from "../img/logo.png";
+import { Link, NavLink } from "react-router";
+import { PLATAFORMAS } from "../datos/plataformas";
 import IconoCarrito from "./IconoCarrito";
-
-const SECCIONES = [
-  { ruta: "/", nombre: "Inicio" },
-  { ruta: "/juegos/pc", nombre: "Pc" },
-  { ruta: "/juegos/ps4", nombre: "Ps4" },
-  { ruta: "/juegos/xbox", nombre: "Xbox One" },
-];
+import Logo from "./Logo";
 
 const Header = () => (
-  <header className="headers">
-    <div className="banner">
-      <img src={logo} alt="Kitos Games" />
+  <header className="header">
+    <div className="header_barra">
+      <Link className="header_logo" to="/" aria-label="Kitos Games, inicio">
+        <Logo />
+      </Link>
+      <nav className="menu" aria-label="Principal">
+        <NavLink className="menu_link" to="/" end>
+          Inicio
+        </NavLink>
+        {PLATAFORMAS.map(({ id, nombre }) => (
+          <NavLink className="menu_link" to={`/juegos/${id}`} key={id}>
+            {nombre}
+          </NavLink>
+        ))}
+      </nav>
       <IconoCarrito />
     </div>
-    <nav className="nave">
-      <ul>
-        {SECCIONES.map(({ ruta, nombre }) => (
-          <li className="navlink" key={ruta}>
-            <span>
-              <Link to={ruta}>{nombre}</Link>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </header>
 );
 

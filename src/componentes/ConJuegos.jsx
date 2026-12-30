@@ -7,7 +7,7 @@ const ConJuegos = ({ children }) => {
   if (situacion === "cargando") {
     return (
       <Aviso>
-        <p>Cargando juegos...</p>
+        <p className="aviso_titulo">Cargando juegos...</p>
       </Aviso>
     );
   }
@@ -15,9 +15,9 @@ const ConJuegos = ({ children }) => {
   if (situacion === "error") {
     return (
       <Aviso>
-        <h2>No pudimos cargar los juegos</h2>
+        <p className="aviso_titulo">No pudimos cargar los juegos</p>
         <p>Revisá tu conexión y volvé a intentar.</p>
-        <button className="counterCart" onClick={reintentar}>
+        <button className="boton" onClick={reintentar}>
           Reintentar
         </button>
       </Aviso>
