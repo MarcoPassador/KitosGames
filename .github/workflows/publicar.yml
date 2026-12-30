@@ -1,4 +1,4 @@
-name: Calidad
+name: Calidad y publicación
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: calidad-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   codigo:
@@ -26,6 +26,10 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
+        with:
+          path: dist
 
   navegador:
     runs-on: ubuntu-latest
@@ -44,3 +48,18 @@ jobs:
           name: reporte
           path: playwright-report
           retention-days: 7
+
+  publicar:
+    if: github.event_name == 'push'
+    needs: [codigo, navegador]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@v5

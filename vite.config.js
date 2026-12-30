@@ -1,7 +1,8 @@
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
+import { createServer } from "vite";
 import { defineConfig } from "vitest/config";
+import { paginas } from "./paginas.js";
 import { RUTAS_CATEGORIAS } from "./src/datos/plataformas.js";
 
 const juegos = JSON.parse(readFileSync("src/datos/juegos.json", "utf8"));
@@ -17,27 +18,24 @@ const RUTAS = [
   ...juegos.map(({ id }) => `detalle/${id}`),
 ];
 
-// GitHub Pages no conoce las rutas de React: cada dirección necesita su propio archivo
-const paginas = () => {
-  let salida;
-  return {
-    name: "paginas",
-    apply: "build",
-    configResolved(config) {
-      salida = config.build.outDir;
-    },
-    closeBundle() {
-      for (const ruta of RUTAS) {
-        const archivo = join(salida, `${ruta}.html`);
-        mkdirSync(dirname(archivo), { recursive: true });
-        copyFileSync(join(salida, "index.html"), archivo);
-      }
-    },
-  };
-};
+// En desarrollo, la 1.0 tiene su propio servidor detrás del mismo puerto
+const versionUno = () => ({
+  name: "version-uno",
+  apply: (_, { command }) => command === "serve" && !process.env.VITEST,
+  async configureServer(servidor) {
+    const v1 = await createServer({
+      configFile: "v1/vite.config.js",
+      server: { middlewareMode: true, hmr: { server: servidor.httpServer } },
+    });
+    servidor.middlewares.use((pedido, respuesta, seguir) =>
+      /^\/KitosGames\/v1(\/|$|\?)/.test(pedido.url) ? v1.middlewares(pedido, respuesta, seguir) : seguir()
+    );
+    servidor.httpServer?.once("close", () => v1.close());
+  },
+});
 
 export default defineConfig({
   base: "/KitosGames/",
-  plugins: [react(), paginas()],
+  plugins: [react(), paginas(RUTAS), versionUno()],
   test: { include: ["src/**/*.test.js"] },
 });

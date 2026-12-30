@@ -10,6 +10,8 @@ import Compra from "./paginas/Compra";
 import Ficha from "./paginas/Ficha";
 import Inicio from "./paginas/Inicio";
 import Jugar from "./paginas/Jugar";
+import { enV1 } from "./version/rutas";
+import Version from "./version/Version";
 
 const VolverArriba = () => {
   const { pathname } = useLocation();
@@ -20,6 +22,17 @@ const VolverArriba = () => {
   }, [pathname, tipo]);
 
   return null;
+};
+
+const VersionV2 = () => {
+  const { pathname } = useLocation();
+  return (
+    <Version
+      actual="2.0"
+      otra={`${import.meta.env.BASE_URL}v1/${enV1(pathname)}`}
+      quieta={pathname === "/jugar"}
+    />
+  );
 };
 
 // Sin transiciones: el buscador escribe en la dirección y no puede perder letras
@@ -45,6 +58,7 @@ const App = () => (
           </Routes>
         </main>
         <Footer />
+        <VersionV2 />
       </BrowserRouter>
     </CarritoProvider>
   </JuegosProvider>

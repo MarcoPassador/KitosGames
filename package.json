@@ -3,13 +3,17 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "v1"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config v1/vite.config.js",
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "catalogo": "node scripts/cargar-catalogo.js"
   },
   "dependencies": {
     "@fontsource/jersey-15": "^6.0.1",
