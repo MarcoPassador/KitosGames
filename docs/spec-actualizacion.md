@@ -43,7 +43,7 @@ Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 ## Etapa 4: catálogo
 Más juegos, varias plataformas por juego, descripciones y portadas parejas y livianas.
 
-- **Juegos:** 40, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
+- **Juegos:** 65, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
 - **Plataformas:** PC, PS5, PS4, Xbox Series X|S, Xbox One, Switch 2 y Switch. El menú las agrupa en PC, PlayStation, Xbox y Nintendo; el filtro permite elegir la marca o una consola.
 - **Géneros:** un filtro más, junto a los de plataforma, precio y orden.
 - **Descripciones:** propias, cortas y en el tono del sitio.
@@ -65,11 +65,31 @@ Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete preguntas y
 - **Escenarios:** bosque, pueblo, cueva, montaña nevada, desierto, playa y castillo. El final es en la torre del mago, con un cofre.
 - **Dibujos:** personajes, escenarios e íconos propios, hechos con píxeles en el código. No hay imágenes externas.
 - **Qué puede salir:** juegos con stock, para esa consola y para esa forma de jugar. En PlayStation y Xbox el resultado dice para qué modelos está; Switch 2 incluye los juegos de Switch, y también lo aclara.
-- **Cálculo:** cada juego tiene uno o dos valores en cuatro gustos (búsqueda, dificultad, tiempo y mundo), el principal primero. Van antes los que entran en el presupuesto; después gana el que coincide con más gustos y, si empatan, el que los cumple con su valor principal. Si ninguno entra en el presupuesto, el resultado lo avisa.
+- **Etiquetas:** cada juego tiene una afinidad de 0 a 3 con cada opción: 0 es lo contrario de lo pedido y 3, justo eso. También con cada forma de jugar, porque hay juegos que se pueden jugar solo pero están pensados para un grupo. Duración, consolas y modos se revisaron con fuentes públicas; tono y dificultad son un criterio editorial apoyado en reseñas.
+- **Modos por consola:** si una consola no tiene un modo, queda anotado en el juego. Por ejemplo, Terraria no se comparte en el sillón en PC.
+- **Cálculo:** van antes los que entran en el presupuesto y, entre ellos, los que cumplen lo que se busca. Después gana el que suma más afinidad; lo opuesto a un gusto resta más de lo que suma un acierto. En un empate va el juego más específico. Si ninguno entra en el presupuesto, el resultado lo avisa.
+- **Evaluación:** tres revisores compararon a ciegas el cálculo anterior y el nuevo. En la ronda final, con partidas que no se usaron para ajustarlo, prefirieron el nuevo en 82 de 96 juicios.
+- **Límite conocido:** no hay un buen candidato para una historia realista, online y en Switch. En ese caso prioriza la historia.
 - **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad. Se pasa de uno a otro con la palanca.
 - **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta5000`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta.
 - **Accesibilidad:** las respuestas son botones reales. Con movimiento reducido no hay transiciones y el personaje llega al instante.
 - **Datos:** no usa servicios externos ni guarda nada de quien juega.
+
+### Código del minijuego
+Usa Canvas y un motor propio, sin framework de juegos. Phaser, Excalibur o Kaplay suman entre 69 y 408 KB comprimidos para física, niveles y cámaras que acá no se usan, y las respuestas dejarían de ser botones de la página. Si el juego sumara enemigos, colisiones o niveles, convendría revisar esta decisión.
+
+| Archivo de `src/juego` | Qué resuelve |
+|---|---|
+| `heroe.js` | Movimiento, límites, baldosa pisada y pose. Funciones puras |
+| `partida.js` | Reglas y fases. No conoce la página ni el dibujo |
+| `actores.js` | Pinta al héroe, al mago, el cofre y las transiciones |
+| `escenas.js`, `dibujos.js`, `pintor.js` | Escenarios, dibujos en texto y su paso a píxeles |
+| `motor.js` | Une todo con la página: mide, repite cada cuadro y pinta |
+
+### Pruebas
+- `npm test`: reglas del juego, dibujos y recomendador. Sobre las 6.480 partidas posibles controla que el primero cumpla lo que se busca, que casi nunca falle en más de un gusto y que ningún juego acapare las recomendaciones.
+- `npm run test:e2e`: una partida completa, el botón "Aceptar" y el link compartido, en computadora y celular. Usa la copia local del catálogo, no Firebase.
+- GitHub Actions corre lint, pruebas y compilación en cada cambio de `master` y en cada pull request.
 
 ## Etapa 5: carrito y compra
 Cantidades, validación clara y una sola orden por compra. La orden no guarda datos personales.

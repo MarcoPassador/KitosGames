@@ -2,6 +2,11 @@ import { precio } from "../utiles/formato";
 import { buscarCategoria, buscarPlataforma, MARCAS } from "./plataformas";
 
 const SUGERIDOS = 3;
+
+// La afinidad va de 0 (lo contrario) a 3 (justo eso). Estos son los puntos que da cada valor
+const PUNTOS = [-5, -1, 3, 4];
+const CUMPLE = 2;
+const PESO_MODO = 3;
 const DIBUJOS = { pc: "monitor", playstation: "mandoClaro", xbox: "mando", nintendo: "portatil" };
 
 // Solo Nintendo pregunta el modelo
@@ -23,10 +28,11 @@ const JUGADORES = {
   ],
 };
 
-// En los "traits" de cada juego, el primer valor es el que mejor lo describe
+// "rasgo" es el grupo de afinidades del juego que responde la pregunta, y "peso", cuánto importa
 const GUSTOS = [
   {
     rasgo: "seek",
+    peso: 4,
     escena: "cueva",
     titulo: "¿Qué estás buscando?",
     opciones: [
@@ -38,6 +44,7 @@ const GUSTOS = [
   },
   {
     rasgo: "challenge",
+    peso: 3,
     escena: "montana",
     titulo: "¿Qué tan difícil lo querés?",
     opciones: [
@@ -48,6 +55,7 @@ const GUSTOS = [
   },
   {
     rasgo: "length",
+    peso: 2,
     escena: "desierto",
     titulo: "¿Cuánto tiempo le vas a dar?",
     opciones: [
@@ -58,6 +66,7 @@ const GUSTOS = [
   },
   {
     rasgo: "world",
+    peso: 3,
     escena: "playa",
     titulo: "¿A qué mundo querés ir?",
     opciones: [
@@ -119,6 +128,10 @@ export const buscarPregunta = (respuestas) => {
 
 export const responder = (respuestas, id) => (consolasDe(respuestas[0]) ? [id] : [...respuestas, id]);
 
+// "without" lista las consolas en las que un modo no está
+const seJuegaEn = ({ platforms, without }, modo, consola) =>
+  platforms.includes(consola) && !without?.[modo]?.includes(consola);
+
 export const recomendar = (juegos, [plataforma, jugadores, ...resto]) => {
   const { consolas } = buscarCategoria(plataforma);
   const anterior = buscarPlataforma(plataforma)?.tambien;
@@ -127,28 +140,34 @@ export const recomendar = (juegos, [plataforma, jugadores, ...resto]) => {
 
   const evaluar = (juego) => {
     const motivos = [motivo];
-    let puntos = 0;
+    let puntos = PESO_MODO * PUNTOS[juego.players[jugadores]];
+    let sobrante = 0;
 
-    GUSTOS.forEach(({ rasgo, opciones }, i) => {
-      const lugar = juego.traits[rasgo].indexOf(resto[i]);
-      if (lugar < 0) return;
-      puntos += lugar === 0 ? 2 : 1;
-      motivos.push(opciones.find((opcion) => opcion.id === resto[i]).motivo);
+    GUSTOS.forEach(({ rasgo, peso, opciones }, i) => {
+      const { [resto[i]]: afinidad = 0, ...otras } = juego.traits[rasgo];
+      puntos += peso * PUNTOS[afinidad];
+      sobrante += peso * Object.values(otras).reduce((suma, valor) => suma + valor, 0);
+      if (afinidad >= CUMPLE) motivos.push(opciones.find((opcion) => opcion.id === resto[i]).motivo);
     });
 
     return {
       juego,
       motivos,
       puntos,
+      sobrante,
+      cumple: juego.traits.seek[resto[0]] >= CUMPLE,
       seExcede: juego.price > maximo,
-      versiones: [...consolas, anterior].filter((consola) => juego.platforms.includes(consola)),
+      versiones: [...consolas, anterior].filter((consola) => seJuegaEn(juego, jugadores, consola)),
     };
   };
 
   return juegos
-    .filter(({ stock, traits, players }) => traits && stock > 0 && players.includes(jugadores))
+    .filter(({ stock, traits, players }) => traits && stock > 0 && players[jugadores])
     .map(evaluar)
     .filter(({ versiones }) => versiones.length)
-    .sort((a, b) => a.seExcede - b.seExcede || b.motivos.length - a.motivos.length || b.puntos - a.puntos)
+    .sort(
+      (a, b) =>
+        a.seExcede - b.seExcede || b.cumple - a.cumple || b.puntos - a.puntos || a.sobrante - b.sobrante
+    )
     .slice(0, SUGERIDOS);
 };

@@ -3,17 +3,38 @@
     "id": "elden-ring",
     "order": 1,
     "name": "Elden Ring",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2"
+    ],
     "genre": "Rol",
     "year": 2022,
     "price": 7000,
     "stock": 15,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "online": 2
+    },
     "traits": {
-      "seek": ["explorar", "accion"],
-      "challenge": ["desafio"],
-      "length": ["meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "desafio": 3
+      },
+      "length": {
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Un mundo abierto enorme que no te dice adónde ir. Recorré las Tierras Intermedias a caballo, elegí tu forma de pelear y animate a jefes que exigen paciencia. Cada desvío esconde una cueva, un castillo o una derrota memorable."
   },
@@ -21,17 +42,37 @@
     "id": "zelda-tears-of-the-kingdom",
     "order": 2,
     "name": "The Legend of Zelda: Tears of the Kingdom",
-    "platforms": ["switch2", "switch"],
+    "platforms": [
+      "switch2",
+      "switch"
+    ],
     "genre": "Acción y aventura",
     "year": 2023,
     "price": 7800,
     "stock": 12,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "pensar"],
-      "challenge": ["equilibrado"],
-      "length": ["meses"],
-      "world": ["fantasia", "colorido"]
+      "seek": {
+        "accion": 1,
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 2
+      }
     },
     "detail": "Hyrule ahora también tiene islas en el cielo y un mundo entero bajo tierra. Link puede pegar objetos para armar puentes, autos o máquinas voladoras bastante discutibles. Una aventura enorme que premia las ideas raras."
   },
@@ -39,17 +80,37 @@
     "id": "god-of-war-ragnarok",
     "order": 3,
     "name": "God of War Ragnarök",
-    "platforms": ["pc", "ps5", "ps4"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4"
+    ],
     "genre": "Acción y aventura",
     "year": 2022,
     "price": 7400,
     "stock": 8,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "accion"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["semanas", "meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 3,
+        "explorar": 1,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "El fin del mundo se acerca y Atreus quiere respuestas que Kratos preferiría evitar. Padre e hijo recorren los nueve reinos con más armas, más enemigos y conversaciones pendientes. Cierra la historia nórdica de la saga."
   },
@@ -57,17 +118,39 @@
     "id": "silksong",
     "order": 4,
     "name": "Hollow Knight: Silksong",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2025,
     "price": 3200,
     "stock": 18,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["desafio"],
-      "length": ["semanas", "meses"],
-      "world": ["fantasia", "colorido"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 3
+      },
+      "challenge": {
+        "desafio": 3
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 1
+      }
     },
     "detail": "Hornet, la rival del primer juego, despierta cautiva en un reino desconocido y tiene que subir hasta la cima. Es más rápida y acrobática que el caballero, y sus enemigos también. Exigente, precioso y lleno de caminos ocultos."
   },
@@ -75,17 +158,37 @@
     "id": "baldurs-gate-3",
     "order": 5,
     "name": "Baldur's Gate 3",
-    "platforms": ["pc", "ps5", "xboxseries"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "xboxseries"
+    ],
     "genre": "Rol",
     "year": 2023,
     "price": 6600,
     "stock": 11,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 2,
+      "online": 3
+    },
     "traits": {
-      "seek": ["historia", "pensar"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "historia": 3,
+        "explorar": 2,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Tenés un parásito en la cabeza y poco tiempo para sacarlo. Armá tu grupo, convencé, engañá o prendé fuego la habitación: los dados deciden y el juego responde a casi todo. Combate por turnos y consecuencias que duran horas."
   },
@@ -93,17 +196,35 @@
     "id": "mario-kart-world",
     "order": 6,
     "name": "Mario Kart World",
-    "platforms": ["switch2"],
+    "platforms": [
+      "switch2"
+    ],
     "genre": "Carreras",
     "year": 2025,
     "price": 8900,
     "stock": 14,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 1,
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["tranquilo"],
-      "length": ["rato"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 3,
+        "explorar": 1
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 1,
+        "meses": 2
+      },
+      "world": {
+        "colorido": 3
+      }
     },
     "detail": "Las pistas de Mario Kart se unen en un mundo abierto que se recorre manejando. Corré con veinticuatro participantes, aguantá en las carreras por eliminación o salí a pasear sin apuro. También se puede elegir a una vaca."
   },
@@ -111,17 +232,40 @@
     "id": "cyberpunk-2077",
     "order": 7,
     "name": "Cyberpunk 2077",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2"
+    ],
     "genre": "Rol",
     "year": 2020,
     "price": 5800,
     "stock": 8,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "accion"],
-      "challenge": ["equilibrado"],
-      "length": ["meses", "semanas"],
-      "world": ["ciencia"]
+      "seek": {
+        "accion": 2,
+        "historia": 3,
+        "explorar": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 2,
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
     },
     "detail": "En Night City todo se compra, incluso el cuerpo. Sos V, a quien un robo le sale mal y le deja un chip en la cabeza con el fantasma de una estrella de rock. Resolvé cada misión a los tiros, en silencio o hackeando todo a tu paso."
   },
@@ -129,17 +273,37 @@
     "id": "spider-man-2",
     "order": 8,
     "name": "Marvel's Spider-Man 2",
-    "platforms": ["pc", "ps5"],
+    "platforms": [
+      "pc",
+      "ps5"
+    ],
     "genre": "Acción y aventura",
     "year": 2023,
     "price": 7600,
     "stock": 10,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "historia"],
-      "challenge": ["equilibrado", "tranquilo"],
-      "length": ["semanas"],
-      "world": ["real"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "explorar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 1,
+        "real": 3,
+        "colorido": 1
+      }
     },
     "detail": "Peter Parker y Miles Morales se reparten una Nueva York en problemas. Podés cambiar de uno a otro, balancearte entre edificios y planear con las alas del traje. También aparece un traje negro, y no trae buenas noticias."
   },
@@ -147,17 +311,41 @@
     "id": "hades",
     "order": 9,
     "name": "Hades",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
     "genre": "Roguelike",
     "year": 2020,
     "price": 2800,
     "stock": 14,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "historia"],
-      "challenge": ["desafio", "equilibrado"],
-      "length": ["rato"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 2,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 2,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 1
+      }
     },
     "detail": "Zagreo quiere escaparse del Inframundo y su padre, Hades, no piensa dejarlo. Cada intento cambia las salas, los enemigos y los poderes que te regalan los dioses. Morir es parte del plan: siempre volvés con algo nuevo, aunque sea una charla."
   },
@@ -165,17 +353,34 @@
     "id": "animal-crossing",
     "order": 10,
     "name": "Animal Crossing: New Horizons",
-    "platforms": ["switch2", "switch"],
+    "platforms": [
+      "switch2",
+      "switch"
+    ],
     "genre": "Simulación",
     "year": 2020,
     "price": 6400,
     "stock": 11,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 1,
+      "online": 2
+    },
     "traits": {
-      "seek": ["explorar"],
-      "challenge": ["tranquilo"],
-      "length": ["rato", "meses"],
-      "world": ["colorido"]
+      "seek": {
+        "explorar": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 3
+      },
+      "length": {
+        "rato": 3,
+        "meses": 3
+      },
+      "world": {
+        "colorido": 3
+      }
     },
     "detail": "Te mudás a una isla desierta con una carpa y una deuda. De a poco la llenás de plantas, muebles y vecinos con mucha personalidad. El reloj del juego es el de verdad, así que alcanza con un rato por día."
   },
@@ -183,17 +388,40 @@
     "id": "the-witcher-3",
     "order": 11,
     "name": "The Witcher 3: Wild Hunt",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Rol",
     "year": 2015,
     "price": 3500,
     "stock": 3,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "explorar"],
-      "challenge": ["equilibrado"],
-      "length": ["meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 2,
+        "historia": 3,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Geralt de Rivia caza monstruos por encargo mientras busca a Ciri, a quien quiere como a una hija. Las misiones secundarias tienen mejores historias que muchos juegos enteros, y casi ninguna decisión sale gratis. Reservá tiempo para las cartas."
   },
@@ -201,17 +429,33 @@
     "id": "astro-bot",
     "order": 12,
     "name": "Astro Bot",
-    "platforms": ["ps5"],
+    "platforms": [
+      "ps5"
+    ],
     "genre": "Plataformas",
     "year": 2024,
     "price": 7200,
     "stock": 9,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["tranquilo", "equilibrado"],
-      "length": ["semanas", "rato"],
-      "world": ["colorido", "ciencia"]
+      "seek": {
+        "accion": 3,
+        "explorar": 2
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 1,
+        "colorido": 3
+      }
     },
     "detail": "Un robot diminuto busca a su tripulación, repartida por decenas de planetas. Cada nivel trae una idea nueva y la abandona antes de que canse. El control vibra, sopla y hace ruido como parte del juego."
   },
@@ -219,17 +463,38 @@
     "id": "clair-obscur",
     "order": 13,
     "name": "Clair Obscur: Expedition 33",
-    "platforms": ["pc", "ps5", "xboxseries"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "xboxseries"
+    ],
     "genre": "Rol",
     "year": 2025,
     "price": 6100,
     "stock": 9,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "pensar"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["semanas", "meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 1,
+        "historia": 3,
+        "explorar": 1,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 3,
+        "real": 1
+      }
     },
     "detail": "Cada año, una figura gigante pinta un número y todas las personas de esa edad desaparecen. La expedición 33 sale a detenerla. Combates por turnos en los que también hay que esquivar a tiempo, en un mundo inspirado en la Francia de 1900."
   },
@@ -237,17 +502,44 @@
     "id": "halo-infinite",
     "order": 14,
     "name": "Halo Infinite",
-    "platforms": ["pc", "xboxseries", "xboxone"],
+    "platforms": [
+      "pc",
+      "xboxseries",
+      "xboxone"
+    ],
     "genre": "Disparos",
     "year": 2021,
     "price": 5200,
     "stock": 12,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 2,
+      "online": 3
+    },
+    "without": {
+      "sillon": [
+        "pc"
+      ]
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["equilibrado"],
-      "length": ["semanas", "rato"],
-      "world": ["ciencia"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "ciencia": 3
+      }
     },
     "detail": "El Jefe Maestro vuelve a un anillo a medio destruir, ahora con zonas abiertas para encarar como quieras. El gancho cambia todo: sirve para trepar, robar vehículos o llegar volando a un enemigo."
   },
@@ -255,17 +547,36 @@
     "id": "super-mario-odyssey",
     "order": 15,
     "name": "Super Mario Odyssey",
-    "platforms": ["switch"],
+    "platforms": [
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2017,
     "price": 6200,
     "stock": 8,
-    "players": ["solo", "sillon"],
+    "players": {
+      "solo": 3,
+      "sillon": 2
+    },
     "traits": {
-      "seek": ["explorar", "accion"],
-      "challenge": ["tranquilo"],
-      "length": ["semanas"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 1
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "fantasia": 1,
+        "colorido": 3
+      }
     },
     "detail": "Mario viaja en un barco con forma de sombrero para frenar la boda de Bowser. Su gorra le permite controlar ranas, balas y hasta un dinosaurio. Cada reino está lleno de secretos y siempre queda una luna más por encontrar."
   },
@@ -273,17 +584,35 @@
     "id": "red-dead-redemption-2",
     "order": 16,
     "name": "Red Dead Redemption 2",
-    "platforms": ["pc", "ps4", "xboxone"],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone"
+    ],
     "genre": "Acción y aventura",
     "year": 2018,
     "price": 5500,
     "stock": 9,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "online": 1
+    },
     "traits": {
-      "seek": ["historia", "explorar"],
-      "challenge": ["tranquilo", "equilibrado"],
-      "length": ["meses"],
-      "world": ["real"]
+      "seek": {
+        "accion": 2,
+        "historia": 3,
+        "explorar": 3
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 2
+      },
+      "length": {
+        "meses": 3
+      },
+      "world": {
+        "real": 3
+      }
     },
     "detail": "El Lejano Oeste se termina y la banda de Dutch van der Linde se queda sin lugar donde esconderse. Como Arthur Morgan, vas a robar trenes, cazar, pescar y decidir qué clase de hombre querés ser. Un mundo lleno de detalles, para recorrer sin apuro."
   },
@@ -291,17 +620,39 @@
     "id": "forza-horizon-5",
     "order": 17,
     "name": "Forza Horizon 5",
-    "platforms": ["pc", "ps5", "xboxseries", "xboxone"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "xboxseries",
+      "xboxone"
+    ],
     "genre": "Carreras",
     "year": 2021,
     "price": 6500,
     "stock": 6,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["tranquilo"],
-      "length": ["rato"],
-      "world": ["real"]
+      "seek": {
+        "accion": 3,
+        "explorar": 2
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 2,
+        "meses": 2
+      },
+      "world": {
+        "real": 3,
+        "colorido": 1
+      }
     },
     "detail": "Un festival de autos en un México de desiertos, selvas, playas y un volcán. Corré en ruta, en tierra o a campo traviesa con cientos de autos, solo o con amigos. Ideal tanto para competir como para manejar escuchando la radio."
   },
@@ -309,17 +660,41 @@
     "id": "stardew-valley",
     "order": 18,
     "name": "Stardew Valley",
-    "platforms": ["pc", "ps4", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Simulación",
     "year": 2016,
     "price": 2000,
     "stock": 20,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["pensar", "explorar"],
-      "challenge": ["tranquilo"],
-      "length": ["meses", "rato"],
-      "world": ["colorido", "real"]
+      "seek": {
+        "historia": 1,
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 1
+      },
+      "length": {
+        "rato": 2,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 1,
+        "real": 1,
+        "colorido": 3
+      }
     },
     "detail": "Heredás la granja abandonada de tu abuelo y dejás la oficina para siempre. Plantá, criá animales, pescá, bajá a las minas y hacete amigo de todo el pueblo. Un día más se convierte en una temporada sin que te des cuenta."
   },
@@ -327,17 +702,40 @@
     "id": "resident-evil-4",
     "order": 19,
     "name": "Resident Evil 4",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "switch2"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "switch2"
+    ],
     "genre": "Terror",
     "year": 2023,
     "price": 7500,
     "stock": 5,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["desafio", "equilibrado"],
-      "length": ["semanas"],
-      "world": ["real"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 1,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "fantasia": 1,
+        "real": 2
+      }
     },
     "detail": "Leon Kennedy busca a la hija del presidente en un pueblo español donde nadie parece estar bien. La nueva versión de un clásico, con más tensión y mejores controles. Contá las balas, cuidá el maletín y no te confíes."
   },
@@ -345,17 +743,38 @@
     "id": "zelda-breath-of-the-wild",
     "order": 20,
     "name": "The Legend of Zelda: Breath of the Wild",
-    "platforms": ["switch2", "switch"],
+    "platforms": [
+      "switch2",
+      "switch"
+    ],
     "genre": "Acción y aventura",
     "year": 2017,
     "price": 6900,
     "stock": 9,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "pensar"],
-      "challenge": ["equilibrado", "tranquilo"],
-      "length": ["meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 2,
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "ciencia": 1,
+        "colorido": 1
+      }
     },
     "detail": "Link despierta después de cien años y Hyrule está en ruinas. Desde el primer minuto podés ir a donde quieras, trepar lo que veas y resolver cada problema a tu manera. Si algo parece posible, probalo: casi siempre funciona."
   },
@@ -363,17 +782,40 @@
     "id": "split-fiction",
     "order": 21,
     "name": "Split Fiction",
-    "platforms": ["pc", "ps5", "xboxseries", "switch2"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "xboxseries",
+      "switch2"
+    ],
     "genre": "Cooperativo",
     "year": 2025,
     "price": 5800,
     "stock": 8,
-    "players": ["sillon", "online"],
+    "players": {
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion", "historia"],
-      "challenge": ["equilibrado"],
-      "length": ["semanas"],
-      "world": ["ciencia", "fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "ciencia": 3,
+        "colorido": 1
+      }
     },
     "detail": "Dos escritoras quedan atrapadas dentro de sus propias historias: una de ciencia ficción y otra de fantasía. El juego salta de un mundo al otro y cambia las reglas todo el tiempo. Solo para dos personas, en el sillón o a distancia."
   },
@@ -381,17 +823,38 @@
     "id": "ghost-of-tsushima",
     "order": 22,
     "name": "Ghost of Tsushima",
-    "platforms": ["pc", "ps5", "ps4"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4"
+    ],
     "genre": "Acción y aventura",
     "year": 2020,
     "price": 6800,
     "stock": 4,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "online": 2
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["semanas", "meses"],
-      "world": ["real"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "explorar": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 1,
+        "real": 3
+      }
     },
     "detail": "La invasión mongola arrasa la isla y Jin Sakai es uno de los últimos samuráis en pie. Para salvarla tendrá que romper el código con el que lo criaron. Duelos precisos, sigilo y un viento que te muestra el camino en lugar de un mapa."
   },
@@ -399,17 +862,39 @@
     "id": "balatro",
     "order": 23,
     "name": "Balatro",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Roguelike",
     "year": 2024,
     "price": 2100,
     "stock": 20,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["pensar"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["rato"],
-      "world": ["colorido"]
+      "seek": {
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "colorido": 2
+      }
     },
     "detail": "Parece póker, pero el objetivo es romperlo. Sumá comodines con efectos absurdos hasta que un simple par valga millones. Cada partida dura poco, y ese es el problema: siempre entra una más."
   },
@@ -417,17 +902,37 @@
     "id": "donkey-kong-bananza",
     "order": 24,
     "name": "Donkey Kong Bananza",
-    "platforms": ["switch2"],
+    "platforms": [
+      "switch2"
+    ],
     "genre": "Plataformas",
     "year": 2025,
     "price": 8500,
     "stock": 10,
-    "players": ["solo", "sillon"],
+    "players": {
+      "solo": 3,
+      "sillon": 1
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["tranquilo"],
-      "length": ["semanas"],
-      "world": ["colorido", "fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "fantasia": 1,
+        "colorido": 3
+      }
     },
     "detail": "Donkey Kong baja al centro del planeta rompiendo casi todo lo que encuentra. Paredes, pisos y montañas se destruyen a golpes para abrir caminos y descubrir bananas. Lo acompaña Pauline, que canta para darle nuevos poderes."
   },
@@ -435,17 +940,38 @@
     "id": "horizon-forbidden-west",
     "order": 25,
     "name": "Horizon Forbidden West",
-    "platforms": ["pc", "ps5", "ps4"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4"
+    ],
     "genre": "Acción y aventura",
     "year": 2022,
     "price": 6000,
     "stock": 11,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "accion"],
-      "challenge": ["equilibrado"],
-      "length": ["meses", "semanas"],
-      "world": ["ciencia"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 2,
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3,
+        "real": 1
+      }
     },
     "detail": "Aloy viaja al Oeste Prohibido para descubrir por qué la tierra se está muriendo. En el camino la esperan tribus desconocidas y máquinas gigantes con forma de animal, que se desarman pieza por pieza con arco, trampas y buena puntería."
   },
@@ -453,17 +979,41 @@
     "id": "skyrim",
     "order": 26,
     "name": "Skyrim",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Rol",
     "year": 2011,
     "price": 3800,
     "stock": 10,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "historia"],
-      "challenge": ["tranquilo", "equilibrado"],
-      "length": ["meses"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 2,
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 2,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Los dragones volvieron y resulta que podés usar su voz como arma. Después de eso, el juego es tuyo: sé guerrero, mago o ladrón, sumate a un gremio, comprá una casa o ignorá la historia principal durante cien horas."
   },
@@ -471,17 +1021,34 @@
     "id": "metroid-prime-4",
     "order": 27,
     "name": "Metroid Prime 4: Beyond",
-    "platforms": ["switch2", "switch"],
+    "platforms": [
+      "switch2",
+      "switch"
+    ],
     "genre": "Acción y aventura",
     "year": 2025,
     "price": 8200,
     "stock": 7,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "accion"],
-      "challenge": ["equilibrado"],
-      "length": ["semanas"],
-      "world": ["ciencia"]
+      "seek": {
+        "accion": 3,
+        "historia": 1,
+        "explorar": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 2
+      },
+      "length": {
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
     },
     "detail": "Samus Aran queda varada en un planeta desconocido y suma poderes psíquicos a su armadura. Se juega en primera persona, pero importa más explorar y observar que disparar. Volver con una habilidad nueva cambia cada lugar."
   },
@@ -489,17 +1056,40 @@
     "id": "street-fighter-6",
     "order": 28,
     "name": "Street Fighter 6",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "switch2"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "switch2"
+    ],
     "genre": "Lucha",
     "year": 2023,
     "price": 5400,
     "stock": 10,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["desafio"],
-      "length": ["rato"],
-      "world": ["colorido", "real"]
+      "seek": {
+        "accion": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "real": 1,
+        "colorido": 3
+      }
     },
     "detail": "Ryu, Chun-Li y una nueva generación vuelven a la calle. Tiene controles simplificados para empezar hoy y profundidad para practicar durante años. Además del uno contra uno, trae una aventura con un personaje creado por vos."
   },
@@ -507,17 +1097,39 @@
     "id": "hollow-knight",
     "order": 29,
     "name": "Hollow Knight",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2017,
     "price": 2200,
     "stock": 12,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "accion"],
-      "challenge": ["desafio"],
-      "length": ["semanas", "meses"],
-      "world": ["fantasia", "colorido"]
+      "seek": {
+        "accion": 2,
+        "historia": 1,
+        "explorar": 3
+      },
+      "challenge": {
+        "equilibrado": 1,
+        "desafio": 3
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Bajo un pueblo casi vacío se esconde Hallownest, un reino de insectos en ruinas. Explorá sus túneles, sumá habilidades para llegar más lejos y enfrentá jefes tan difíciles como elegantes. Todo dibujado a mano y con una música que se queda con vos."
   },
@@ -525,17 +1137,35 @@
     "id": "the-last-of-us-2",
     "order": 30,
     "name": "The Last of Us Part II",
-    "platforms": ["pc", "ps5", "ps4"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4"
+    ],
     "genre": "Acción y aventura",
     "year": 2020,
     "price": 5900,
     "stock": 7,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "accion"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["semanas"],
-      "world": ["real"]
+      "seek": {
+        "accion": 2,
+        "historia": 3,
+        "explorar": 1
+      },
+      "challenge": {
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 1,
+        "real": 3
+      }
     },
     "detail": "Cinco años después del primer viaje, Ellie sale a buscar venganza en una Seattle tomada por facciones e infectados. Sigilo tenso, recursos escasos y una historia incómoda a propósito, que te hace mirar desde los dos lados."
   },
@@ -543,17 +1173,42 @@
     "id": "it-takes-two",
     "order": 31,
     "name": "It Takes Two",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch2", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
     "genre": "Cooperativo",
     "year": 2021,
     "price": 4200,
     "stock": 9,
-    "players": ["sillon", "online"],
+    "players": {
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["pensar", "historia"],
-      "challenge": ["tranquilo", "equilibrado"],
-      "length": ["semanas"],
-      "world": ["colorido", "fantasia"]
+      "seek": {
+        "accion": 2,
+        "historia": 2,
+        "explorar": 1,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 2,
+        "colorido": 3
+      }
     },
     "detail": "Una pareja al borde del divorcio queda convertida en muñecos y solo puede volver trabajando en equipo. Se juega siempre de a dos, y cada nivel les da herramientas distintas que se complementan. Buscá con quién antes de empezar."
   },
@@ -561,17 +1216,38 @@
     "id": "pokemon-legends-z-a",
     "order": 32,
     "name": "Pokémon Legends: Z-A",
-    "platforms": ["switch2", "switch"],
+    "platforms": [
+      "switch2",
+      "switch"
+    ],
     "genre": "Rol",
     "year": 2025,
     "price": 7900,
     "stock": 13,
-    "players": ["solo", "online"],
+    "players": {
+      "solo": 3,
+      "online": 1
+    },
     "traits": {
-      "seek": ["accion", "explorar"],
-      "challenge": ["tranquilo"],
-      "length": ["semanas", "meses"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 2,
+        "historia": 1,
+        "explorar": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "fantasia": 2,
+        "colorido": 3
+      }
     },
     "detail": "Ciudad Luminalia está en obras para que personas y Pokémon vivan juntos. Los combates son en tiempo real: hay que ubicarse bien y elegir el momento de cada ataque. De noche, la ciudad se vuelve un torneo."
   },
@@ -579,17 +1255,36 @@
     "id": "gran-turismo-7",
     "order": 33,
     "name": "Gran Turismo 7",
-    "platforms": ["ps5", "ps4"],
+    "platforms": [
+      "ps5",
+      "ps4"
+    ],
     "genre": "Carreras",
     "year": 2022,
     "price": 7000,
     "stock": 6,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 2,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["desafio"],
-      "length": ["rato"],
-      "world": ["real"]
+      "seek": {
+        "accion": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 2,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 2,
+        "meses": 3
+      },
+      "world": {
+        "real": 3
+      }
     },
     "detail": "Un simulador para quienes disfrutan los autos tanto como las carreras. Hay cientos para coleccionar, ajustar y fotografiar, y cada uno se maneja distinto. Bajar medio segundo en una curva se siente como ganar un campeonato."
   },
@@ -597,17 +1292,39 @@
     "id": "celeste",
     "order": 34,
     "name": "Celeste",
-    "platforms": ["pc", "ps4", "xboxone", "switch"],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2018,
     "price": 1900,
     "stock": 13,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "historia"],
-      "challenge": ["desafio"],
-      "length": ["semanas", "rato"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 3,
+        "historia": 2,
+        "explorar": 1,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 1,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "fantasia": 2,
+        "colorido": 2
+      }
     },
     "detail": "Madeline quiere llegar a la cima de una montaña y lo más difícil no son los saltos. Un juego de plataformas exigente pero amable, donde reintentar cuesta un segundo, con una historia honesta sobre la ansiedad."
   },
@@ -615,17 +1332,37 @@
     "id": "ori",
     "order": 35,
     "name": "Ori and the Will of the Wisps",
-    "platforms": ["pc", "xboxseries", "xboxone", "switch"],
+    "platforms": [
+      "pc",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2020,
     "price": 2900,
     "stock": 10,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["explorar", "historia"],
-      "challenge": ["equilibrado", "desafio"],
-      "length": ["semanas"],
-      "world": ["fantasia", "colorido"]
+      "seek": {
+        "accion": 2,
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 2
+      }
     },
     "detail": "Ori busca a su amiga perdida en un bosque que se apaga. Saltos fluidos, escapes que dejan sin aire y paisajes que parecen pintados. Hermoso y triste, a veces en la misma escena."
   },
@@ -633,17 +1370,34 @@
     "id": "god-of-war",
     "order": 36,
     "name": "God of War",
-    "platforms": ["pc", "ps4"],
+    "platforms": [
+      "pc",
+      "ps4"
+    ],
     "genre": "Acción y aventura",
     "year": 2018,
     "price": 5000,
     "stock": 7,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["accion", "historia"],
-      "challenge": ["equilibrado"],
-      "length": ["semanas"],
-      "world": ["fantasia"]
+      "seek": {
+        "accion": 3,
+        "historia": 3,
+        "explorar": 2,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
     },
     "detail": "Kratos dejó atrás el Olimpo y vive en las tierras nórdicas con su hijo Atreus. Un viaje para cumplir la última voluntad de la madre del chico los enfrenta a dioses, trolls y a su propia relación. Combate cercano y pesado, con un hacha que siempre vuelve a la mano."
   },
@@ -651,17 +1405,38 @@
     "id": "disco-elysium",
     "order": 37,
     "name": "Disco Elysium",
-    "platforms": ["pc", "ps5", "ps4", "xboxseries", "xboxone", "switch"],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
     "genre": "Rol",
     "year": 2019,
     "price": 3900,
     "stock": 6,
-    "players": ["solo"],
+    "players": {
+      "solo": 3
+    },
     "traits": {
-      "seek": ["historia", "pensar"],
-      "challenge": ["tranquilo"],
-      "length": ["semanas", "meses"],
-      "world": ["real"]
+      "seek": {
+        "historia": 3,
+        "explorar": 2,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 1
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "real": 2
+      }
     },
     "detail": "Te despertás sin memoria, con resaca y con un crimen por resolver. No hay combates tradicionales: se juega hablando, pensando y discutiendo con las voces de tu propia cabeza. Raro, divertido y muy bien escrito."
   },
@@ -669,17 +1444,34 @@
     "id": "mario-kart-8-deluxe",
     "order": 38,
     "name": "Mario Kart 8 Deluxe",
-    "platforms": ["switch"],
+    "platforms": [
+      "switch"
+    ],
     "genre": "Carreras",
     "year": 2017,
     "price": 6500,
     "stock": 16,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 1,
+      "sillon": 3,
+      "online": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["tranquilo"],
-      "length": ["rato"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 3
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 1,
+        "meses": 2
+      },
+      "world": {
+        "colorido": 3
+      }
     },
     "detail": "Ir primero no garantiza nada hasta cruzar la meta. Circuitos que suben por las paredes, objetos para arruinarle el día a cualquiera y partidas de hasta cuatro personas en la misma pantalla. Se aprende en cinco minutos."
   },
@@ -687,17 +1479,35 @@
     "id": "cuphead",
     "order": 39,
     "name": "Cuphead",
-    "platforms": ["pc", "ps4", "xboxone", "switch"],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
     "genre": "Plataformas",
     "year": 2017,
     "price": 2400,
     "stock": 1,
-    "players": ["solo", "sillon"],
+    "players": {
+      "solo": 3,
+      "sillon": 3
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["desafio"],
-      "length": ["rato"],
-      "world": ["colorido"]
+      "seek": {
+        "accion": 3
+      },
+      "challenge": {
+        "desafio": 3
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 1,
+        "colorido": 3
+      }
     },
     "detail": "Dos hermanos pierden una apuesta con el Diablo y tienen que cobrarle las deudas a medio mundo. Un desfile de jefes animados a mano como un dibujo de los años treinta, para jugar solo o de a dos. Es difícil, y lo sabe."
   },
@@ -705,18 +1515,1061 @@
     "id": "halo-mcc",
     "order": 40,
     "name": "Halo: The Master Chief Collection",
-    "platforms": ["pc", "xboxseries", "xboxone"],
+    "platforms": [
+      "pc",
+      "xboxseries",
+      "xboxone"
+    ],
     "genre": "Disparos",
     "year": 2014,
     "price": 4200,
     "stock": 0,
-    "players": ["solo", "sillon", "online"],
+    "players": {
+      "solo": 3,
+      "sillon": 3,
+      "online": 3
+    },
+    "without": {
+      "sillon": [
+        "pc"
+      ]
+    },
     "traits": {
-      "seek": ["accion"],
-      "challenge": ["equilibrado"],
-      "length": ["rato", "semanas"],
-      "world": ["ciencia"]
+      "seek": {
+        "accion": 3,
+        "historia": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 2,
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
     },
     "detail": "La historia del Jefe Maestro reunida en un solo juego, con sus campañas y su multijugador. Se puede cambiar entre los gráficos originales y los renovados en las dos primeras entregas. La mejor forma de empezar, o de volver."
+  },
+  {
+    "id": "portal-2",
+    "order": 41,
+    "name": "Portal 2",
+    "platforms": [
+      "pc",
+      "switch"
+    ],
+    "genre": "Puzles",
+    "year": 2011,
+    "price": 2200,
+    "stock": 14,
+    "players": {
+      "solo": 3,
+      "sillon": 3,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 2,
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 3
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Una pistola que abre portales, un laboratorio abandonado y una inteligencia artificial con muy mal carácter. Cada sala es un puzle que parece imposible hasta que hace clic. Tiene una campaña aparte para dos."
+  },
+  {
+    "id": "xcom-2",
+    "order": 42,
+    "name": "XCOM 2",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Estrategia",
+    "year": 2016,
+    "price": 3600,
+    "stock": 7,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "historia": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "equilibrado": 1,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 2,
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "La invasión ya la ganaron ellos y te toca liderar la resistencia. Combates por turnos en los que cada movimiento pesa y los soldados que perdés no vuelven. Exige pensar, y a veces rezar."
+  },
+  {
+    "id": "outer-wilds",
+    "order": 43,
+    "name": "Outer Wilds",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Aventura",
+    "year": 2019,
+    "price": 3000,
+    "stock": 9,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Un sistema solar chiquito, una nave de madera y un misterio de hace miles de años. No hay mejoras ni niveles: lo único que avanza es lo que vas entendiendo. Conviene jugarlo sabiendo lo menos posible."
+  },
+  {
+    "id": "subnautica",
+    "order": 44,
+    "name": "Subnautica",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2018,
+    "price": 3400,
+    "stock": 12,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Caés en un planeta cubierto de agua y tenés que arreglártelas. Juntá recursos, construí tu base y bajá cada vez más hondo, aunque algo se mueva allá abajo. Explorar da curiosidad y miedo en partes iguales."
+  },
+  {
+    "id": "civilization-6",
+    "order": 45,
+    "name": "Sid Meier's Civilization VI",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Estrategia",
+    "year": 2016,
+    "price": 4600,
+    "stock": 8,
+    "players": {
+      "solo": 3,
+      "sillon": 1,
+      "online": 2
+    },
+    "without": {
+      "sillon": [
+        "ps4",
+        "xboxone"
+      ],
+      "online": [
+        "switch"
+      ]
+    },
+    "traits": {
+      "seek": {
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "real": 3
+      }
+    },
+    "detail": "Llevá a un pueblo desde la Edad Antigua hasta la carrera espacial. Ciudades, ciencia, cultura, diplomacia o guerra: hay varias formas de ganar. El clásico de jugar un turno más y mirar la hora a las tres de la mañana."
+  },
+  {
+    "id": "red-dead-redemption",
+    "order": 46,
+    "name": "Red Dead Redemption",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "switch2",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2010,
+    "price": 4900,
+    "stock": 10,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 3,
+        "historia": 3,
+        "explorar": 2
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "real": 3
+      }
+    },
+    "detail": "John Marston quiere dejar atrás su pasado, y el gobierno lo obliga a buscar a sus viejos compañeros. El ocaso del Lejano Oeste entre duelos, cabalgatas y desierto. Un western con uno de los finales más recordados."
+  },
+  {
+    "id": "return-of-the-obra-dinn",
+    "order": 47,
+    "name": "Return of the Obra Dinn",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Puzles",
+    "year": 2018,
+    "price": 2600,
+    "stock": 6,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 2,
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 2,
+        "real": 2
+      }
+    },
+    "detail": "Un barco vuelve al puerto sin nadie a bordo y tu trabajo es averiguar qué le pasó a cada tripulante. Un reloj te muestra el instante de cada muerte; el resto lo deducís vos. Detectivesco de verdad."
+  },
+  {
+    "id": "nier-automata",
+    "order": 48,
+    "name": "NieR:Automata",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2017,
+    "price": 4400,
+    "stock": 7,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 3,
+        "historia": 3,
+        "explorar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "semanas": 3,
+        "meses": 2
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Androides y máquinas pelean por una Tierra que los humanos ya abandonaron. Combate veloz, música enorme y una historia que recién se completa al jugarla más de una vez."
+  },
+  {
+    "id": "firewatch",
+    "order": 49,
+    "name": "Firewatch",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Aventura",
+    "year": 2016,
+    "price": 1800,
+    "stock": 11,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 3,
+        "explorar": 2
+      },
+      "challenge": {
+        "tranquilo": 3
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 1
+      },
+      "world": {
+        "real": 3
+      }
+    },
+    "detail": "Un verano como guardabosques en Wyoming, con una radio como única compañía. Caminás, charlás con tu jefa y algo empieza a no cerrar. Corto, tranquilo y muy bien contado."
+  },
+  {
+    "id": "tetris-effect-connected",
+    "order": 50,
+    "name": "Tetris Effect: Connected",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Puzles",
+    "year": 2020,
+    "price": 3700,
+    "stock": 13,
+    "players": {
+      "solo": 3,
+      "sillon": 2,
+      "online": 2
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 3,
+        "meses": 1
+      },
+      "world": {
+        "ciencia": 1,
+        "colorido": 2
+      }
+    },
+    "detail": "El Tetris de siempre, con luces y música que responden a cada pieza. Sirve para diez minutos o para perder la tarde, solo o con otros. Relaja más de lo que parece."
+  },
+  {
+    "id": "dave-the-diver",
+    "order": 51,
+    "name": "Dave the Diver",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2023,
+    "price": 2700,
+    "stock": 9,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "historia": 1,
+        "explorar": 2,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 3,
+        "meses": 1
+      },
+      "world": {
+        "real": 1,
+        "colorido": 3
+      }
+    },
+    "detail": "De día buceás y pescás; de noche atendés un local de sushi. Entre una cosa y la otra aparecen jefes, granjas y personajes insólitos. Siempre queda algo por hacer antes de cerrar."
+  },
+  {
+    "id": "dredge",
+    "order": 52,
+    "name": "DREDGE",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Aventura",
+    "year": 2023,
+    "price": 2900,
+    "stock": 8,
+    "players": {
+      "solo": 3
+    },
+    "traits": {
+      "seek": {
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 2,
+        "real": 1
+      }
+    },
+    "detail": "Un pueblito pesquero, un barco modesto y aguas donde conviene no estar de noche. Pescá, vendé y mejorá la embarcación mientras descubrís qué pasa en esas islas. Calmo, con un fondo inquietante."
+  },
+  {
+    "id": "lego-star-wars-skywalker-saga",
+    "order": 53,
+    "name": "LEGO Star Wars: The Skywalker Saga",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2022,
+    "price": 4800,
+    "stock": 15,
+    "players": {
+      "solo": 3,
+      "sillon": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 2,
+        "historia": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 1
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 2,
+        "meses": 1
+      },
+      "world": {
+        "ciencia": 3,
+        "colorido": 3
+      }
+    },
+    "detail": "Las nueve películas en versión LEGO, con humor y cientos de personajes para desbloquear. Se puede recorrer la galaxia por cuenta propia o sumar a alguien en la misma pantalla."
+  },
+  {
+    "id": "dont-starve-together",
+    "order": 54,
+    "name": "Don't Starve Together",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Supervivencia",
+    "year": 2016,
+    "price": 1900,
+    "stock": 10,
+    "players": {
+      "solo": 1,
+      "sillon": 2,
+      "online": 3
+    },
+    "without": {
+      "sillon": [
+        "pc"
+      ]
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "explorar": 3,
+        "pensar": 2
+      },
+      "challenge": {
+        "equilibrado": 1,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3
+      }
+    },
+    "detail": "Un bosque hostil, dibujado como un cuento oscuro, en el que hay que comer, abrigarse y no volverse loco. Nadie te explica nada. Mucho mejor acompañado."
+  },
+  {
+    "id": "terraria",
+    "order": 55,
+    "name": "Terraria",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2011,
+    "price": 1700,
+    "stock": 17,
+    "players": {
+      "solo": 2,
+      "sillon": 2,
+      "online": 3
+    },
+    "without": {
+      "sillon": [
+        "pc"
+      ]
+    },
+    "traits": {
+      "seek": {
+        "accion": 2,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 2,
+        "ciencia": 1,
+        "colorido": 2
+      }
+    },
+    "detail": "Cavá, construí y peleá en un mundo en dos dimensiones que nunca se repite. Empieza con un hacha de cobre y termina con jefes enormes y castillos propios. Da para meses."
+  },
+  {
+    "id": "minecraft-dungeons",
+    "order": 56,
+    "name": "Minecraft Dungeons",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2020,
+    "price": 3900,
+    "stock": 12,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 3,
+        "explorar": 1
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 2
+      },
+      "length": {
+        "rato": 3,
+        "semanas": 1
+      },
+      "world": {
+        "fantasia": 2,
+        "colorido": 3
+      }
+    },
+    "detail": "El mundo de Minecraft convertido en juego de acción y botín. Mazmorras cortas, equipo para mejorar y hasta cuatro personas. Fácil de entender, ideal para jugar con chicos."
+  },
+  {
+    "id": "ea-sports-fc-27",
+    "order": 57,
+    "name": "EA SPORTS FC 27",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch2",
+      "switch"
+    ],
+    "genre": "Deportes",
+    "year": 2026,
+    "price": 8800,
+    "stock": 20,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 3
+      },
+      "challenge": {
+        "tranquilo": 1,
+        "equilibrado": 3,
+        "desafio": 1
+      },
+      "length": {
+        "rato": 3,
+        "meses": 3
+      },
+      "world": {
+        "real": 3
+      }
+    },
+    "detail": "La temporada nueva de fútbol, con ligas y clubes con licencia. Partidos rápidos en el sillón, modo carrera para armar tu equipo y rivales en línea a cualquier hora."
+  },
+  {
+    "id": "revenge-of-the-savage-planet",
+    "order": 58,
+    "name": "Revenge of the Savage Planet",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone"
+    ],
+    "genre": "Acción y aventura",
+    "year": 2025,
+    "price": 4700,
+    "stock": 6,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "historia": 1,
+        "explorar": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 3
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "ciencia": 3,
+        "colorido": 3
+      }
+    },
+    "detail": "Te despidieron a años luz de casa. Queda explorar planetas de colores imposibles, escanear bichos raros y sobrevivir con humor. Se puede hacer entero de a dos."
+  },
+  {
+    "id": "as-dusk-falls",
+    "order": 59,
+    "name": "As Dusk Falls",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone"
+    ],
+    "genre": "Aventura",
+    "year": 2022,
+    "price": 3300,
+    "stock": 5,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 2
+    },
+    "traits": {
+      "seek": {
+        "historia": 3,
+        "pensar": 1
+      },
+      "challenge": {
+        "tranquilo": 3
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 1
+      },
+      "world": {
+        "real": 3
+      }
+    },
+    "detail": "Un robo que sale mal une a dos familias durante treinta años. Se juega tomando decisiones, y si son varios, votando. Como ver una buena serie y discutirla en el momento."
+  },
+  {
+    "id": "children-of-morta",
+    "order": 60,
+    "name": "Children of Morta",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Roguelike",
+    "year": 2019,
+    "price": 2500,
+    "stock": 7,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 2
+    },
+    "without": {
+      "online": [
+        "ps4",
+        "xboxone",
+        "switch"
+      ]
+    },
+    "traits": {
+      "seek": {
+        "accion": 3,
+        "historia": 2
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 2
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 2
+      },
+      "world": {
+        "fantasia": 3
+      }
+    },
+    "detail": "Una familia entera defiende su montaña de la corrupción. Cada integrante pelea distinto, y entre incursión e incursión se cuenta la vida de la casa. Pixel art precioso."
+  },
+  {
+    "id": "trine-5",
+    "order": 61,
+    "name": "Trine 5: A Clockwork Conspiracy",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Plataformas",
+    "year": 2023,
+    "price": 3100,
+    "stock": 8,
+    "players": {
+      "solo": 2,
+      "sillon": 3,
+      "online": 2
+    },
+    "traits": {
+      "seek": {
+        "accion": 1,
+        "historia": 1,
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "tranquilo": 2,
+        "equilibrado": 3
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 2
+      }
+    },
+    "detail": "Un mago, una ladrona y un caballero resuelven puzles de física en escenarios de cuento. Cada problema tiene varias soluciones, y casi todas son más graciosas de a dos."
+  },
+  {
+    "id": "age-of-wonders-planetfall",
+    "order": 62,
+    "name": "Age of Wonders: Planetfall",
+    "platforms": [
+      "pc",
+      "ps4",
+      "xboxone"
+    ],
+    "genre": "Estrategia",
+    "year": 2019,
+    "price": 3500,
+    "stock": 4,
+    "players": {
+      "solo": 3,
+      "sillon": 1,
+      "online": 2
+    },
+    "traits": {
+      "seek": {
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 2
+      },
+      "length": {
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Facciones rivales se disputan los restos de un imperio espacial. Fundás colonias, negociás y resolvés cada batalla por turnos, unidad por unidad. Para quienes disfrutan planificar a largo plazo."
+  },
+  {
+    "id": "monster-hunter-rise",
+    "order": 63,
+    "name": "Monster Hunter Rise",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxseries",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Rol",
+    "year": 2021,
+    "price": 4500,
+    "stock": 10,
+    "players": {
+      "solo": 2,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "accion": 3,
+        "explorar": 1,
+        "pensar": 1
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 3
+      },
+      "length": {
+        "rato": 2,
+        "semanas": 1,
+        "meses": 3
+      },
+      "world": {
+        "fantasia": 3,
+        "colorido": 1
+      }
+    },
+    "detail": "Estudiá al monstruo, elegí el arma y salí a cazarlo, solo o en grupo. Con lo que conseguís fabricás equipo para ir por uno más grande. Catorce armas que se juegan muy distinto."
+  },
+  {
+    "id": "astroneer",
+    "order": 64,
+    "name": "Astroneer",
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xboxone",
+      "switch"
+    ],
+    "genre": "Supervivencia",
+    "year": 2019,
+    "price": 3200,
+    "stock": 9,
+    "players": {
+      "solo": 2,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "explorar": 3,
+        "pensar": 2
+      },
+      "challenge": {
+        "tranquilo": 3,
+        "equilibrado": 1
+      },
+      "length": {
+        "rato": 1,
+        "semanas": 2,
+        "meses": 2
+      },
+      "world": {
+        "ciencia": 3,
+        "colorido": 2
+      }
+    },
+    "detail": "Planetas para moldear a gusto con una herramienta que saca y pone terreno. Armá bases, vehículos y cohetes a tu ritmo. Exploración espacial amable, mejor con amigos."
+  },
+  {
+    "id": "factorio",
+    "order": 65,
+    "name": "Factorio",
+    "platforms": [
+      "pc",
+      "switch2",
+      "switch"
+    ],
+    "genre": "Estrategia",
+    "year": 2020,
+    "price": 4100,
+    "stock": 11,
+    "players": {
+      "solo": 3,
+      "online": 3
+    },
+    "traits": {
+      "seek": {
+        "explorar": 1,
+        "pensar": 3
+      },
+      "challenge": {
+        "equilibrado": 2,
+        "desafio": 2
+      },
+      "length": {
+        "meses": 3
+      },
+      "world": {
+        "ciencia": 3
+      }
+    },
+    "detail": "Te estrellaste en un planeta ajeno y para irte hay que construir una fábrica. Empieza con una cinta y termina con miles de máquinas. Siempre hay algo para optimizar."
   }
 ]
