@@ -1,7 +1,6 @@
-import { addDoc, collection } from 'firebase/firestore'
-import React, { useContext, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { db } from '../../firebase/config'
+import { useContext, useState } from 'react'
+import { Link } from 'react-router'
+import { crearOrden } from '../../datos/tienda'
 import { CartContext } from '../Context/CartContext'
 import swal from 'sweetalert'
 
@@ -10,10 +9,7 @@ const Checkout = () => {
     
     const {cart, limpiarCarrito} = useContext(CartContext)
 
-    let totalprice = 0
-
-
-    cart.map((item) => totalprice= item.subtot + totalprice)
+    const totalprice = cart.reduce((total, item) => total + item.subtot, 0)
 
     
 
@@ -31,13 +27,11 @@ const generarOrden = async () =>{
         total: totalprice
     }
 
-    const orderRef = collection(db, "ordenes");
-
-    const order1 = await addDoc(orderRef, orden)
+    const idOrden = await crearOrden(orden)
     
 
     swal({
-        title:`Gracias con comprar con nosotros, ${datos.nombre}, tu id de orden es ${order1.id}`,
+        title:`Gracias con comprar con nosotros, ${datos.nombre}, tu id de orden es ${idOrden}`,
         icon:"success",
         button:"Ok"
       })
@@ -103,11 +97,11 @@ const generarOrden = async () =>{
                     <form action="" className="formCheck" onSubmit={enviarDatos}>
                         <div className="inputCheck">
                             {/* <label>Nombre</label> */}
-                            <input type="text" name='nombre' placeholder="Ingresar nombre" className="inputsCheck" value={datos.name} onChange={inputChange}/>
+                            <input type="text" name='nombre' placeholder="Ingresar nombre" className="inputsCheck" value={datos.nombre} onChange={inputChange}/>
                         </div>
                         <div className="inputCheck">
                             {/* <label>Apellido</label> */}
-                            <input type="text" name="apellido" placeholder="Ingresar apellido" classname="inputsCheck" value={datos.apellido} onChange={inputChange}/>
+                            <input type="text" name="apellido" placeholder="Ingresar apellido" className="inputsCheck" value={datos.apellido} onChange={inputChange}/>
                         </div>
                         <div className="inputCheck">
                             {/* <label>Email</label> */}
@@ -118,14 +112,11 @@ const generarOrden = async () =>{
                     <div className="divResu">
                         <h3>Su resumen de compra:</h3>
                         {cart.map((el)=>
-                            <>
-                                <div className='resuCheck'>
+                                <div className='resuCheck' key={el.id}>
                                     <label><b>Nombre :</b>{el.name}</label>
                                     <label><b>Cantidad: </b>{el.count}</label>
                                     <label><b>Subtotal: </b>$ {el.subtot}</label>
                                 </div>
-                            
-                            </>
                         )}
                     </div>
                 </div>

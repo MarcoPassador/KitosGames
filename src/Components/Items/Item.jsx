@@ -1,8 +1,7 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import ItemCounter from './ItemCounter'
 
-function Item ({name, price, img, stocks, detail, id}) {
+function Item ({name, price, img, stocks, id}) {
 
 
   

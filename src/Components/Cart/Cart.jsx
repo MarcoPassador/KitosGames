@@ -1,6 +1,5 @@
-import React from 'react'
 import { useContext } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { CartContext } from '../Context/CartContext'
 
 const Cart = () => {
@@ -9,9 +8,7 @@ const Cart = () => {
 
     const {eliminarItem} = useContext(CartContext)
 
-    let totalprice = 0
-
-    cart.map((item) => totalprice= item.subtot + totalprice)
+    const totalprice = cart.reduce((total, item) => total + item.subtot, 0)
 
 
   return (
@@ -20,8 +17,7 @@ const Cart = () => {
           <h2>Carrito de compras</h2>
             {
               cart.map((item)=>
-              <>
-                <div className='cartItem'>
+                <div className='cartItem' key={item.id}>
                     <img src={item.img} alt="miniatura"/>
                     <div className='cartCont'>
                         <h3>{item.name}</h3>
@@ -34,7 +30,6 @@ const Cart = () => {
                       <button onClick={()=>eliminarItem(item.id)} className='btnCart'>X</button>
                     </div>
                 </div>
-              </>
               )
             }
 

@@ -1,6 +1,7 @@
-import React from "react";
 import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router";
 import { CartContext } from "../Context/CartContext";
 
 
@@ -16,7 +17,7 @@ const CartWidget = () =>{
         </>:
         <>
             <div>
-                <Link to="/carrito" className="cartIcon"><span className="cartnum">{cart.length}</span><i class="fas fa-shopping-cart fa-3x icos"></i> </Link>
+                <Link to="/carrito" className="cartIcon"><span className="cartnum">{cart.length}</span><FontAwesomeIcon icon={faCartShopping} size="3x"/> </Link>
             </div>
         </>
 

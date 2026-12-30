@@ -12,6 +12,10 @@ a{
   text-decoration: none;
 }
 
+.App{
+  text-align: center;
+}
+
 .headers{
   display: flex;
   flex-direction: column;

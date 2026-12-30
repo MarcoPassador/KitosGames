@@ -1,6 +1,6 @@
 import { useContext, useState } from "react"
 import { CartContext } from "../Context/CartContext"
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import swal from 'sweetalert';
 
 

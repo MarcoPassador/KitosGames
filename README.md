@@ -9,8 +9,6 @@ Este es un Proyecto para el curso de React dado por CoderHouse hecho por mi, Mar
  ### `npm install`
 
 Para instalar el proyecto  
-### `npm start`
+### `npm run dev`
 
-El Proyecto corre  en  **Localhost:3000/**
-
- ![image](/public/compra.gif)
+El proyecto corre en **http://localhost:5173/KitosGames/** con una copia local de los juegos, sin conectarse a la base.

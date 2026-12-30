@@ -1,13 +1,10 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import ItemCounter from './ItemCounter'
-import { useState } from 'react';
 import { CartContext } from '../Context/CartContext';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const ItemDetail = ({name, img, detail, stock, prices, id}) => {
   
-
-  const [count, setCount] = useState(1);
 
   const { inCart} = useContext(CartContext)
     
@@ -30,7 +27,7 @@ const ItemDetail = ({name, img, detail, stock, prices, id}) => {
               :
               <>
                 <div className='counterDetail'>
-                  <ItemCounter max={stock} count={count} setCount={setCount} name={name} prices={prices} img ={img} id={id}/>
+                  <ItemCounter max={stock} name={name} prices={prices} img ={img} id={id}/>
                 </div>
               </>
           }
