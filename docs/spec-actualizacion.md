@@ -94,5 +94,13 @@ Usa Canvas y un motor propio, sin framework de juegos. Phaser, Excalibur o Kapla
 ## Etapa 5: carrito y compra
 Cantidades, validación clara y una sola orden por compra. La orden no guarda datos personales.
 
+- **Cantidades:** se cambian en el carrito, entre 1 y el stock. Al llegar al tope lo dice. Si el stock bajó desde la última visita, la cantidad se ajusta y se avisa.
+- **Quitar y vaciar:** actúan en el momento y ofrecen deshacer, sin preguntar antes.
+- **Validación:** cada dato muestra su error debajo, al salir del campo o al enviar, y se corrige mientras se escribe. Al enviar con errores, el foco va al primero.
+- **Datos personales:** nombre, apellido y email se usan solo en la pantalla. No se guardan ni se envían, y el formulario lo aclara.
+- **Una sola orden:** el número de orden se genera antes de enviar y se conserva hasta que la compra termina. Reintentar escribe la misma orden, no otra.
+- **Demora:** si no hay respuesta en 15 segundos, avisa y permite reintentar con el carrito y los datos intactos.
+- **Confirmación:** una pantalla propia con el número de orden y el detalle. Reemplaza a sweetalert y a los avisos del navegador.
+
 ## Etapa 6: cierre
 Las dos versiones publicadas con un switch, pruebas, README y publicación.

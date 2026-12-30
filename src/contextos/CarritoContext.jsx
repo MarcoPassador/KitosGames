@@ -1,18 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { armarRenglones, leerItems, restaurarItems, sumar } from "../datos/carrito";
 import { useJuegos } from "./JuegosContext";
 
 const CLAVE = "kitosgames:carrito";
 
-const esValido = (item, indice, lista) =>
-  typeof item?.id === "string" &&
-  Number.isInteger(item.cantidad) &&
-  item.cantidad > 0 &&
-  lista.findIndex((otro) => otro?.id === item.id) === indice;
-
 const leer = () => {
   try {
-    const guardado = JSON.parse(localStorage.getItem(CLAVE));
-    return Array.isArray(guardado) ? guardado.filter(esValido) : [];
+    return leerItems(localStorage.getItem(CLAVE));
   } catch {
     return [];
   }
@@ -45,21 +39,21 @@ export const CarritoProvider = ({ children }) => {
   }, []);
 
   const valor = useMemo(() => {
-    const renglones = items.flatMap(({ id, cantidad }) => {
-      const juego = juegos.find((otro) => otro.id === id);
-      if (!juego?.stock) return [];
-      const disponible = Math.min(cantidad, juego.stock);
-      return [{ ...juego, cantidad: disponible, subtotal: juego.price * disponible }];
-    });
+    const renglones = armarRenglones(items, juegos);
 
     return {
+      items,
       renglones,
-      total: renglones.reduce((suma, { subtotal }) => suma + subtotal, 0),
+      total: sumar(renglones),
+      unidades: renglones.reduce((suma, { cantidad }) => suma + cantidad, 0),
       estaEnCarrito: (id) => renglones.some((renglon) => renglon.id === id),
       agregar: (id, cantidad) =>
         setItems((previos) => [...previos.filter((item) => item.id !== id), { id, cantidad }]),
+      cambiarCantidad: (id, cantidad) =>
+        setItems((previos) => previos.map((item) => (item.id === id ? { id, cantidad } : item))),
       quitar: (id) => setItems((previos) => previos.filter((item) => item.id !== id)),
       vaciar: () => setItems([]),
+      restaurar: (anteriores) => setItems((actuales) => restaurarItems(anteriores, actuales)),
     };
   }, [items, juegos]);
 

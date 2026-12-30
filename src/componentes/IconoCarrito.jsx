@@ -4,12 +4,12 @@ import { NavLink } from "react-router";
 import { useCarrito } from "../contextos/CarritoContext";
 
 const IconoCarrito = () => {
-  const cantidad = useCarrito().renglones.length;
+  const { unidades } = useCarrito();
 
   return (
-    <NavLink to="/carrito" className="header_carrito" aria-label={`Carrito, juegos: ${cantidad}`}>
+    <NavLink to="/carrito" className="header_carrito" aria-label={`Carrito, unidades: ${unidades}`}>
       <FontAwesomeIcon icon={faCartShopping} />
-      {cantidad > 0 && <span className="header_cantidad">{cantidad}</span>}
+      {unidades > 0 && <span className="header_cantidad">{unidades}</span>}
     </NavLink>
   );
 };

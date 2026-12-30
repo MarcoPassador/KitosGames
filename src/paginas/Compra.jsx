@@ -1,64 +1,40 @@
 import { useRef, useState } from "react";
-import swal from "sweetalert";
 import { AvisoVacio } from "../componentes/Aviso";
 import ConJuegos from "../componentes/ConJuegos";
+import FormularioCompra from "../componentes/FormularioCompra";
+import OrdenConfirmada from "../componentes/OrdenConfirmada";
+import Resumen from "../componentes/Resumen";
 import { useCarrito } from "../contextos/CarritoContext";
+import { armarOrden } from "../datos/carrito";
+import { cerrarOrden, numeroDeOrden } from "../datos/orden";
 import { crearOrden } from "../datos/tienda";
-import { precio } from "../utiles/formato";
 import { useTitulo } from "../utiles/useTitulo";
-
-const CAMPOS = [
-  { nombre: "nombre", etiqueta: "Nombre", tipo: "text", completar: "given-name", minimo: 2 },
-  { nombre: "apellido", etiqueta: "Apellido", tipo: "text", completar: "family-name", minimo: 2 },
-  { nombre: "email", etiqueta: "Email", tipo: "email", completar: "email", minimo: 5 },
-];
-
-const armarOrden = (datos, renglones, total) => ({
-  comprador: { datos },
-  item: renglones.map(({ id, name, price, cantidad, subtotal }) => ({
-    id,
-    name,
-    prices: price,
-    count: cantidad,
-    subtot: subtotal,
-  })),
-  total,
-});
 
 const Compra = () => {
   const { renglones, total, vaciar } = useCarrito();
-  const [datos, setDatos] = useState({ nombre: "", apellido: "", email: "" });
   const [situacion, setSituacion] = useState("lista");
+  const [confirmada, setConfirmada] = useState(null);
   const enviando = useRef(false);
   useTitulo("Finalizar compra");
 
-  const enviar = async (e) => {
-    e.preventDefault();
+  const comprar = async ({ nombre }) => {
     if (enviando.current) return;
-
-    const erroneo = CAMPOS.find(({ nombre, minimo }) => datos[nombre].trim().length < minimo);
-    if (erroneo) {
-      alert(`Revisá este dato: ${erroneo.etiqueta}`);
-      return;
-    }
-
     enviando.current = true;
     setSituacion("enviando");
     try {
-      const id = await crearOrden(armarOrden(datos, renglones, total));
-      swal({
-        title: `Gracias por comprar con nosotros, ${datos.nombre}, tu id de orden es ${id}`,
-        icon: "success",
-        button: "Ok",
-      });
+      const numero = numeroDeOrden();
+      await crearOrden(numero, armarOrden(renglones));
+      cerrarOrden();
+      setConfirmada({ numero, nombre: nombre.trim(), renglones, total });
       vaciar();
-      setSituacion("lista");
     } catch {
       setSituacion("error");
     } finally {
       enviando.current = false;
     }
   };
+
+  if (confirmada) return <OrdenConfirmada orden={confirmada} />;
 
   return (
     <div className="angosto">
@@ -68,45 +44,14 @@ const Compra = () => {
           <AvisoVacio>Tu carrito está vacío</AvisoVacio>
         ) : (
           <div className="compra">
-            <form className="compra_datos" onSubmit={enviar}>
-              <h2 className="compra_titulo">Tus datos</h2>
-              {CAMPOS.map(({ nombre, etiqueta, tipo, completar }) => (
-                <div className="campo" key={nombre}>
-                  <label htmlFor={nombre}>{etiqueta}</label>
-                  <input
-                    id={nombre}
-                    type={tipo}
-                    name={nombre}
-                    autoComplete={completar}
-                    value={datos[nombre]}
-                    onChange={(e) => setDatos({ ...datos, [nombre]: e.target.value })}
-                  />
-                </div>
-              ))}
-              {situacion === "error" && (
-                <p className="compra_error" role="alert">
-                  No pudimos registrar tu orden. Tu carrito sigue guardado: volvé a intentar.
-                </p>
-              )}
-              <button className="boton" disabled={situacion === "enviando"}>
-                {situacion === "enviando" ? "Enviando..." : "Finalizar"}
-              </button>
-            </form>
+            <FormularioCompra
+              enviando={situacion === "enviando"}
+              fallo={situacion === "error"}
+              alEnviar={comprar}
+            />
             <section className="compra_resumen">
               <h2 className="compra_titulo">Tu compra</h2>
-              <ul>
-                {renglones.map(({ id, name, cantidad, subtotal }) => (
-                  <li key={id}>
-                    <span>
-                      {cantidad} x {name}
-                    </span>
-                    <span>{precio(subtotal)}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="total">
-                Total <strong>{precio(total)}</strong>
-              </p>
+              <Resumen renglones={renglones} total={total} />
             </section>
           </div>
         )}

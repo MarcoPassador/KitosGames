@@ -7,8 +7,7 @@ export const traerJuegos = async () => {
 };
 
 // Sin conexión, addDoc deja la orden en espera y la envía después; una transacción falla en el momento
-export const crearOrden = async (orden) => {
-  const referencia = doc(collection(db, "ordenes"));
-  await runTransaction(db, async (transaccion) => transaccion.set(referencia, orden));
-  return referencia.id;
-};
+export const crearOrden = (numero, orden) =>
+  runTransaction(db, async (transaccion) => {
+    transaccion.set(doc(db, "ordenes", numero), orden);
+  });
