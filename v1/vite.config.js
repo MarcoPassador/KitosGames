@@ -13,7 +13,7 @@ const RUTAS = [
 
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
-  base: "/KitosGames/v1/",
+  base: process.env.VERCEL ? "/v1/" : "/KitosGames/v1/",
   plugins: [ajustes(), paginas(RUTAS)],
   resolve: { dedupe: ["react", "react-dom"] },
   build: {

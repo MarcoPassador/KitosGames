@@ -35,7 +35,7 @@ const versionUno = () => ({
 });
 
 export default defineConfig({
-  base: "/KitosGames/",
+  base: process.env.VERCEL ? "/" : "/KitosGames/",
   plugins: [react(), paginas(RUTAS), versionUno()],
   test: { include: ["src/**/*.test.js"] },
 });

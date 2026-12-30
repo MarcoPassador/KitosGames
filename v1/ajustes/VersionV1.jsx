@@ -8,7 +8,10 @@ const VersionV1 = () => {
   return (
     <>
       <div style={{ height: 64 }} />
-      <Version actual="1.0" otra={`/KitosGames/${enV2(pathname)}`} />
+      <Version
+        actual="1.0"
+        otra={`${import.meta.env.BASE_URL.replace(/v1\/?$/, "")}${enV2(pathname)}`}
+      />
     </>
   );
 };
