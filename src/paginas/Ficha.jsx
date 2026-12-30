@@ -5,11 +5,11 @@ import BotonCarrito from "../componentes/BotonCarrito";
 import Cantidad from "../componentes/Cantidad";
 import ConJuegos from "../componentes/ConJuegos";
 import Pantalla from "../componentes/Pantalla";
-import Plataforma from "../componentes/Plataforma";
+import Plataformas from "../componentes/Plataformas";
+import Portada from "../componentes/Portada";
 import TarjetaJuego from "../componentes/TarjetaJuego";
 import { useCarrito } from "../contextos/CarritoContext";
 import { useJuegos } from "../contextos/JuegosContext";
-import { buscarPlataforma } from "../datos/plataformas";
 import { precio } from "../utiles/formato";
 import { useTitulo } from "../utiles/useTitulo";
 
@@ -18,24 +18,26 @@ const OTROS = 4;
 const Detalle = ({ juego }) => {
   const { estaEnCarrito } = useCarrito();
   const [cantidad, setCantidad] = useState(1);
-  const plataforma = buscarPlataforma(juego.category);
 
   return (
     <>
       <nav className="migas" aria-label="Ubicación">
-        <Link to="/">Inicio</Link> /{" "}
-        {plataforma && (
-          <>
-            <Link to={`/juegos/${plataforma.id}`}>{plataforma.nombre}</Link> /{" "}
-          </>
-        )}
+        <Link to="/">Inicio</Link> / <Link to="/juegos">Juegos</Link> /{" "}
         <span aria-current="page">{juego.name}</span>
       </nav>
-      <Pantalla img={juego.img} className="ficha">
-        <img className="ficha_portada" src={juego.img} alt={`Portada de ${juego.name}`} />
+      <Pantalla juego={juego} className="ficha">
+        <Portada
+          className="ficha_portada"
+          juego={juego}
+          tamanos="(min-width: 640px) 380px, 300px"
+          conTexto
+        />
         <div className="ficha_datos">
-          <Plataforma id={juego.category} />
+          <Plataformas ids={juego.platforms} />
           <h1 className="ficha_nombre">{juego.name}</h1>
+          <p className="ficha_genero">
+            {juego.genre}, {juego.year}
+          </p>
           <p className="ficha_precio">{precio(juego.price)}</p>
           <p className="ficha_texto">{juego.detail}</p>
           <div className="ficha_compra">
@@ -71,7 +73,7 @@ const Ficha = () => {
 
   const otros = juegos
     .filter((otro) => otro.id !== id)
-    .sort((a, b) => (b.category === juego.category) - (a.category === juego.category))
+    .sort((a, b) => (b.genre === juego.genre) - (a.genre === juego.genre))
     .slice(0, OTROS);
 
   return (

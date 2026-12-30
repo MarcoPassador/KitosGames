@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "react-router";
 import { AvisoVacio } from "../componentes/Aviso";
 import ConJuegos from "../componentes/ConJuegos";
+import Portada from "../componentes/Portada";
 import { useCarrito } from "../contextos/CarritoContext";
 import { precio } from "../utiles/formato";
 import { useTitulo } from "../utiles/useTitulo";
@@ -22,7 +23,7 @@ const Carrito = () => {
             <ul className="renglones">
               {renglones.map((juego) => (
                 <li className="renglon" key={juego.id}>
-                  <img className="renglon_portada" src={juego.img} alt="" />
+                  <Portada className="renglon_portada" juego={juego} tamanos="72px" />
                   <div className="renglon_datos">
                     <h2 className="renglon_nombre">
                       <Link to={`/detalle/${juego.id}`}>{juego.name}</Link>

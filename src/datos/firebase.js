@@ -1,8 +1,8 @@
-import { collection, doc, getDocsFromServer, runTransaction } from "firebase/firestore";
+import { collection, doc, getDocsFromServer, orderBy, query, runTransaction } from "firebase/firestore";
 import { db } from "../firebase/config";
 
 export const traerJuegos = async () => {
-  const { docs } = await getDocsFromServer(collection(db, "juegos"));
+  const { docs } = await getDocsFromServer(query(collection(db, "catalogo"), orderBy("order")));
   return docs.map((juego) => ({ id: juego.id, ...juego.data() }));
 };
 

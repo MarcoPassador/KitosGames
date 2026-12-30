@@ -1,6 +1,8 @@
-const ESPERA = 10000;
+const ESPERA = 6000;
 
-const origen = () => (import.meta.env.DEV ? import("./local") : import("./firebase"));
+const traerLocal = () => import("./local");
+
+const traerOrigen = () => (import.meta.env.DEV ? traerLocal() : import("./firebase"));
 
 const conLimite = (promesa) => {
   let reloj;
@@ -10,6 +12,14 @@ const conLimite = (promesa) => {
   return Promise.race([promesa, limite]).finally(() => clearTimeout(reloj));
 };
 
-export const traerJuegos = () => conLimite(origen().then((datos) => datos.traerJuegos()));
+export const traerJuegos = async () => {
+  try {
+    const juegos = await conLimite(traerOrigen().then((datos) => datos.traerJuegos()));
+    if (juegos.length > 0) return juegos;
+  } catch {
+    // Si Firebase no responde, el catálogo sale de la copia local
+  }
+  return (await traerLocal()).traerJuegos();
+};
 
-export const crearOrden = async (orden) => (await origen()).crearOrden(orden);
+export const crearOrden = async (orden) => (await traerOrigen()).crearOrden(orden);

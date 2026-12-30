@@ -15,10 +15,9 @@ const CAMPOS = [
 
 const armarOrden = (datos, renglones, total) => ({
   comprador: { datos },
-  item: renglones.map(({ id, name, img, price, cantidad, subtotal }) => ({
+  item: renglones.map(({ id, name, price, cantidad, subtotal }) => ({
     id,
     name,
-    img,
     prices: price,
     count: cantidad,
     subtot: subtotal,

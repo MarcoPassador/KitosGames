@@ -22,8 +22,8 @@ const filtrar = (juegos, { categoria, buscar, rango, orden }) => {
   const texto = simplificar(buscar);
 
   const visibles = juegos.filter(
-    ({ name, category, price }) =>
-      (!categoria || category === categoria) &&
+    ({ name, platforms, price }) =>
+      (!categoria || platforms.includes(categoria)) &&
       simplificar(name).includes(texto) &&
       (!rango || (price >= rango.minimo && price <= rango.maximo))
   );

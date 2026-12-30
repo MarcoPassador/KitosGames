@@ -7,7 +7,8 @@ import { PLATAFORMAS } from "../datos/plataformas";
 import { precio } from "../utiles/formato";
 import ConJuegos from "./ConJuegos";
 import Pantalla from "./Pantalla";
-import Plataforma from "./Plataforma";
+import Plataformas from "./Plataformas";
+import Portada from "./Portada";
 
 const DESTACADOS = 5;
 
@@ -25,11 +26,11 @@ const Palanca = ({ lado }) => (
 
 const Destacado = ({ juego }) => (
   <article className="destacado" key={juego.id}>
-    <img className="destacado_portada" src={juego.img} alt={`Portada de ${juego.name}`} />
+    <Portada className="destacado_portada" juego={juego} tamanos="240px" conTexto />
     <div className="destacado_datos">
-      <Plataforma id={juego.category} />
+      <Plataformas ids={juego.platforms} />
       <h2 className="destacado_nombre">{juego.name}</h2>
-      <p className="destacado_texto">{juego.detail}</p>
+      <p className="destacado_texto">{juego.detail.split(". ")[0]}.</p>
       <div className="destacado_compra">
         <span className="destacado_precio">{precio(juego.price)}</span>
         <Link className="boton" to={`/detalle/${juego.id}`} aria-label={`Ver juego: ${juego.name}`}>
@@ -56,7 +57,7 @@ const Arcade = () => {
   return (
     <section className="arcade" aria-label="Juegos destacados">
       <h1 className="arcade_marquesina">Elegí tu próxima partida</h1>
-      <Pantalla img={juego?.img} className="arcade_pantalla">
+      <Pantalla juego={juego} className="arcade_pantalla">
         <div className="arcade_juego" aria-live="polite">
           <ConJuegos>{juego && <Destacado juego={juego} />}</ConJuegos>
         </div>

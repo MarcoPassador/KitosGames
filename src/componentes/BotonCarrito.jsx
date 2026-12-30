@@ -6,7 +6,7 @@ const BotonCarrito = ({ juego: { id, name, stock }, cantidad = 1, texto, classNa
   const { agregar, estaEnCarrito } = useCarrito();
   const recienAgregado = useRef(false);
 
-  if (!stock) return <p className="sin-stock">Sin stock</p>;
+  if (!stock) return <p className={`sin-stock ${className}`}>Sin stock</p>;
 
   if (estaEnCarrito(id)) {
     // El botón desaparece al usarlo: el foco pasa al link que lo reemplaza

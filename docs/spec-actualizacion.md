@@ -43,7 +43,13 @@ Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 ## Etapa 4: catálogo
 Más juegos, varias plataformas por juego, descripciones y portadas parejas y livianas.
 
-- La colección actual de Firebase no se modifica, porque la usa la versión 1.0.
+- **Juegos:** 16, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
+- **Descripciones:** propias, cortas y en el tono del sitio.
+- **Portadas:** todas de 600 x 900, en WebP y en dos tamaños, servidas desde el sitio.
+- **Direcciones:** las fichas llevan el nombre del juego, como `/detalle/elden-ring`.
+- **Otros juegos:** en la ficha aparecen primero los del mismo género.
+- **Firebase:** el catálogo nuevo va en una colección propia, `catalogo`. La colección `juegos` no se modifica, porque la usa la versión 1.0.
+- **Respaldo:** si Firebase no responde en 6 segundos o el catálogo está vacío, se usa la copia local. El aviso de error aparece solo si tampoco se puede leer la copia.
 
 ## Etapa 5: carrito y compra
 Cantidades, validación clara y una sola orden por compra. La orden no guarda datos personales.

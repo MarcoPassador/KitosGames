@@ -1,38 +1,178 @@
 [
   {
-    "id": "OQit3rE1Hn6zbrJkwBZr",
+    "id": "god-of-war",
+    "order": 1,
     "name": "God of War",
-    "category": "pc",
+    "platforms": ["pc", "ps4"],
+    "genre": "Acción y aventura",
+    "year": 2018,
     "price": 5000,
     "stock": 7,
-    "img": "img/juego1.jpg",
-    "detail": "Adéntrate en una aventura compleja y desconocida en la que explorarás una impresionante versión alternativa de una historia clásica. Únete a Kratos en un profundo viaje de reflexión, crecimiento, violencia y el deseo de convertirse en un hombre mejor por su hijo. En un mundo de monstruos, dragones y dioses, el peso de la responsabilidad recae sobre tus hombros. Y cuando tu vida está marcada por la sangre y el caos, ¿Cómo puedes evitar los errores del pasado para proteger tu futuro?"
+    "detail": "Kratos dejó atrás el Olimpo y vive en las tierras nórdicas con su hijo Atreus. Un viaje para cumplir la última voluntad de la madre del chico los enfrenta a dioses, trolls y a su propia relación. Combate cercano y pesado, con un hacha que siempre vuelve a la mano."
   },
   {
-    "id": "VNSZEP32pwiORjvjhto2",
+    "id": "elden-ring",
+    "order": 2,
     "name": "Elden Ring",
-    "category": "xbox",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Rol",
+    "year": 2022,
     "price": 7000,
     "stock": 15,
-    "img": "img/juego2.jpg",
-    "detail": "Álzate, Sinluz, y que la gracia te guíe para abrazar el poder del Círculo de Elden y encumbrarte como señor del Círculo en las Tierras Intermedias. Adentrate en un vasto mundo perfectamente conectado en el que los territorios abiertos estarán repletos de situaciones y mazmorras enormes con diseños complejos y tridimensionales. Mientras exploras, experimentarás el deleite de descubrir amenazas desconocidas y sobrecogedoras, y eso te haré sentir la emoción de la superación."
+    "detail": "Un mundo abierto enorme que no te dice adónde ir. Recorré las Tierras Intermedias a caballo, elegí tu forma de pelear y animate a jefes que exigen paciencia. Cada desvío esconde una cueva, un castillo o una derrota memorable."
   },
   {
-    "id": "kP7YiE1CXOhlOsoBR2Fh",
+    "id": "red-dead-redemption-2",
+    "order": 3,
+    "name": "Red Dead Redemption 2",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Acción y aventura",
+    "year": 2018,
+    "price": 5500,
+    "stock": 9,
+    "detail": "El Lejano Oeste se termina y la banda de Dutch van der Linde se queda sin lugar donde esconderse. Como Arthur Morgan, vas a robar trenes, cazar, pescar y decidir qué clase de hombre querés ser. Un mundo lleno de detalles, para recorrer sin apuro."
+  },
+  {
+    "id": "hollow-knight",
+    "order": 4,
+    "name": "Hollow Knight",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Indie",
+    "year": 2017,
+    "price": 2200,
+    "stock": 12,
+    "detail": "Bajo un pueblo casi vacío se esconde Hallownest, un reino de insectos en ruinas. Explorá sus túneles, sumá habilidades para llegar más lejos y enfrentá jefes tan difíciles como elegantes. Todo dibujado a mano y con una música que se queda con vos."
+  },
+  {
+    "id": "forza-horizon-5",
+    "order": 5,
+    "name": "Forza Horizon 5",
+    "platforms": ["pc", "xbox"],
+    "genre": "Carreras",
+    "year": 2021,
+    "price": 6500,
+    "stock": 6,
+    "detail": "Un festival de autos en un México de desiertos, selvas, playas y un volcán. Corré en ruta, en tierra o a campo traviesa con cientos de autos, solo o con amigos. Ideal tanto para competir como para manejar escuchando la radio."
+  },
+  {
+    "id": "horizon-forbidden-west",
+    "order": 6,
     "name": "Horizon Forbidden West",
-    "category": "ps4",
+    "platforms": ["pc", "ps4"],
+    "genre": "Acción y aventura",
+    "year": 2022,
     "price": 6000,
     "stock": 11,
-    "img": "img/juego4.png",
-    "detail": "Únete a Aloy mientras desafía el Oeste Prohibido, una frontera majestuosa, aunque peligrosa, en la que se ocultan nuevas y misteriosas amenazas. Explora tierras remotas, enfréntate a máquinas más grandes e imponentes y descubre increíbles tribus en tu regreso a un futuro lejano en el mundo apocalíptico de Horizon. La tierra se muere. Las rugientes tormentas y una desolación imparable causan estragos entre lo que queda de la humanidad, unas cuantas tribus dispersas, mientras nuevas y temibles máquinas merodean por sus fronteras. La vida en la Tierra se enfrenta a una nueva extinción y nadie sabe por qué."
+    "detail": "Aloy viaja al Oeste Prohibido para descubrir por qué la tierra se está muriendo. En el camino la esperan tribus desconocidas y máquinas gigantes con forma de animal, que se desarman pieza por pieza con arco, trampas y buena puntería."
   },
   {
-    "id": "r3cCufhXC9iNnimq71a9",
+    "id": "skyrim",
+    "order": 7,
     "name": "Skyrim",
-    "category": "pc",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Rol",
+    "year": 2011,
     "price": 3800,
     "stock": 10,
-    "img": "img/juego3.png",
-    "detail": "Skyrim, ganador de más de 200 premios al \"Juego del año\", da vida a la fantasía épica con un nivel de detalle asombroso. Skyrim reinventa y revoluciona la fantasía épica de mundo abierto, y dota de vida a un completo mundo virtual listo para ser explorado como se desee. Juega con cualquier tipo de personaje que puedas imaginar y haz lo que quieras: el legendario libre albedrío, la narrativa y las aventuras de The Elder Scrolls se han materializado como nunca antes."
+    "detail": "Los dragones volvieron y resulta que podés usar su voz como arma. Después de eso, el juego es tuyo: sé guerrero, mago o ladrón, sumate a un gremio, comprá una casa o ignorá la historia principal durante cien horas."
+  },
+  {
+    "id": "cyberpunk-2077",
+    "order": 8,
+    "name": "Cyberpunk 2077",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Rol",
+    "year": 2020,
+    "price": 5800,
+    "stock": 8,
+    "detail": "En Night City todo se compra, incluso el cuerpo. Sos V, a quien un robo le sale mal y le deja un chip en la cabeza con el fantasma de una estrella de rock. Resolvé cada misión a los tiros, en silencio o hackeando todo a tu paso."
+  },
+  {
+    "id": "hades",
+    "order": 9,
+    "name": "Hades",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Indie",
+    "year": 2020,
+    "price": 2800,
+    "stock": 14,
+    "detail": "Zagreo quiere escaparse del Inframundo y su padre, Hades, no piensa dejarlo. Cada intento cambia las salas, los enemigos y los poderes que te regalan los dioses. Morir es parte del plan: siempre volvés con algo nuevo, aunque sea una charla."
+  },
+  {
+    "id": "resident-evil-4",
+    "order": 10,
+    "name": "Resident Evil 4",
+    "platforms": ["pc", "ps4"],
+    "genre": "Terror",
+    "year": 2023,
+    "price": 7500,
+    "stock": 5,
+    "detail": "Leon Kennedy busca a la hija del presidente en un pueblo español donde nadie parece estar bien. La nueva versión de un clásico, con más tensión y mejores controles. Contá las balas, cuidá el maletín y no te confíes."
+  },
+  {
+    "id": "stardew-valley",
+    "order": 11,
+    "name": "Stardew Valley",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Indie",
+    "year": 2016,
+    "price": 2000,
+    "stock": 20,
+    "detail": "Heredás la granja abandonada de tu abuelo y dejás la oficina para siempre. Plantá, criá animales, pescá, bajá a las minas y hacete amigo de todo el pueblo. Un día más se convierte en una temporada sin que te des cuenta."
+  },
+  {
+    "id": "the-witcher-3",
+    "order": 12,
+    "name": "The Witcher 3: Wild Hunt",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Rol",
+    "year": 2015,
+    "price": 3500,
+    "stock": 3,
+    "detail": "Geralt de Rivia caza monstruos por encargo mientras busca a Ciri, a quien quiere como a una hija. Las misiones secundarias tienen mejores historias que muchos juegos enteros, y casi ninguna decisión sale gratis. Reservá tiempo para las cartas."
+  },
+  {
+    "id": "ghost-of-tsushima",
+    "order": 13,
+    "name": "Ghost of Tsushima",
+    "platforms": ["pc", "ps4"],
+    "genre": "Acción y aventura",
+    "year": 2020,
+    "price": 6800,
+    "stock": 4,
+    "detail": "La invasión mongola arrasa la isla y Jin Sakai es uno de los últimos samuráis en pie. Para salvarla tendrá que romper el código con el que lo criaron. Duelos precisos, sigilo y un viento que te muestra el camino en lugar de un mapa."
+  },
+  {
+    "id": "celeste",
+    "order": 14,
+    "name": "Celeste",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Indie",
+    "year": 2018,
+    "price": 1900,
+    "stock": 13,
+    "detail": "Madeline quiere llegar a la cima de una montaña y lo más difícil no son los saltos. Un juego de plataformas exigente pero amable, donde reintentar cuesta un segundo, con una historia honesta sobre la ansiedad."
+  },
+  {
+    "id": "halo-mcc",
+    "order": 15,
+    "name": "Halo: The Master Chief Collection",
+    "platforms": ["pc", "xbox"],
+    "genre": "Disparos",
+    "year": 2014,
+    "price": 4200,
+    "stock": 0,
+    "detail": "La historia del Jefe Maestro reunida en un solo juego, con sus campañas y su multijugador. Se puede cambiar entre los gráficos originales y los renovados en las dos primeras entregas. La mejor forma de empezar, o de volver."
+  },
+  {
+    "id": "cuphead",
+    "order": 16,
+    "name": "Cuphead",
+    "platforms": ["pc", "ps4", "xbox"],
+    "genre": "Indie",
+    "year": 2017,
+    "price": 2400,
+    "stock": 1,
+    "detail": "Dos hermanos pierden una apuesta con el Diablo y tienen que cobrarle las deudas a medio mundo. Un desfile de jefes animados a mano como un dibujo de los años treinta, para jugar solo o de a dos. Es difícil, y lo sabe."
   }
 ]

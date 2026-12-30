@@ -67,6 +67,19 @@ svg {
     max-width: 100%;
 }
 
+img {
+    height: auto;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 a {
     color: inherit;
 }
@@ -305,15 +318,21 @@ a.boton-agregado:hover {
 
 /* Piezas compartidas */
 
-.plataforma {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    gap: 6px;
+.plataformas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     font-size: 15px;
     font-weight: 500;
     line-height: 1.2;
     color: var(--texto-suave);
+}
+
+.plataformas li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .pantalla {
@@ -352,9 +371,16 @@ a.boton-agregado:hover {
 }
 
 .sin-stock {
-    padding-block: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 8px 22px;
     font-weight: 700;
+    line-height: 1.2;
     color: var(--texto-suave);
+    border: 2px dashed var(--linea);
+    border-radius: var(--radio);
 }
 
 .campo {
@@ -486,7 +512,7 @@ a.boton-agregado:hover {
 
 .destacado_portada {
     width: 184px;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: 8px;
 }
@@ -507,10 +533,7 @@ a.boton-agregado:hover {
 }
 
 .destacado_texto {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
+    min-height: 3em;
 }
 
 .destacado_compra {
@@ -723,7 +746,7 @@ a.boton-agregado:hover {
 
 .tarjeta_portada {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     background-color: var(--superficie);
     border-radius: var(--radio);
@@ -776,7 +799,7 @@ a.boton-agregado:hover {
 .ficha_portada {
     width: 100%;
     max-width: 300px;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: var(--radio);
 }
@@ -792,8 +815,13 @@ a.boton-agregado:hover {
     font-size: clamp(32px, 4.4vw, 52px);
 }
 
+.ficha_genero {
+    margin-top: 6px;
+    color: var(--texto-suave);
+}
+
 .ficha_precio {
-    margin-block: 12px 20px;
+    margin-block: 16px 20px;
     font-family: var(--titulos);
     font-size: 34px;
     line-height: 1;
@@ -835,7 +863,7 @@ a.boton-agregado:hover {
 .renglon_portada {
     grid-row: 1 / 3;
     width: 72px;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
     border-radius: 6px;
 }
@@ -958,7 +986,7 @@ a.boton-agregado:hover {
     }
 
     .arcade_juego {
-        min-height: 380px;
+        min-height: 424px;
     }
 
     .destacado {
