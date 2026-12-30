@@ -1,13 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { buscarPlataforma } from "../datos/plataformas";
-import { PREGUNTAS } from "../datos/recomendador";
+import { TOTAL } from "../datos/recomendador";
 import { precio } from "../utiles/formato";
 import BotonCarrito from "./BotonCarrito";
 import Portada from "./Portada";
 
-const GUSTOS = PREGUNTAS.length - 1;
+const GUSTOS = TOTAL - 2;
 const LISTA = new Intl.ListFormat("es");
+
+const aclararVersion = (plataforma, versiones) => {
+  const elegida = buscarPlataforma(plataforma);
+  const nombres = LISTA.format(versiones.map((id) => buscarPlataforma(id).nombre));
+  if (!elegida) return ` Disponible para ${nombres}.`;
+  if (versiones.includes(plataforma)) return "";
+  return ` Es la versión de ${nombres}, que funciona en tu ${elegida.nombre}.`;
+};
 
 const CopiarLink = () => {
   const [texto, setTexto] = useState("Copiar link del resultado");
@@ -29,7 +37,7 @@ const CopiarLink = () => {
 };
 
 const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
-  const { juego, motivos, version } = sugeridos[marcada];
+  const { juego, motivos, versiones, seExcede } = sugeridos[marcada];
 
   return (
     <div className="recomendacion">
@@ -37,7 +45,7 @@ const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
       <div className="recomendacion_datos">
         <h2 className="recomendacion_nombre" ref={refFoco} tabIndex={-1}>
           <span className="maquina_dato">
-            {marcada === 0 ? "La máquina te recomienda" : "También te puede gustar"}
+            {marcada === 0 ? "El mago te recomienda" : "También te puede gustar"}
           </span>
           {juego.name}
         </h2>
@@ -45,8 +53,8 @@ const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
           Porque buscás {LISTA.format(motivos)}.{" "}
           <span className="recomendacion_total">
             Coincide en {motivos.length} de tus {GUSTOS} gustos.
-            {version !== plataforma &&
-              ` Es la versión de ${buscarPlataforma(version).nombre}, que funciona en tu ${buscarPlataforma(plataforma).nombre}.`}
+            {aclararVersion(plataforma, versiones)}
+            {seExcede && " Se pasa de tu presupuesto."}
           </span>
         </p>
         <p className="recomendacion_precio">{precio(juego.price)}</p>

@@ -8,7 +8,13 @@
     "year": 2022,
     "price": 7000,
     "stock": 15,
-    "traits": { "challenge": 2, "length": 2, "action": 0, "setting": -2 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["explorar", "accion"],
+      "challenge": ["desafio"],
+      "length": ["meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Un mundo abierto enorme que no te dice adónde ir. Recorré las Tierras Intermedias a caballo, elegí tu forma de pelear y animate a jefes que exigen paciencia. Cada desvío esconde una cueva, un castillo o una derrota memorable."
   },
   {
@@ -20,7 +26,13 @@
     "year": 2023,
     "price": 7800,
     "stock": 12,
-    "traits": { "challenge": 1, "length": 2, "action": -1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "pensar"],
+      "challenge": ["equilibrado"],
+      "length": ["meses"],
+      "world": ["fantasia", "colorido"]
+    },
     "detail": "Hyrule ahora también tiene islas en el cielo y un mundo entero bajo tierra. Link puede pegar objetos para armar puentes, autos o máquinas voladoras bastante discutibles. Una aventura enorme que premia las ideas raras."
   },
   {
@@ -32,7 +44,13 @@
     "year": 2022,
     "price": 7400,
     "stock": 8,
-    "traits": { "challenge": 1, "length": 2, "action": 1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "accion"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["semanas", "meses"],
+      "world": ["fantasia"]
+    },
     "detail": "El fin del mundo se acerca y Atreus quiere respuestas que Kratos preferiría evitar. Padre e hijo recorren los nueve reinos con más armas, más enemigos y conversaciones pendientes. Cierra la historia nórdica de la saga."
   },
   {
@@ -44,7 +62,13 @@
     "year": 2025,
     "price": 3200,
     "stock": 18,
-    "traits": { "challenge": 2, "length": 1, "action": 0, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["desafio"],
+      "length": ["semanas", "meses"],
+      "world": ["fantasia", "colorido"]
+    },
     "detail": "Hornet, la rival del primer juego, despierta cautiva en un reino desconocido y tiene que subir hasta la cima. Es más rápida y acrobática que el caballero, y sus enemigos también. Exigente, precioso y lleno de caminos ocultos."
   },
   {
@@ -56,7 +80,13 @@
     "year": 2023,
     "price": 6600,
     "stock": 11,
-    "traits": { "challenge": 1, "length": 2, "action": -2, "setting": -2 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["historia", "pensar"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Tenés un parásito en la cabeza y poco tiempo para sacarlo. Armá tu grupo, convencé, engañá o prendé fuego la habitación: los dados deciden y el juego responde a casi todo. Combate por turnos y consecuencias que duran horas."
   },
   {
@@ -68,7 +98,13 @@
     "year": 2025,
     "price": 8900,
     "stock": 14,
-    "traits": { "challenge": -2, "length": -2, "action": 1, "setting": 0 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["tranquilo"],
+      "length": ["rato"],
+      "world": ["colorido"]
+    },
     "detail": "Las pistas de Mario Kart se unen en un mundo abierto que se recorre manejando. Corré con veinticuatro participantes, aguantá en las carreras por eliminación o salí a pasear sin apuro. También se puede elegir a una vaca."
   },
   {
@@ -80,7 +116,13 @@
     "year": 2020,
     "price": 5800,
     "stock": 8,
-    "traits": { "challenge": 0, "length": 1, "action": 2, "setting": 1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "accion"],
+      "challenge": ["equilibrado"],
+      "length": ["meses", "semanas"],
+      "world": ["ciencia"]
+    },
     "detail": "En Night City todo se compra, incluso el cuerpo. Sos V, a quien un robo le sale mal y le deja un chip en la cabeza con el fantasma de una estrella de rock. Resolvé cada misión a los tiros, en silencio o hackeando todo a tu paso."
   },
   {
@@ -92,7 +134,13 @@
     "year": 2023,
     "price": 7600,
     "stock": 10,
-    "traits": { "challenge": -1, "length": 1, "action": 2, "setting": 1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "historia"],
+      "challenge": ["equilibrado", "tranquilo"],
+      "length": ["semanas"],
+      "world": ["real"]
+    },
     "detail": "Peter Parker y Miles Morales se reparten una Nueva York en problemas. Podés cambiar de uno a otro, balancearte entre edificios y planear con las alas del traje. También aparece un traje negro, y no trae buenas noticias."
   },
   {
@@ -104,7 +152,13 @@
     "year": 2020,
     "price": 2800,
     "stock": 14,
-    "traits": { "challenge": 1, "length": -2, "action": 2, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "historia"],
+      "challenge": ["desafio", "equilibrado"],
+      "length": ["rato"],
+      "world": ["fantasia"]
+    },
     "detail": "Zagreo quiere escaparse del Inframundo y su padre, Hades, no piensa dejarlo. Cada intento cambia las salas, los enemigos y los poderes que te regalan los dioses. Morir es parte del plan: siempre volvés con algo nuevo, aunque sea una charla."
   },
   {
@@ -116,7 +170,13 @@
     "year": 2020,
     "price": 6400,
     "stock": 11,
-    "traits": { "challenge": -2, "length": -1, "action": -2, "setting": -1 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["explorar"],
+      "challenge": ["tranquilo"],
+      "length": ["rato", "meses"],
+      "world": ["colorido"]
+    },
     "detail": "Te mudás a una isla desierta con una carpa y una deuda. De a poco la llenás de plantas, muebles y vecinos con mucha personalidad. El reloj del juego es el de verdad, así que alcanza con un rato por día."
   },
   {
@@ -128,7 +188,13 @@
     "year": 2015,
     "price": 3500,
     "stock": 3,
-    "traits": { "challenge": -1, "length": 2, "action": -1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "explorar"],
+      "challenge": ["equilibrado"],
+      "length": ["meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Geralt de Rivia caza monstruos por encargo mientras busca a Ciri, a quien quiere como a una hija. Las misiones secundarias tienen mejores historias que muchos juegos enteros, y casi ninguna decisión sale gratis. Reservá tiempo para las cartas."
   },
   {
@@ -140,7 +206,13 @@
     "year": 2024,
     "price": 7200,
     "stock": 9,
-    "traits": { "challenge": -1, "length": -2, "action": 1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["tranquilo", "equilibrado"],
+      "length": ["semanas", "rato"],
+      "world": ["colorido", "ciencia"]
+    },
     "detail": "Un robot diminuto busca a su tripulación, repartida por decenas de planetas. Cada nivel trae una idea nueva y la abandona antes de que canse. El control vibra, sopla y hace ruido como parte del juego."
   },
   {
@@ -152,7 +224,13 @@
     "year": 2025,
     "price": 6100,
     "stock": 9,
-    "traits": { "challenge": 1, "length": 2, "action": -1, "setting": -1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "pensar"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["semanas", "meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Cada año, una figura gigante pinta un número y todas las personas de esa edad desaparecen. La expedición 33 sale a detenerla. Combates por turnos en los que también hay que esquivar a tiempo, en un mundo inspirado en la Francia de 1900."
   },
   {
@@ -164,7 +242,13 @@
     "year": 2021,
     "price": 5200,
     "stock": 12,
-    "traits": { "challenge": 1, "length": -1, "action": 2, "setting": 1 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["equilibrado"],
+      "length": ["semanas", "rato"],
+      "world": ["ciencia"]
+    },
     "detail": "El Jefe Maestro vuelve a un anillo a medio destruir, ahora con zonas abiertas para encarar como quieras. El gancho cambia todo: sirve para trepar, robar vehículos o llegar volando a un enemigo."
   },
   {
@@ -176,7 +260,13 @@
     "year": 2017,
     "price": 6200,
     "stock": 8,
-    "traits": { "challenge": -2, "length": -1, "action": -1, "setting": -1 },
+    "players": ["solo", "sillon"],
+    "traits": {
+      "seek": ["explorar", "accion"],
+      "challenge": ["tranquilo"],
+      "length": ["semanas"],
+      "world": ["colorido"]
+    },
     "detail": "Mario viaja en un barco con forma de sombrero para frenar la boda de Bowser. Su gorra le permite controlar ranas, balas y hasta un dinosaurio. Cada reino está lleno de secretos y siempre queda una luna más por encontrar."
   },
   {
@@ -188,7 +278,13 @@
     "year": 2018,
     "price": 5500,
     "stock": 9,
-    "traits": { "challenge": -1, "length": 2, "action": 0, "setting": 2 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["historia", "explorar"],
+      "challenge": ["tranquilo", "equilibrado"],
+      "length": ["meses"],
+      "world": ["real"]
+    },
     "detail": "El Lejano Oeste se termina y la banda de Dutch van der Linde se queda sin lugar donde esconderse. Como Arthur Morgan, vas a robar trenes, cazar, pescar y decidir qué clase de hombre querés ser. Un mundo lleno de detalles, para recorrer sin apuro."
   },
   {
@@ -200,7 +296,13 @@
     "year": 2021,
     "price": 6500,
     "stock": 6,
-    "traits": { "challenge": -1, "length": -2, "action": 2, "setting": 2 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["tranquilo"],
+      "length": ["rato"],
+      "world": ["real"]
+    },
     "detail": "Un festival de autos en un México de desiertos, selvas, playas y un volcán. Corré en ruta, en tierra o a campo traviesa con cientos de autos, solo o con amigos. Ideal tanto para competir como para manejar escuchando la radio."
   },
   {
@@ -212,7 +314,13 @@
     "year": 2016,
     "price": 2000,
     "stock": 20,
-    "traits": { "challenge": -2, "length": -2, "action": -2, "setting": 0 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["pensar", "explorar"],
+      "challenge": ["tranquilo"],
+      "length": ["meses", "rato"],
+      "world": ["colorido", "real"]
+    },
     "detail": "Heredás la granja abandonada de tu abuelo y dejás la oficina para siempre. Plantá, criá animales, pescá, bajá a las minas y hacete amigo de todo el pueblo. Un día más se convierte en una temporada sin que te des cuenta."
   },
   {
@@ -224,7 +332,13 @@
     "year": 2023,
     "price": 7500,
     "stock": 5,
-    "traits": { "challenge": 2, "length": 0, "action": 2, "setting": 1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["desafio", "equilibrado"],
+      "length": ["semanas"],
+      "world": ["real"]
+    },
     "detail": "Leon Kennedy busca a la hija del presidente en un pueblo español donde nadie parece estar bien. La nueva versión de un clásico, con más tensión y mejores controles. Contá las balas, cuidá el maletín y no te confíes."
   },
   {
@@ -236,7 +350,13 @@
     "year": 2017,
     "price": 6900,
     "stock": 9,
-    "traits": { "challenge": 0, "length": 2, "action": -2, "setting": -1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "pensar"],
+      "challenge": ["equilibrado", "tranquilo"],
+      "length": ["meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Link despierta después de cien años y Hyrule está en ruinas. Desde el primer minuto podés ir a donde quieras, trepar lo que veas y resolver cada problema a tu manera. Si algo parece posible, probalo: casi siempre funciona."
   },
   {
@@ -248,7 +368,13 @@
     "year": 2025,
     "price": 5800,
     "stock": 8,
-    "traits": { "challenge": -1, "length": -1, "action": 2, "setting": -1 },
+    "players": ["sillon", "online"],
+    "traits": {
+      "seek": ["accion", "historia"],
+      "challenge": ["equilibrado"],
+      "length": ["semanas"],
+      "world": ["ciencia", "fantasia"]
+    },
     "detail": "Dos escritoras quedan atrapadas dentro de sus propias historias: una de ciencia ficción y otra de fantasía. El juego salta de un mundo al otro y cambia las reglas todo el tiempo. Solo para dos personas, en el sillón o a distancia."
   },
   {
@@ -260,7 +386,13 @@
     "year": 2020,
     "price": 6800,
     "stock": 4,
-    "traits": { "challenge": 1, "length": 1, "action": 1, "setting": 2 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["semanas", "meses"],
+      "world": ["real"]
+    },
     "detail": "La invasión mongola arrasa la isla y Jin Sakai es uno de los últimos samuráis en pie. Para salvarla tendrá que romper el código con el que lo criaron. Duelos precisos, sigilo y un viento que te muestra el camino en lugar de un mapa."
   },
   {
@@ -272,7 +404,13 @@
     "year": 2024,
     "price": 2100,
     "stock": 20,
-    "traits": { "challenge": 0, "length": -2, "action": -2, "setting": 1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["pensar"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["rato"],
+      "world": ["colorido"]
+    },
     "detail": "Parece póker, pero el objetivo es romperlo. Sumá comodines con efectos absurdos hasta que un simple par valga millones. Cada partida dura poco, y ese es el problema: siempre entra una más."
   },
   {
@@ -284,7 +422,13 @@
     "year": 2025,
     "price": 8500,
     "stock": 10,
-    "traits": { "challenge": -1, "length": 1, "action": 1, "setting": -2 },
+    "players": ["solo", "sillon"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["tranquilo"],
+      "length": ["semanas"],
+      "world": ["colorido", "fantasia"]
+    },
     "detail": "Donkey Kong baja al centro del planeta rompiendo casi todo lo que encuentra. Paredes, pisos y montañas se destruyen a golpes para abrir caminos y descubrir bananas. Lo acompaña Pauline, que canta para darle nuevos poderes."
   },
   {
@@ -296,7 +440,13 @@
     "year": 2022,
     "price": 6000,
     "stock": 11,
-    "traits": { "challenge": -1, "length": 2, "action": 1, "setting": -1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "accion"],
+      "challenge": ["equilibrado"],
+      "length": ["meses", "semanas"],
+      "world": ["ciencia"]
+    },
     "detail": "Aloy viaja al Oeste Prohibido para descubrir por qué la tierra se está muriendo. En el camino la esperan tribus desconocidas y máquinas gigantes con forma de animal, que se desarman pieza por pieza con arco, trampas y buena puntería."
   },
   {
@@ -308,7 +458,13 @@
     "year": 2011,
     "price": 3800,
     "stock": 10,
-    "traits": { "challenge": -1, "length": 2, "action": -2, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "historia"],
+      "challenge": ["tranquilo", "equilibrado"],
+      "length": ["meses"],
+      "world": ["fantasia"]
+    },
     "detail": "Los dragones volvieron y resulta que podés usar su voz como arma. Después de eso, el juego es tuyo: sé guerrero, mago o ladrón, sumate a un gremio, comprá una casa o ignorá la historia principal durante cien horas."
   },
   {
@@ -320,7 +476,13 @@
     "year": 2025,
     "price": 8200,
     "stock": 7,
-    "traits": { "challenge": 1, "length": 1, "action": 0, "setting": 0 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "accion"],
+      "challenge": ["equilibrado"],
+      "length": ["semanas"],
+      "world": ["ciencia"]
+    },
     "detail": "Samus Aran queda varada en un planeta desconocido y suma poderes psíquicos a su armadura. Se juega en primera persona, pero importa más explorar y observar que disparar. Volver con una habilidad nueva cambia cada lugar."
   },
   {
@@ -332,7 +494,13 @@
     "year": 2023,
     "price": 5400,
     "stock": 10,
-    "traits": { "challenge": 2, "length": -2, "action": 2, "setting": 1 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["desafio"],
+      "length": ["rato"],
+      "world": ["colorido", "real"]
+    },
     "detail": "Ryu, Chun-Li y una nueva generación vuelven a la calle. Tiene controles simplificados para empezar hoy y profundidad para practicar durante años. Además del uno contra uno, trae una aventura con un personaje creado por vos."
   },
   {
@@ -344,7 +512,13 @@
     "year": 2017,
     "price": 2200,
     "stock": 12,
-    "traits": { "challenge": 2, "length": 1, "action": -1, "setting": -1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "accion"],
+      "challenge": ["desafio"],
+      "length": ["semanas", "meses"],
+      "world": ["fantasia", "colorido"]
+    },
     "detail": "Bajo un pueblo casi vacío se esconde Hallownest, un reino de insectos en ruinas. Explorá sus túneles, sumá habilidades para llegar más lejos y enfrentá jefes tan difíciles como elegantes. Todo dibujado a mano y con una música que se queda con vos."
   },
   {
@@ -356,7 +530,13 @@
     "year": 2020,
     "price": 5900,
     "stock": 7,
-    "traits": { "challenge": 1, "length": 2, "action": 0, "setting": 2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "accion"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["semanas"],
+      "world": ["real"]
+    },
     "detail": "Cinco años después del primer viaje, Ellie sale a buscar venganza en una Seattle tomada por facciones e infectados. Sigilo tenso, recursos escasos y una historia incómoda a propósito, que te hace mirar desde los dos lados."
   },
   {
@@ -368,7 +548,13 @@
     "year": 2021,
     "price": 4200,
     "stock": 9,
-    "traits": { "challenge": -1, "length": -1, "action": 1, "setting": -1 },
+    "players": ["sillon", "online"],
+    "traits": {
+      "seek": ["pensar", "historia"],
+      "challenge": ["tranquilo", "equilibrado"],
+      "length": ["semanas"],
+      "world": ["colorido", "fantasia"]
+    },
     "detail": "Una pareja al borde del divorcio queda convertida en muñecos y solo puede volver trabajando en equipo. Se juega siempre de a dos, y cada nivel les da herramientas distintas que se complementan. Buscá con quién antes de empezar."
   },
   {
@@ -380,7 +566,13 @@
     "year": 2025,
     "price": 7900,
     "stock": 13,
-    "traits": { "challenge": -1, "length": 1, "action": 1, "setting": 0 },
+    "players": ["solo", "online"],
+    "traits": {
+      "seek": ["accion", "explorar"],
+      "challenge": ["tranquilo"],
+      "length": ["semanas", "meses"],
+      "world": ["colorido"]
+    },
     "detail": "Ciudad Luminalia está en obras para que personas y Pokémon vivan juntos. Los combates son en tiempo real: hay que ubicarse bien y elegir el momento de cada ataque. De noche, la ciudad se vuelve un torneo."
   },
   {
@@ -392,7 +584,13 @@
     "year": 2022,
     "price": 7000,
     "stock": 6,
-    "traits": { "challenge": 1, "length": -2, "action": 1, "setting": 2 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["desafio"],
+      "length": ["rato"],
+      "world": ["real"]
+    },
     "detail": "Un simulador para quienes disfrutan los autos tanto como las carreras. Hay cientos para coleccionar, ajustar y fotografiar, y cada uno se maneja distinto. Bajar medio segundo en una curva se siente como ganar un campeonato."
   },
   {
@@ -404,7 +602,13 @@
     "year": 2018,
     "price": 1900,
     "stock": 13,
-    "traits": { "challenge": 2, "length": -1, "action": -1, "setting": -1 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "historia"],
+      "challenge": ["desafio"],
+      "length": ["semanas", "rato"],
+      "world": ["colorido"]
+    },
     "detail": "Madeline quiere llegar a la cima de una montaña y lo más difícil no son los saltos. Un juego de plataformas exigente pero amable, donde reintentar cuesta un segundo, con una historia honesta sobre la ansiedad."
   },
   {
@@ -416,7 +620,13 @@
     "year": 2020,
     "price": 2900,
     "stock": 10,
-    "traits": { "challenge": 1, "length": 0, "action": -1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["explorar", "historia"],
+      "challenge": ["equilibrado", "desafio"],
+      "length": ["semanas"],
+      "world": ["fantasia", "colorido"]
+    },
     "detail": "Ori busca a su amiga perdida en un bosque que se apaga. Saltos fluidos, escapes que dejan sin aire y paisajes que parecen pintados. Hermoso y triste, a veces en la misma escena."
   },
   {
@@ -428,7 +638,13 @@
     "year": 2018,
     "price": 5000,
     "stock": 7,
-    "traits": { "challenge": 1, "length": 1, "action": 1, "setting": -2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["accion", "historia"],
+      "challenge": ["equilibrado"],
+      "length": ["semanas"],
+      "world": ["fantasia"]
+    },
     "detail": "Kratos dejó atrás el Olimpo y vive en las tierras nórdicas con su hijo Atreus. Un viaje para cumplir la última voluntad de la madre del chico los enfrenta a dioses, trolls y a su propia relación. Combate cercano y pesado, con un hacha que siempre vuelve a la mano."
   },
   {
@@ -440,7 +656,13 @@
     "year": 2019,
     "price": 3900,
     "stock": 6,
-    "traits": { "challenge": -1, "length": 1, "action": -2, "setting": 2 },
+    "players": ["solo"],
+    "traits": {
+      "seek": ["historia", "pensar"],
+      "challenge": ["tranquilo"],
+      "length": ["semanas", "meses"],
+      "world": ["real"]
+    },
     "detail": "Te despertás sin memoria, con resaca y con un crimen por resolver. No hay combates tradicionales: se juega hablando, pensando y discutiendo con las voces de tu propia cabeza. Raro, divertido y muy bien escrito."
   },
   {
@@ -452,7 +674,13 @@
     "year": 2017,
     "price": 6500,
     "stock": 16,
-    "traits": { "challenge": -2, "length": -2, "action": 1, "setting": -1 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["tranquilo"],
+      "length": ["rato"],
+      "world": ["colorido"]
+    },
     "detail": "Ir primero no garantiza nada hasta cruzar la meta. Circuitos que suben por las paredes, objetos para arruinarle el día a cualquiera y partidas de hasta cuatro personas en la misma pantalla. Se aprende en cinco minutos."
   },
   {
@@ -464,7 +692,13 @@
     "year": 2017,
     "price": 2400,
     "stock": 1,
-    "traits": { "challenge": 2, "length": -2, "action": 1, "setting": 0 },
+    "players": ["solo", "sillon"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["desafio"],
+      "length": ["rato"],
+      "world": ["colorido"]
+    },
     "detail": "Dos hermanos pierden una apuesta con el Diablo y tienen que cobrarle las deudas a medio mundo. Un desfile de jefes animados a mano como un dibujo de los años treinta, para jugar solo o de a dos. Es difícil, y lo sabe."
   },
   {
@@ -476,7 +710,13 @@
     "year": 2014,
     "price": 4200,
     "stock": 0,
-    "traits": { "challenge": 0, "length": -1, "action": 2, "setting": 0 },
+    "players": ["solo", "sillon", "online"],
+    "traits": {
+      "seek": ["accion"],
+      "challenge": ["equilibrado"],
+      "length": ["rato", "semanas"],
+      "world": ["ciencia"]
+    },
     "detail": "La historia del Jefe Maestro reunida en un solo juego, con sus campañas y su multijugador. Se puede cambiar entre los gráficos originales y los renovados en las dos primeras entregas. La mejor forma de empezar, o de volver."
   }
 ]

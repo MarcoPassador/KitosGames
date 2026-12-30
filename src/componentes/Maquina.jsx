@@ -1,31 +1,33 @@
-import {
-  faArrowRotateLeft,
-  faCaretLeft,
-  faCaretRight,
-  faCheck,
-  faGamepad,
-  faReply,
-} from "@fortawesome/free-solid-svg-icons";
+import { faArrowRotateLeft, faCheck, faGamepad, faReply } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
-import { PREGUNTAS, recomendar } from "../datos/recomendador";
+import { buscarPregunta, estaCompleta, recomendar, responder } from "../datos/recomendador";
 import { useRespuestas } from "../utiles/useRespuestas";
 import { AvisoVacio } from "./Aviso";
 import ConJuegos from "./ConJuegos";
+import Escena from "./Escena";
+import Guia from "./Guia";
 import Palanca from "./Palanca";
 import Pantalla from "./Pantalla";
-import Pregunta from "./Pregunta";
 import Recomendacion from "./Recomendacion";
 
-const PASOS = { ArrowLeft: -1, ArrowRight: 1 };
+const TECLAS = {
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  w: [0, -1],
+  s: [0, 1],
+  a: [-1, 0],
+  d: [1, 0],
+};
 
-const Flecha = ({ icono, ...resto }) => (
-  <button className="maquina_flecha" {...resto}>
-    <FontAwesomeIcon icon={icono} />
-  </button>
-);
+const estaEnUso = (maquina) => {
+  const { activeElement } = document;
+  return maquina.contains(activeElement) || activeElement.contains(maquina);
+};
 
 const Pulsador = ({ color, icono, children }) => (
   <>
@@ -39,68 +41,117 @@ const Pulsador = ({ color, icono, children }) => (
 const Maquina = () => {
   const { situacion, juegos } = useJuegos();
   const [respuestas, setRespuestas] = useRespuestas();
-  const [palanca, setPalanca] = useState({ movimientos: 0, lado: "" });
+  const [cofre, setCofre] = useState("");
+  const [pisada, setPisada] = useState(-1);
   const [marca, setMarca] = useState({ partida: "", indice: 0 });
   const maquina = useRef(null);
+  const palanca = useRef(null);
+  const motor = useRef(null);
   const refFoco = useRef(null);
+  const apretadas = useRef(new Set());
+  const ladoAnterior = useRef(0);
 
   const lista = situacion === "listo";
   const partida = respuestas.join("-");
-  const opciones = PREGUNTAS[respuestas.length]?.opciones;
-  const sugeridos = opciones ? [] : recomendar(juegos, respuestas);
-  const nombres = opciones ? opciones.map(({ nombre }) => nombre) : sugeridos.map(({ juego }) => juego.name);
+  const terminada = estaCompleta(respuestas) && cofre !== partida;
+  const clave = estaCompleta(respuestas) ? "cofre" : partida;
+  const sugeridos = terminada ? recomendar(juegos, respuestas) : [];
   const marcada = marca.partida === partida ? marca.indice : 0;
   const juego = sugeridos[marcada]?.juego;
 
   const marcar = (indice) => setMarca({ partida, indice });
 
-  const partidaVista = useRef(null);
-  useEffect(() => {
-    if (!lista) return;
-    const { activeElement } = document;
-    const cambio = partidaVista.current !== partida;
-    const enUso = activeElement === document.body || maquina.current.contains(activeElement);
-    const enOpciones = activeElement.matches(".pregunta_opcion");
-
-    if (cambio ? enUso : enOpciones) refFoco.current?.focus({ preventScroll: true });
-    if (cambio && partidaVista.current !== null) {
-      maquina.current.querySelector(".pantalla").scrollIntoView({ block: "nearest" });
+  const elegir = (id) => {
+    if (estaCompleta(respuestas)) {
+      setCofre("");
+      return;
     }
-    partidaVista.current = partida;
-  }, [lista, partida, marcada]);
-
-  // El segundo clic de un doble clic no responde la pregunta siguiente
-  const responder = (id, evento) => {
-    if (evento.detail < 2) setRespuestas([...respuestas, id]);
+    const nuevas = responder(respuestas, id);
+    if (estaCompleta(nuevas)) setCofre(nuevas.join("-"));
+    setRespuestas(nuevas);
   };
 
-  const mover = (paso) => {
-    setPalanca({ movimientos: palanca.movimientos + 1, lado: paso < 0 ? "izquierda" : "derecha" });
-    marcar((marcada + paso + nombres.length) % nombres.length);
+  const empujar = (x, y) => {
+    palanca.current.style.setProperty("--x", x);
+    palanca.current.style.setProperty("--y", y);
+    motor.current?.empujar(x, y);
+
+    const lado = Math.abs(x) > 0.5 ? Math.sign(x) : 0;
+    if (lado && lado !== ladoAnterior.current && sugeridos.length > 1) {
+      marcar((marcada + lado + sugeridos.length) % sugeridos.length);
+    }
+    ladoAnterior.current = lado;
   };
 
-  const usarTeclado = (evento) => {
-    const paso = PASOS[evento.key];
-    if (evento.repeat && evento.key === "Enter") evento.preventDefault();
-    if (!paso || !lista || nombres.length < 2 || evento.altKey || evento.ctrlKey || evento.metaKey) return;
-    evento.preventDefault();
-    mover(paso);
+  const empujarConTeclas = () => {
+    const suma = [...apretadas.current].reduce(([x, y], tecla) => [x + TECLAS[tecla][0], y + TECLAS[tecla][1]], [0, 0]);
+    empujar(...suma);
   };
+
+  const apretar = useEffectEvent((evento) => {
+    const { activeElement } = document;
+    if (!lista || !estaEnUso(maquina.current) || evento.altKey || evento.ctrlKey || evento.metaKey) return;
+
+    const tecla = evento.key.length === 1 ? evento.key.toLowerCase() : evento.key;
+    if (TECLAS[tecla] && (!terminada || TECLAS[tecla][0])) {
+      evento.preventDefault();
+      if (!terminada) maquina.current.querySelector(".escena").focus({ preventScroll: true });
+      apretadas.current.add(tecla);
+      empujarConTeclas();
+    } else if ((tecla === "Enter" || tecla === " ") && !terminada && !activeElement.closest("a, button")) {
+      evento.preventDefault();
+      if (!evento.repeat) motor.current?.espada();
+    }
+  });
+
+  const soltar = useEffectEvent((evento) => {
+    const tecla = evento.key?.length === 1 ? evento.key.toLowerCase() : evento.key;
+    if (evento.type === "blur") apretadas.current.clear();
+    else if (!apretadas.current.delete(tecla)) return;
+    empujarConTeclas();
+  });
+
+  useEffect(() => {
+    const alApretar = (evento) => apretar(evento);
+    const alSoltar = (evento) => soltar(evento);
+    window.addEventListener("keydown", alApretar);
+    window.addEventListener("keyup", alSoltar);
+    window.addEventListener("blur", alSoltar);
+    return () => {
+      window.removeEventListener("keydown", alApretar);
+      window.removeEventListener("keyup", alSoltar);
+      window.removeEventListener("blur", alSoltar);
+    };
+  }, []);
+
+  const momento = terminada ? partida : clave;
+  const momentoVisto = useRef(null);
+  useEffect(() => {
+    if (!lista || momentoVisto.current === momento) return;
+    if (estaEnUso(maquina.current)) {
+      const foco = refFoco.current ?? maquina.current.querySelector(".escena");
+      foco?.focus({ preventScroll: true });
+    }
+    const pantalla = maquina.current.querySelector(".pantalla");
+    (terminada ? pantalla : maquina.current).scrollIntoView({ block: "nearest" });
+    momentoVisto.current = momento;
+  }, [lista, momento, terminada]);
 
   return (
-    <section className="maquina" aria-labelledby="maquina-titulo" ref={maquina} onKeyDown={usarTeclado}>
+    <section className="maquina" aria-labelledby="maquina-titulo" ref={maquina}>
       <h1 className="maquina_marquesina" id="maquina-titulo">
         ¿Qué juego hoy?
       </h1>
       <Pantalla juego={juego} className="maquina_pantalla">
         <ConJuegos>
-          {opciones && (
-            <Pregunta
-              numero={respuestas.length}
-              marcada={marcada}
-              marcar={marcar}
-              responder={responder}
-              refFoco={refFoco}
+          {!terminada && (
+            <Escena
+              clave={clave}
+              pregunta={buscarPregunta(respuestas)}
+              motorRef={motor}
+              pisada={pisada}
+              alPisar={setPisada}
+              alElegir={elegir}
             />
           )}
           {juego && (
@@ -113,45 +164,33 @@ const Maquina = () => {
               refFoco={refFoco}
             />
           )}
-          {!opciones && !juego && (
-            <AvisoVacio Titulo="h2">No quedan juegos para esa plataforma</AvisoVacio>
+          {terminada && !juego && (
+            <AvisoVacio Titulo="h2">No quedan juegos para esa combinación</AvisoVacio>
           )}
         </ConJuegos>
       </Pantalla>
       <div className="maquina_tablero">
-        <div className="maquina_control">
-          <Flecha
-            icono={faCaretLeft}
-            aria-label="Palanca a la izquierda"
-            disabled={!lista || nombres.length < 2}
-            onClick={() => mover(-1)}
-          />
-          <Palanca key={palanca.movimientos} lado={palanca.lado} />
-          <Flecha
-            icono={faCaretRight}
-            aria-label="Palanca a la derecha"
-            disabled={!lista || nombres.length < 2}
-            onClick={() => mover(1)}
-          />
-          <span className="oculto" role="status">
-            {lista && nombres[marcada]}
-          </span>
-        </div>
+        <Guia terminada={terminada} />
+        <Palanca ref={palanca} empujar={empujar} />
+        <span className="oculto" role="status">
+          {juego?.name}
+        </span>
         <div className="maquina_botones">
           {juego ? (
-            <Link className="maquina_boton" to={`/detalle/${juego.id}`}>
+            <Link className="maquina_boton maquina_boton-principal" to={`/detalle/${juego.id}`}>
               <Pulsador color="rojo" icono={faGamepad}>
                 Ver juego
               </Pulsador>
             </Link>
           ) : (
             <button
-              className="maquina_boton"
-              disabled={!lista || !opciones}
-              onClick={(evento) => responder(opciones[marcada].id, evento)}
+              className="maquina_boton maquina_boton-principal"
+              disabled={!lista || terminada || pisada < 0}
+              onMouseDown={(evento) => evento.preventDefault()}
+              onClick={() => motor.current.espada()}
             >
               <Pulsador color="rojo" icono={faCheck}>
-                Elegir
+                Aceptar
               </Pulsador>
             </button>
           )}

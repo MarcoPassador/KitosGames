@@ -53,17 +53,22 @@ Más juegos, varias plataformas por juego, descripciones y portadas parejas y li
 - **Firebase:** el catálogo nuevo va en una colección propia, `catalogo`. La colección `juegos` no se modifica, porque la usa la versión 1.0.
 - **Respaldo:** si Firebase no responde en 6 segundos o el catálogo está vacío, se usa la copia local. El aviso de error aparece solo si tampoco se puede leer la copia.
 
-### Recomendador: ¿Qué juego hoy?
-Una máquina arcade recomienda un juego a partir de cinco preguntas. Es opcional.
+### Minijuego: ¿Qué juego hoy?
+Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete preguntas y al final recomienda un juego de la tienda. Es opcional.
 
-- **Inicio:** en lugar de la máquina, un banner fijo con la invitación y el botón "Empezar a jugar". Reemplaza a la portada de la etapa 3.
+- **Inicio:** un banner fijo en el que el mago invita a jugar, con el botón "Empezar a jugar". Reemplaza a la portada de la etapa 3.
 - **Máquina:** tiene su propia página, `/jugar`.
-- **Controles:** la palanca mueve la marca entre las opciones y el botón rojo elige, igual en todas las preguntas. También se puede tocar la opción, o usar las flechas del teclado y Enter. Los otros dos botones vuelven una pregunta y reinician.
-- **Preguntas:** plataforma, desafío, duración, ritmo y mundo.
-- **Cálculo:** cada juego tiene un valor de -2 a 2 en los cuatro gustos. Gana el que coincide con más respuestas; si empatan, el que las cumple con más fuerza.
-- **Qué puede salir:** solo juegos con stock que funcionen en la plataforma elegida. PS5, Xbox Series y Switch 2 incluyen los de la consola anterior, y el resultado lo aclara.
-- **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad y cuántos son. Se pasa de uno a otro con la palanca.
-- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=ps4-desafio-corta-accion-fantasia`. Sirve para compartir el resultado, y el botón atrás del navegador vuelve una pregunta.
+- **Cómo se juega:** se ve desde arriba. El personaje camina hasta la baldosa de una respuesta y levanta la espada para elegirla. Si no está sobre una baldosa, el mago explica qué hacer.
+- **Controles:** la palanca se arrastra hacia cualquier lado, con mouse o con el dedo; el botón rojo, "Aceptar", levanta la espada y solo se habilita sobre una baldosa. Con teclado, flechas o WASD y Enter o espacio. También se puede tocar una respuesta: el personaje va solo y la elige. Los otros dos botones vuelven una pregunta y reinician.
+- **Guía:** una línea arriba de los controles explica las formas de jugar: palanca y "Aceptar", o tocar la respuesta. En computadora suma el teclado, y en el resultado explica cómo ver las otras sugerencias.
+- **Preguntas:** consola, con quién, qué se busca, dificultad, tiempo, mundo y presupuesto. En Nintendo, la primera tiene un segundo paso para elegir el modelo.
+- **Escenarios:** bosque, pueblo, cueva, montaña nevada, desierto, playa y castillo. El final es en la torre del mago, con un cofre.
+- **Dibujos:** personajes, escenarios e íconos propios, hechos con píxeles en el código. No hay imágenes externas.
+- **Qué puede salir:** juegos con stock, para esa consola y para esa forma de jugar. En PlayStation y Xbox el resultado dice para qué modelos está; Switch 2 incluye los juegos de Switch, y también lo aclara.
+- **Cálculo:** cada juego tiene uno o dos valores en cuatro gustos (búsqueda, dificultad, tiempo y mundo), el principal primero. Van antes los que entran en el presupuesto; después gana el que coincide con más gustos y, si empatan, el que los cumple con su valor principal. Si ninguno entra en el presupuesto, el resultado lo avisa.
+- **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad. Se pasa de uno a otro con la palanca.
+- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta5000`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta.
+- **Accesibilidad:** las respuestas son botones reales. Con movimiento reducido no hay transiciones y el personaje llega al instante.
 - **Datos:** no usa servicios externos ni guarda nada de quien juega.
 
 ## Etapa 5: carrito y compra

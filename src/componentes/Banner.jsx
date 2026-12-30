@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
+import Dibujo from "./Dibujo";
 import Portada from "./Portada";
 
 const Banner = () => {
@@ -9,9 +10,10 @@ const Banner = () => {
     <section className="banner">
       <div className="banner_datos">
         <h1 className="banner_titulo">Elegí tu próxima partida</h1>
-        <p className="banner_texto">
-          ¿No sabés cuál? Respondé cinco preguntas y la máquina te recomienda un juego.
-        </p>
+        <div className="banner_mago">
+          <Dibujo nombre="mago" />
+          <p className="banner_globo">¿No sabés qué jugar? Respondé mis siete preguntas y te encuentro un juego.</p>
+        </div>
         <Link className="boton" to="/jugar">
           Empezar a jugar
         </Link>
