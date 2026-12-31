@@ -43,7 +43,7 @@ Identidad propia, portada, catálogo con buscador y filtros, y ficha completa.
 ## Etapa 4: catálogo
 Más juegos, varias plataformas por juego, descripciones y portadas parejas y livianas.
 
-- **Juegos:** 65, cada uno con las plataformas en las que salió, género y año. Precios y stock son de ejemplo; uno queda sin stock a propósito.
+- **Juegos:** 65, cada uno con las plataformas en las que salió, género y año. Precios, en dólares, y stock son de ejemplo; uno queda sin stock a propósito.
 - **Plataformas:** PC, PS5, PS4, Xbox Series X|S, Xbox One, Switch 2 y Switch. El menú las agrupa en PC, PlayStation, Xbox y Nintendo; el filtro permite elegir la marca o una consola.
 - **Géneros:** un filtro más, junto a los de plataforma, precio y orden.
 - **Descripciones:** propias, cortas y en el tono del sitio.
@@ -71,7 +71,7 @@ Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete preguntas y
 - **Evaluación:** tres revisores compararon a ciegas el cálculo anterior y el nuevo. En la ronda final, con partidas que no se usaron para ajustarlo, prefirieron el nuevo en 82 de 96 juicios.
 - **Límite conocido:** no hay un buen candidato para una historia realista, online y en Switch. En ese caso prioriza la historia.
 - **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad. Se pasa de uno a otro con la palanca.
-- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta5000`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta.
+- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta40`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta.
 - **Accesibilidad:** las respuestas son botones reales. Con movimiento reducido no hay transiciones y el personaje llega al instante.
 - **Datos:** no usa servicios externos ni guarda nada de quien juega.
 

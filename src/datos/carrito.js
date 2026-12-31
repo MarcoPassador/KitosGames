@@ -13,15 +13,18 @@ export const leerItems = (texto) => {
   }
 };
 
+const aCentavos = (valor) => Math.round(valor * 100) / 100;
+
 export const armarRenglones = (items, juegos) =>
   items.flatMap(({ id, cantidad: pedida }) => {
     const juego = juegos.find((otro) => otro.id === id);
     if (!juego?.stock) return [];
     const cantidad = Math.min(pedida, juego.stock);
-    return [{ ...juego, cantidad, ajustado: cantidad < pedida, subtotal: juego.price * cantidad }];
+    return [{ ...juego, cantidad, ajustado: cantidad < pedida, subtotal: aCentavos(juego.price * cantidad) }];
   });
 
-export const sumar = (renglones) => renglones.reduce((suma, { subtotal }) => suma + subtotal, 0);
+export const sumar = (renglones) =>
+  aCentavos(renglones.reduce((suma, { subtotal }) => suma + subtotal, 0));
 
 // Devuelve lo quitado a su lugar sin pisar lo que cambió después
 export const restaurarItems = (anteriores, actuales) => [

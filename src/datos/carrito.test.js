@@ -36,6 +36,22 @@ describe("armarRenglones", () => {
   });
 });
 
+it("no arrastra errores de redondeo en los centavos", () => {
+  const juegos = [
+    { id: "a", price: 19.99, stock: 9 },
+    { id: "b", price: 14.99, stock: 9 },
+  ];
+  const renglones = armarRenglones(
+    [
+      { id: "a", cantidad: 3 },
+      { id: "b", cantidad: 7 },
+    ],
+    juegos
+  );
+  expect(renglones.map(({ subtotal }) => subtotal)).toEqual([59.97, 104.93]);
+  expect(armarOrden(renglones).total).toBe(164.9);
+});
+
 describe("restaurarItems", () => {
   const [a, b, c] = ["a", "b", "c"].map((id) => ({ id, cantidad: 1 }));
 

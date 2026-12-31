@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const RESPUESTAS = ["PlayStation", "Por mi cuenta", "Acción", "Un desafío", "Unas semanas", "Fantasía", "Hasta $5.000"];
-const COMPLETA = "playstation-solo-accion-desafio-semanas-fantasia-hasta5000";
+const RESPUESTAS = ["PlayStation", "Por mi cuenta", "Acción", "Un desafío", "Unas semanas", "Fantasía", "Hasta US$ 40"];
+const COMPLETA = "playstation-solo-accion-desafio-semanas-fantasia-hasta40";
 
 const respuesta = (page, nombre) => page.locator(".opcion", { hasText: nombre });
 const aceptar = (page) => page.getByRole("button", { name: "Aceptar" });

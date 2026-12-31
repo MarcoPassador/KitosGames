@@ -81,8 +81,8 @@ const GUSTOS = [
 const PRESUPUESTO = {
   escena: "castillo",
   titulo: "¿Cuánto querés gastar?",
-  opciones: [5000, 7000, Infinity].map((maximo, i) => ({
-    id: ["hasta5000", "hasta7000", "sinlimite"][i],
+  opciones: [40, 60, Infinity].map((maximo, i) => ({
+    id: ["hasta40", "hasta60", "sinlimite"][i],
     nombre: maximo === Infinity ? "Sin límite" : `Hasta ${precio(maximo)}`,
     dibujo: ["moneda", "monedas", "gema"][i],
     maximo,

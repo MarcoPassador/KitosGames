@@ -81,4 +81,4 @@ La versión compilada lee el catálogo de Firebase.
 - `v1/ajustes`: lo que cambia al compilar la 1.0
 
 ## Créditos
-Los precios y el stock son de ejemplo, y la tienda no vende nada. Las marcas y las portadas pertenecen a sus dueños. El mago, el personaje y los escenarios del minijuego son propios. Íconos de [Font Awesome Free](https://fontawesome.com/license/free). Tipografías [Saira](https://fonts.google.com/specimen/Saira) y [Jersey 15](https://fonts.google.com/specimen/Jersey+15), con licencia OFL.
+Los precios, en dólares, y el stock son de ejemplo, y la tienda no vende nada. Las marcas y las portadas pertenecen a sus dueños. El mago, el personaje y los escenarios del minijuego son propios. Íconos de [Font Awesome Free](https://fontawesome.com/license/free). Tipografías [Saira](https://fonts.google.com/specimen/Saira) y [Jersey 15](https://fonts.google.com/specimen/Jersey+15), con licencia OFL.

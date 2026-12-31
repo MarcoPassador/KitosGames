@@ -7,10 +7,10 @@ import { Aviso } from "./Aviso";
 import TarjetaJuego from "./TarjetaJuego";
 
 const PRECIOS = [
-  { valor: "0-4000", nombre: "Hasta $4.000", minimo: 0, maximo: 4000 },
-  { valor: "4001-6000", nombre: "$4.001 a $6.000", minimo: 4001, maximo: 6000 },
-  { valor: "6001-7000", nombre: "$6.001 a $7.000", minimo: 6001, maximo: 7000 },
-  { valor: "7001-", nombre: "Más de $7.000", minimo: 7001, maximo: Infinity },
+  { valor: "0-20", nombre: "Hasta US$ 20", desde: 0, hasta: 20 },
+  { valor: "20-40", nombre: "US$ 20 a US$ 40", desde: 20, hasta: 40 },
+  { valor: "40-60", nombre: "US$ 40 a US$ 60", desde: 40, hasta: 60 },
+  { valor: "60-", nombre: "Más de US$ 60", desde: 60, hasta: Infinity },
 ];
 
 const ORDENES = {
@@ -28,7 +28,7 @@ const filtrar = (juegos, { categoria, buscar, genero, rango, orden }) => {
       (!consolas || consolas.some((id) => platforms.includes(id))) &&
       simplificar(name).includes(texto) &&
       (!genero || genre === genero) &&
-      (!rango || (price >= rango.minimo && price <= rango.maximo))
+      (!rango || (price > rango.desde && price <= rango.hasta))
   );
 
   return orden ? visibles.sort(orden.comparar) : visibles;

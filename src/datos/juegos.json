@@ -13,7 +13,7 @@
     ],
     "genre": "Rol",
     "year": 2022,
-    "price": 7000,
+    "price": 59.99,
     "stock": 15,
     "players": {
       "solo": 3,
@@ -48,7 +48,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2023,
-    "price": 7800,
+    "price": 69.99,
     "stock": 12,
     "players": {
       "solo": 3
@@ -87,7 +87,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2022,
-    "price": 7400,
+    "price": 69.99,
     "stock": 8,
     "players": {
       "solo": 3
@@ -129,7 +129,7 @@
     ],
     "genre": "Plataformas",
     "year": 2025,
-    "price": 3200,
+    "price": 19.99,
     "stock": 18,
     "players": {
       "solo": 3
@@ -165,7 +165,7 @@
     ],
     "genre": "Rol",
     "year": 2023,
-    "price": 6600,
+    "price": 59.99,
     "stock": 11,
     "players": {
       "solo": 3,
@@ -201,7 +201,7 @@
     ],
     "genre": "Carreras",
     "year": 2025,
-    "price": 8900,
+    "price": 79.99,
     "stock": 14,
     "players": {
       "solo": 1,
@@ -242,7 +242,7 @@
     ],
     "genre": "Rol",
     "year": 2020,
-    "price": 5800,
+    "price": 59.99,
     "stock": 8,
     "players": {
       "solo": 3
@@ -279,7 +279,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2023,
-    "price": 7600,
+    "price": 69.99,
     "stock": 10,
     "players": {
       "solo": 3
@@ -321,7 +321,7 @@
     ],
     "genre": "Roguelike",
     "year": 2020,
-    "price": 2800,
+    "price": 24.99,
     "stock": 14,
     "players": {
       "solo": 3
@@ -359,7 +359,7 @@
     ],
     "genre": "Simulación",
     "year": 2020,
-    "price": 6400,
+    "price": 59.99,
     "stock": 11,
     "players": {
       "solo": 3,
@@ -399,7 +399,7 @@
     ],
     "genre": "Rol",
     "year": 2015,
-    "price": 3500,
+    "price": 39.99,
     "stock": 3,
     "players": {
       "solo": 3
@@ -434,7 +434,7 @@
     ],
     "genre": "Plataformas",
     "year": 2024,
-    "price": 7200,
+    "price": 59.99,
     "stock": 9,
     "players": {
       "solo": 3
@@ -470,7 +470,7 @@
     ],
     "genre": "Rol",
     "year": 2025,
-    "price": 6100,
+    "price": 49.99,
     "stock": 9,
     "players": {
       "solo": 3
@@ -509,7 +509,7 @@
     ],
     "genre": "Disparos",
     "year": 2021,
-    "price": 5200,
+    "price": 59.99,
     "stock": 12,
     "players": {
       "solo": 3,
@@ -552,7 +552,7 @@
     ],
     "genre": "Plataformas",
     "year": 2017,
-    "price": 6200,
+    "price": 59.99,
     "stock": 8,
     "players": {
       "solo": 3,
@@ -591,7 +591,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2018,
-    "price": 5500,
+    "price": 59.99,
     "stock": 9,
     "players": {
       "solo": 3,
@@ -628,7 +628,7 @@
     ],
     "genre": "Carreras",
     "year": 2021,
-    "price": 6500,
+    "price": 59.99,
     "stock": 6,
     "players": {
       "solo": 3,
@@ -669,7 +669,7 @@
     ],
     "genre": "Simulación",
     "year": 2016,
-    "price": 2000,
+    "price": 14.99,
     "stock": 20,
     "players": {
       "solo": 3,
@@ -711,7 +711,7 @@
     ],
     "genre": "Terror",
     "year": 2023,
-    "price": 7500,
+    "price": 39.99,
     "stock": 5,
     "players": {
       "solo": 3
@@ -749,7 +749,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2017,
-    "price": 6900,
+    "price": 59.99,
     "stock": 9,
     "players": {
       "solo": 3
@@ -790,7 +790,7 @@
     ],
     "genre": "Cooperativo",
     "year": 2025,
-    "price": 5800,
+    "price": 49.99,
     "stock": 8,
     "players": {
       "sillon": 3,
@@ -830,7 +830,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2020,
-    "price": 6800,
+    "price": 59.99,
     "stock": 4,
     "players": {
       "solo": 3,
@@ -873,7 +873,7 @@
     ],
     "genre": "Roguelike",
     "year": 2024,
-    "price": 2100,
+    "price": 14.99,
     "stock": 20,
     "players": {
       "solo": 3
@@ -907,7 +907,7 @@
     ],
     "genre": "Plataformas",
     "year": 2025,
-    "price": 8500,
+    "price": 69.99,
     "stock": 10,
     "players": {
       "solo": 3,
@@ -947,7 +947,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2022,
-    "price": 6000,
+    "price": 59.99,
     "stock": 11,
     "players": {
       "solo": 3
@@ -990,7 +990,7 @@
     ],
     "genre": "Rol",
     "year": 2011,
-    "price": 3800,
+    "price": 39.99,
     "stock": 10,
     "players": {
       "solo": 3
@@ -1027,7 +1027,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2025,
-    "price": 8200,
+    "price": 69.99,
     "stock": 7,
     "players": {
       "solo": 3
@@ -1065,7 +1065,7 @@
     ],
     "genre": "Lucha",
     "year": 2023,
-    "price": 5400,
+    "price": 59.99,
     "stock": 10,
     "players": {
       "solo": 2,
@@ -1108,7 +1108,7 @@
     ],
     "genre": "Plataformas",
     "year": 2017,
-    "price": 2200,
+    "price": 14.99,
     "stock": 12,
     "players": {
       "solo": 3
@@ -1144,7 +1144,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2020,
-    "price": 5900,
+    "price": 49.99,
     "stock": 7,
     "players": {
       "solo": 3
@@ -1184,7 +1184,7 @@
     ],
     "genre": "Cooperativo",
     "year": 2021,
-    "price": 4200,
+    "price": 39.99,
     "stock": 9,
     "players": {
       "sillon": 3,
@@ -1222,7 +1222,7 @@
     ],
     "genre": "Rol",
     "year": 2025,
-    "price": 7900,
+    "price": 59.99,
     "stock": 13,
     "players": {
       "solo": 3,
@@ -1261,7 +1261,7 @@
     ],
     "genre": "Carreras",
     "year": 2022,
-    "price": 7000,
+    "price": 69.99,
     "stock": 6,
     "players": {
       "solo": 3,
@@ -1300,7 +1300,7 @@
     ],
     "genre": "Plataformas",
     "year": 2018,
-    "price": 1900,
+    "price": 19.99,
     "stock": 13,
     "players": {
       "solo": 3
@@ -1340,7 +1340,7 @@
     ],
     "genre": "Plataformas",
     "year": 2020,
-    "price": 2900,
+    "price": 29.99,
     "stock": 10,
     "players": {
       "solo": 3
@@ -1376,7 +1376,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2018,
-    "price": 5000,
+    "price": 39.99,
     "stock": 7,
     "players": {
       "solo": 3
@@ -1415,7 +1415,7 @@
     ],
     "genre": "Rol",
     "year": 2019,
-    "price": 3900,
+    "price": 39.99,
     "stock": 6,
     "players": {
       "solo": 3
@@ -1449,7 +1449,7 @@
     ],
     "genre": "Carreras",
     "year": 2017,
-    "price": 6500,
+    "price": 59.99,
     "stock": 16,
     "players": {
       "solo": 1,
@@ -1487,7 +1487,7 @@
     ],
     "genre": "Plataformas",
     "year": 2017,
-    "price": 2400,
+    "price": 19.99,
     "stock": 1,
     "players": {
       "solo": 3,
@@ -1522,7 +1522,7 @@
     ],
     "genre": "Disparos",
     "year": 2014,
-    "price": 4200,
+    "price": 39.99,
     "stock": 0,
     "players": {
       "solo": 3,
@@ -1565,7 +1565,7 @@
     ],
     "genre": "Puzles",
     "year": 2011,
-    "price": 2200,
+    "price": 9.99,
     "stock": 14,
     "players": {
       "solo": 3,
@@ -1604,7 +1604,7 @@
     ],
     "genre": "Estrategia",
     "year": 2016,
-    "price": 3600,
+    "price": 39.99,
     "stock": 7,
     "players": {
       "solo": 3
@@ -1644,7 +1644,7 @@
     ],
     "genre": "Aventura",
     "year": 2019,
-    "price": 3000,
+    "price": 24.99,
     "stock": 9,
     "players": {
       "solo": 3
@@ -1685,7 +1685,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2018,
-    "price": 3400,
+    "price": 29.99,
     "stock": 12,
     "players": {
       "solo": 3
@@ -1723,7 +1723,7 @@
     ],
     "genre": "Estrategia",
     "year": 2016,
-    "price": 4600,
+    "price": 39.99,
     "stock": 8,
     "players": {
       "solo": 3,
@@ -1773,7 +1773,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2010,
-    "price": 4900,
+    "price": 39.99,
     "stock": 10,
     "players": {
       "solo": 3
@@ -1811,7 +1811,7 @@
     ],
     "genre": "Puzles",
     "year": 2018,
-    "price": 2600,
+    "price": 19.99,
     "stock": 6,
     "players": {
       "solo": 3
@@ -1849,7 +1849,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2017,
-    "price": 4400,
+    "price": 39.99,
     "stock": 7,
     "players": {
       "solo": 3
@@ -1887,7 +1887,7 @@
     ],
     "genre": "Aventura",
     "year": 2016,
-    "price": 1800,
+    "price": 19.99,
     "stock": 11,
     "players": {
       "solo": 3
@@ -1924,7 +1924,7 @@
     ],
     "genre": "Puzles",
     "year": 2020,
-    "price": 3700,
+    "price": 39.99,
     "stock": 13,
     "players": {
       "solo": 3,
@@ -1967,7 +1967,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2023,
-    "price": 2700,
+    "price": 19.99,
     "stock": 9,
     "players": {
       "solo": 3
@@ -2009,7 +2009,7 @@
     ],
     "genre": "Aventura",
     "year": 2023,
-    "price": 2900,
+    "price": 24.99,
     "stock": 8,
     "players": {
       "solo": 3
@@ -2049,7 +2049,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2022,
-    "price": 4800,
+    "price": 39.99,
     "stock": 15,
     "players": {
       "solo": 3,
@@ -2091,7 +2091,7 @@
     ],
     "genre": "Supervivencia",
     "year": 2016,
-    "price": 1900,
+    "price": 14.99,
     "stock": 10,
     "players": {
       "solo": 1,
@@ -2136,7 +2136,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2011,
-    "price": 1700,
+    "price": 9.99,
     "stock": 17,
     "players": {
       "solo": 2,
@@ -2182,7 +2182,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2020,
-    "price": 3900,
+    "price": 19.99,
     "stock": 12,
     "players": {
       "solo": 2,
@@ -2224,7 +2224,7 @@
     ],
     "genre": "Deportes",
     "year": 2026,
-    "price": 8800,
+    "price": 69.99,
     "stock": 20,
     "players": {
       "solo": 2,
@@ -2263,7 +2263,7 @@
     ],
     "genre": "Acción y aventura",
     "year": 2025,
-    "price": 4700,
+    "price": 39.99,
     "stock": 6,
     "players": {
       "solo": 2,
@@ -2305,7 +2305,7 @@
     ],
     "genre": "Aventura",
     "year": 2022,
-    "price": 3300,
+    "price": 29.99,
     "stock": 5,
     "players": {
       "solo": 2,
@@ -2342,7 +2342,7 @@
     ],
     "genre": "Roguelike",
     "year": 2019,
-    "price": 2500,
+    "price": 21.99,
     "stock": 7,
     "players": {
       "solo": 2,
@@ -2389,7 +2389,7 @@
     ],
     "genre": "Plataformas",
     "year": 2023,
-    "price": 3100,
+    "price": 29.99,
     "stock": 8,
     "players": {
       "solo": 2,
@@ -2429,7 +2429,7 @@
     ],
     "genre": "Estrategia",
     "year": 2019,
-    "price": 3500,
+    "price": 29.99,
     "stock": 4,
     "players": {
       "solo": 3,
@@ -2469,7 +2469,7 @@
     ],
     "genre": "Rol",
     "year": 2021,
-    "price": 4500,
+    "price": 39.99,
     "stock": 10,
     "players": {
       "solo": 2,
@@ -2510,7 +2510,7 @@
     ],
     "genre": "Supervivencia",
     "year": 2019,
-    "price": 3200,
+    "price": 29.99,
     "stock": 9,
     "players": {
       "solo": 2,
@@ -2548,7 +2548,7 @@
     ],
     "genre": "Estrategia",
     "year": 2020,
-    "price": 4100,
+    "price": 34.99,
     "stock": 11,
     "players": {
       "solo": 3,

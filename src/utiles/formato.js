@@ -1,4 +1,10 @@
-export const precio = (valor) => `$${Number(valor).toLocaleString("es-AR")}`;
+const DOLARES = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "USD",
+  trailingZeroDisplay: "stripIfInteger",
+});
+
+export const precio = (valor) => DOLARES.format(valor);
 
 export const simplificar = (texto) =>
   texto

@@ -5,7 +5,7 @@ const Footer = () => (
     <div className="footer_barra">
       <Logo />
       <p>
-        Tienda de demostración: los precios y el stock son de ejemplo.
+        Tienda de demostración: los precios, en dólares, y el stock son de ejemplo.
         <br />
         Proyecto de <a href="https://github.com/MarcoPassador">Marco Passador</a>.
       </p>

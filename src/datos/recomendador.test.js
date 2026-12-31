@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import juegos from "./juegos.json";
 import { buscarPregunta, estaCompleta, leerRespuestas, recomendar, responder, TOTAL } from "./recomendador";
 
-const COMPLETA = ["playstation", "solo", "accion", "desafio", "semanas", "fantasia", "hasta5000"];
+const COMPLETA = ["playstation", "solo", "accion", "desafio", "semanas", "fantasia", "hasta40"];
 
 const crearJuego = (cambios) => ({
   id: "juego",
   platforms: ["pc"],
   players: { solo: 3 },
-  price: 3000,
+  price: 30,
   stock: 5,
   ...cambios,
   traits: {
@@ -20,7 +20,7 @@ const crearJuego = (cambios) => ({
   },
 });
 
-const idsPara = (plataforma, lista, { modo = "solo", presupuesto = "hasta5000" } = {}) =>
+const idsPara = (plataforma, lista, { modo = "solo", presupuesto = "hasta40" } = {}) =>
   recomendar(lista, [plataforma, modo, ...COMPLETA.slice(2, -1), presupuesto]).map(({ juego }) => juego.id);
 
 const todasLasPartidas = () => {
@@ -121,7 +121,7 @@ describe("recomendar", () => {
 
   it("deja para el final los que pasan el presupuesto", () => {
     const traits = { seek: {}, challenge: {}, length: {}, world: {} };
-    const lista = [crearJuego({ id: "caro", price: 9000 }), crearJuego({ id: "barato", traits })];
+    const lista = [crearJuego({ id: "caro", price: 90 }), crearJuego({ id: "barato", traits })];
     expect(idsPara("pc", lista)).toEqual(["barato", "caro"]);
     expect(idsPara("pc", lista, { presupuesto: "sinlimite" })).toEqual(["caro", "barato"]);
   });

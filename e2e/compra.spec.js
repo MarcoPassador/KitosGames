@@ -16,13 +16,13 @@ test.beforeEach(async ({ page }) => {
 test("cambia cantidades, quita y deshace", async ({ page }) => {
   const portal = renglon(page, "Portal 2");
   await portal.getByRole("button", { name: "Sumar uno" }).click();
-  await expect(portal).toContainText("$4.400");
+  await expect(portal).toContainText(/US\$\s19,98/);
   await expect(page.getByRole("link", { name: "Carrito, unidades: 4" })).toBeVisible();
 
   await page.getByRole("button", { name: "Quitar Portal 2" }).click();
   await expect(portal).toHaveCount(0);
   await page.getByRole("button", { name: "Deshacer" }).click();
-  await expect(portal).toContainText("$4.400");
+  await expect(portal).toContainText(/US\$\s19,98/);
 
   await page.getByRole("button", { name: "Vaciar carrito" }).click();
   await expect(page.getByText("Tu carrito está vacío")).toBeVisible();
@@ -47,6 +47,6 @@ test("explica los errores y confirma la compra", async ({ page }) => {
   await page.getByRole("button", { name: "Confirmar compra" }).click();
   await expect(page.getByRole("heading", { name: "¡Gracias, Ana!" })).toBeFocused();
   await expect(page.getByText(/^KG-\w{8}$/)).toBeVisible();
-  await expect(page.getByText("$6.000")).toBeVisible();
+  await expect(page.getByText(/^US\$\s49,97$/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Carrito, unidades: 0" })).toBeVisible();
 });
