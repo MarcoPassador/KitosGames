@@ -41,7 +41,8 @@ const AFINAR = {
 const seJuegaEn = ({ platforms, without }, modo, consola) =>
   platforms.includes(consola) && !without?.[modo]?.includes(consola);
 
-export const recomendar = (juegos, respuestas) => {
+// Todos los que se pueden jugar así, del mejor al peor
+export const ordenar = (juegos, respuestas) => {
   const elegido = nombrar(respuestas);
   const { consola, jugadores } = elegido;
   const { consolas } = buscarCategoria(consola);
@@ -89,6 +90,7 @@ export const recomendar = (juegos, respuestas) => {
         a.desentona - b.desentona ||
         b.puntos - a.puntos ||
         a.sobrante - b.sobrante
-    )
-    .slice(0, SUGERIDOS);
+    );
 };
+
+export const recomendar = (juegos, respuestas) => ordenar(juegos, respuestas).slice(0, SUGERIDOS);

@@ -39,7 +39,7 @@ const CopiarLink = () => {
   );
 };
 
-const Recomendacion = ({ sugeridos, plataforma, anterior, seguir, marcada, marcar, refFoco }) => {
+const Recomendacion = ({ sugeridos, plataforma, anterior, seguir, verMapa, marcada, marcar, refFoco }) => {
   const { juego, motivos, detalles, versiones, seExcede } = sugeridos[marcada];
 
   return (
@@ -75,7 +75,12 @@ const Recomendacion = ({ sugeridos, plataforma, anterior, seguir, marcada, marca
         <div className="recomendacion_links">
           {seguir && (
             <button className="recomendacion_link" onClick={seguir}>
-              Seguir con 4 preguntas más
+              Seguir con 4 preguntas más y ver el mapa
+            </button>
+          )}
+          {verMapa && (
+            <button className="recomendacion_link" onClick={verMapa}>
+              Ver tu mapa de juegos
             </button>
           )}
           <CopiarLink />

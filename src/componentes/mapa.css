@@ -1,0 +1,341 @@
+.mapa {
+    margin-top: 48px;
+    scroll-margin-top: 20px;
+}
+
+.mapa:focus {
+    outline: 0;
+}
+
+.mapa_barra {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.mapa_titulo {
+    margin-bottom: 6px;
+}
+
+.mapa_titulo .maquina_dato {
+    margin-bottom: 4px;
+}
+
+.mapa_podio {
+    display: grid;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.mapa_podio button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.mapa_podio button:hover,
+.mapa_podio [aria-current="true"] {
+    color: var(--amarillo);
+}
+
+.mapa_puesto,
+.estrella[data-puesto]::before {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tinta);
+    background-color: var(--amarillo);
+    border-radius: 50%;
+}
+
+.mapa_cuerpo {
+    display: grid;
+    gap: 16px;
+}
+
+/* Cielo */
+
+.cielo {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin-inline: auto;
+    overflow: hidden;
+    background-color: var(--pantalla);
+    border-radius: 14px;
+}
+
+.cielo_fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.cielo_trazos {
+    stroke-opacity: 0.35;
+}
+
+.cielo_constelacion {
+    stroke: var(--amarillo);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+}
+
+.cielo_genero,
+.estrella {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.cielo_genero {
+    font-size: 13px;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-shadow: 0 0 2px var(--pantalla), 0 0 3px var(--pantalla), 0 0 4px var(--pantalla), 0 0 6px var(--pantalla),
+        0 0 8px var(--pantalla);
+    pointer-events: none;
+}
+
+.estrella {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.estrella::before {
+    content: "";
+    width: calc(5px + var(--luz) * 7px);
+    height: calc(5px + var(--luz) * 7px);
+    background-color: color-mix(in srgb, white calc(var(--luz) * 75%), var(--color));
+    border-radius: 50%;
+    box-shadow: 0 0 calc(var(--luz) * 15px) calc(var(--luz) * 4px)
+        color-mix(in srgb, var(--color) calc(var(--luz) * 85%), transparent);
+    opacity: calc(0.6 + var(--luz) * 0.4);
+    transition: all 0.25s;
+}
+
+.estrella[data-hueca]::before {
+    width: calc(8px + var(--luz) * 3px);
+    height: calc(8px + var(--luz) * 3px);
+    background: none;
+    border: 1.5px solid color-mix(in srgb, white calc(var(--luz) * 60%), var(--color));
+    box-shadow: none;
+}
+
+.estrella[data-puesto]::before {
+    content: attr(data-puesto);
+    background-color: var(--amarillo);
+    box-shadow: 0 0 10px rgb(255 197 61 / 0.6);
+    opacity: 1;
+}
+
+.estrella[aria-current="true"] {
+    box-shadow: 0 0 0 2px var(--texto);
+}
+
+.estrella:focus-visible {
+    outline-offset: 2px;
+}
+
+.estrella_nombre {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    z-index: 1;
+    width: max-content;
+    max-width: 180px;
+    padding: 3px 8px 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--tinta);
+    background-color: var(--crema);
+    border-radius: 6px;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.estrella[data-lado="izquierda"] .estrella_nombre {
+    left: 0;
+}
+
+.estrella[data-lado="derecha"] .estrella_nombre {
+    right: 0;
+}
+
+.estrella[data-borde] .estrella_nombre {
+    top: calc(100% + 5px);
+    bottom: auto;
+}
+
+.estrella:hover,
+.estrella:focus-visible,
+.estrella[aria-current="true"] {
+    z-index: 1;
+}
+
+.estrella:hover,
+.estrella:focus-visible {
+    z-index: 2;
+}
+
+.estrella:hover .estrella_nombre,
+.estrella:focus-visible .estrella_nombre,
+.cielo:not(:has(.estrella:hover, .estrella:focus-visible)) .estrella[aria-current="true"]:not([data-puesto]) .estrella_nombre {
+    visibility: visible;
+}
+
+.mapa_familias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 15px;
+    color: var(--texto-suave);
+}
+
+.mapa_familias li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mapa_familias li::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: var(--color);
+    border-radius: 50%;
+}
+
+.mapa_familias .mapa_hueca::before {
+    background: none;
+    border: 1.5px solid;
+}
+
+/* Panel */
+
+.mapa_panel {
+    padding: 16px;
+    background-color: var(--superficie);
+    border-radius: 14px;
+}
+
+.mapa_juego {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 14px;
+}
+
+.mapa_juego img {
+    border-radius: 6px;
+}
+
+.mapa_juego h3 {
+    font-size: 20px;
+}
+
+.mapa_genero {
+    font-size: 15px;
+    color: var(--texto-suave);
+}
+
+.mapa_precio {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--amarillo);
+}
+
+.mapa_etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 14px 18px;
+}
+
+.mapa_etiquetas button {
+    min-height: 32px;
+    padding: 1px 10px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+}
+
+.mapa_etiquetas [data-tuya] {
+    color: var(--amarillo);
+    border-color: var(--amarillo);
+}
+
+.mapa_etiquetas button:hover,
+.mapa_etiquetas [aria-pressed="true"] {
+    background-color: var(--pantalla);
+}
+
+.mapa_panel .boton {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .mapa_titulo {
+        font-size: 40px;
+    }
+
+    .mapa_barra {
+        grid-template-columns: 1fr 260px;
+        align-items: end;
+    }
+
+    .mapa_podio {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 28px;
+    }
+}
+
+@media (min-width: 768px) {
+    .cielo {
+        max-width: none;
+    }
+
+    .estrella {
+        width: 28px;
+        height: 28px;
+    }
+
+    .cielo_genero {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 1100px) {
+    .mapa_barra,
+    .mapa_cuerpo {
+        grid-template-columns: 1fr 320px;
+    }
+
+    .mapa_cuerpo {
+        grid-template-rows: auto 1fr;
+        align-items: start;
+    }
+
+    .mapa_panel {
+        grid-area: 1 / 2 / span 2;
+        padding: 20px;
+    }
+}

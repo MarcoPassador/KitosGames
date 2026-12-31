@@ -46,7 +46,7 @@ test("una partida corta termina en una recomendación y puede seguir en la larga
   await page.getByRole("button", { name: "Agregar al carrito" }).click();
   await expect(page.getByRole("link", { name: /carrito/i }).first()).toContainText("1");
 
-  await page.getByRole("button", { name: "Seguir con 4 preguntas más" }).click();
+  await page.getByRole("button", { name: "Seguir con 4 preguntas más y ver el mapa" }).click();
   await responder(page, LARGAS, { desde: 8, total: 11 });
   await page.waitForURL(conRespuestas(LARGA));
   await page.locator(".opcion").click();
@@ -80,7 +80,24 @@ test("el link largo abre su resultado", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Seguir con/ })).toHaveCount(0);
 });
 
-test("un link sin modo abre el resultado corto", async ({ page }) => {
+test("el mapa muestra los juegos por género y enciende etiquetas", async ({ page }) => {
+  await page.goto(`jugar?modo=largo&respuestas=${LARGA}`);
+  const mapa = page.getByRole("region", { name: "Mapa de juegos" });
+  await expect(mapa.getByRole("heading", { name: "El Rayo Indomable" })).toBeVisible();
+  await expect(mapa.getByRole("listitem").filter({ has: page.locator("h3") })).toHaveCount(15);
+  await expect(mapa.locator(".estrella")).toHaveCount(65);
+
+  await mapa.getByLabel("Qué estrellas brillan").selectOption("Explorar");
+  await expect(mapa.getByRole("status")).toContainText("“Explorar”");
+
+  await mapa.locator(".estrella").first().click();
+  await expect(mapa.locator(".mapa_panel h3")).toHaveText("The Legend of Zelda: Tears of the Kingdom");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(mapa.locator(".mapa_panel h3")).not.toHaveText("The Legend of Zelda: Tears of the Kingdom");
+});
+
+test("un link sin modo abre el resultado corto, sin mapa", async ({ page }) => {
   await page.goto(`jugar?respuestas=${CORTA}`);
   await expect(page.getByText("El mago te recomienda")).toBeVisible();
   await expect(page.getByRole("list", { name: "Juegos sugeridos" }).getByRole("button")).toHaveCount(3);

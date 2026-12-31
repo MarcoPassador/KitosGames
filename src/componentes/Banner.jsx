@@ -12,7 +12,7 @@ const Banner = () => {
         <h1 className="banner_titulo">Elegí tu próxima partida</h1>
         <div className="banner_mago">
           <Dibujo nombre="mago" />
-          <p className="banner_globo">¿No sabés qué jugar? Con siete preguntas te encuentro un juego. Con once, afino más.</p>
+          <p className="banner_globo">¿No sabés qué jugar? Con siete preguntas te encuentro un juego. Con once, también te armo un mapa.</p>
         </div>
         <Link className="boton" to="/jugar">
           Empezar a jugar

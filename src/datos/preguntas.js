@@ -13,7 +13,7 @@ const MODOS = [
 const ELEGIR_MODO = {
   escena: "jardin",
   titulo: "¿Cómo querés jugar?",
-  detalle: "Con 7 preguntas o con 11, para afinar más.",
+  detalle: "Con 7 preguntas, o con 11 y un mapa.",
   opciones: MODOS,
 };
 

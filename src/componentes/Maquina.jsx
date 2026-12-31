@@ -1,6 +1,6 @@
 import { faArrowRotateLeft, faCheck, faGamepad, faReply } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
 import {
@@ -20,7 +20,10 @@ import Escena from "./Escena";
 import Guia from "./Guia";
 import Palanca from "./Palanca";
 import Pantalla from "./Pantalla";
+import Proteger from "./Proteger";
 import Recomendacion from "./Recomendacion";
+
+const Mapa = lazy(() => import("./Mapa"));
 
 const TECLAS = {
   ArrowUp: [0, -1],
@@ -54,6 +57,7 @@ const Maquina = () => {
   const [pisada, setPisada] = useState(-1);
   const [marca, setMarca] = useState({ clave: "", indice: 0 });
   const maquina = useRef(null);
+  const mapa = useRef(null);
   const palanca = useRef(null);
   const motor = useRef(null);
   const refFoco = useRef(null);
@@ -69,8 +73,14 @@ const Maquina = () => {
   const anterior = terminada && esLarga(partida) ? recomendar(juegos, recortarACorta(respuestas))[0]?.juego : null;
   const marcada = marca.clave === clave ? marca.indice : 0;
   const juego = sugeridos[marcada]?.juego;
+  const conMapa = Boolean(juego) && esLarga(partida);
 
   const marcar = (indice) => setMarca({ clave, indice });
+
+  const verMapa = () => {
+    mapa.current.focus({ preventScroll: true });
+    mapa.current.scrollIntoView();
+  };
 
   const elegir = (id) => {
     if (completa) {
@@ -149,81 +159,93 @@ const Maquina = () => {
   }, [lista, momento, terminada]);
 
   return (
-    <section className="maquina" aria-labelledby="maquina-titulo" ref={maquina}>
-      <h1 className="maquina_marquesina" id="maquina-titulo">
-        ¿Qué juego hoy?
-      </h1>
-      <Pantalla juego={juego} className="maquina_pantalla">
-        <ConJuegos>
-          {!terminada && (
-            <Escena
-              clave={clave}
-              pregunta={buscarPregunta(partida)}
-              motorRef={motor}
-              pisada={pisada}
-              alPisar={setPisada}
-              alElegir={elegir}
-            />
-          )}
-          {juego && (
-            <Recomendacion
-              key={clave}
-              sugeridos={sugeridos}
-              plataforma={respuestas[0]}
-              anterior={anterior}
-              seguir={esLarga(partida) ? null : () => setPartida({ modo: "largo", respuestas })}
-              marcada={marcada}
-              marcar={marcar}
-              refFoco={refFoco}
-            />
-          )}
-          {terminada && !juego && (
-            <AvisoVacio Titulo="h2">No quedan juegos para esa combinación</AvisoVacio>
-          )}
-        </ConJuegos>
-      </Pantalla>
-      <div className="maquina_tablero">
-        <Guia terminada={terminada} />
-        <Palanca ref={palanca} empujar={empujar} />
-        <span className="oculto" role="status">
-          {juego?.name}
-        </span>
-        <div className="maquina_botones">
-          {juego ? (
-            <Link className="maquina_boton maquina_boton-principal" to={`/detalle/${juego.id}`}>
-              <Pulsador color="rojo" icono={faGamepad}>
-                Ver juego
-              </Pulsador>
-            </Link>
-          ) : (
+    <>
+      <section className="maquina" aria-labelledby="maquina-titulo" ref={maquina}>
+        <h1 className="maquina_marquesina" id="maquina-titulo">
+          ¿Qué juego hoy?
+        </h1>
+        <Pantalla juego={juego} className="maquina_pantalla">
+          <ConJuegos>
+            {!terminada && (
+              <Escena
+                clave={clave}
+                pregunta={buscarPregunta(partida)}
+                motorRef={motor}
+                pisada={pisada}
+                alPisar={setPisada}
+                alElegir={elegir}
+              />
+            )}
+            {juego && (
+              <Recomendacion
+                key={clave}
+                sugeridos={sugeridos}
+                plataforma={respuestas[0]}
+                anterior={anterior}
+                seguir={esLarga(partida) ? null : () => setPartida({ modo: "largo", respuestas })}
+                verMapa={conMapa ? verMapa : null}
+                marcada={marcada}
+                marcar={marcar}
+                refFoco={refFoco}
+              />
+            )}
+            {terminada && !juego && (
+              <AvisoVacio Titulo="h2">No quedan juegos para esa combinación</AvisoVacio>
+            )}
+          </ConJuegos>
+        </Pantalla>
+        <div className="maquina_tablero">
+          <Guia terminada={terminada} />
+          <Palanca ref={palanca} empujar={empujar} />
+          <span className="oculto" role="status">
+            {juego?.name}
+          </span>
+          <div className="maquina_botones">
+            {juego ? (
+              <Link className="maquina_boton maquina_boton-principal" to={`/detalle/${juego.id}`}>
+                <Pulsador color="rojo" icono={faGamepad}>
+                  Ver juego
+                </Pulsador>
+              </Link>
+            ) : (
+              <button
+                className="maquina_boton maquina_boton-principal"
+                disabled={!lista || terminada || pisada < 0}
+                onMouseDown={(evento) => evento.preventDefault()}
+                onClick={() => motor.current.espada()}
+              >
+                <Pulsador color="rojo" icono={faCheck}>
+                  Aceptar
+                </Pulsador>
+              </button>
+            )}
             <button
-              className="maquina_boton maquina_boton-principal"
-              disabled={!lista || terminada || pisada < 0}
-              onMouseDown={(evento) => evento.preventDefault()}
-              onClick={() => motor.current.espada()}
+              className="maquina_boton"
+              disabled={!modo}
+              onClick={() => setPartida(volver(partida))}
             >
-              <Pulsador color="rojo" icono={faCheck}>
-                Aceptar
+              <Pulsador color="amarillo" icono={faReply}>
+                Volver
               </Pulsador>
             </button>
-          )}
-          <button
-            className="maquina_boton"
-            disabled={!modo}
-            onClick={() => setPartida(volver(partida))}
-          >
-            <Pulsador color="amarillo" icono={faReply}>
-              Volver
-            </Pulsador>
-          </button>
-          <button className="maquina_boton" disabled={!modo} onClick={() => setPartida(SIN_EMPEZAR)}>
-            <Pulsador color="azul" icono={faArrowRotateLeft}>
-              Reiniciar
-            </Pulsador>
-          </button>
+            <button className="maquina_boton" disabled={!modo} onClick={() => setPartida(SIN_EMPEZAR)}>
+              <Pulsador color="azul" icono={faArrowRotateLeft}>
+                Reiniciar
+              </Pulsador>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      {conMapa && (
+        <section className="mapa" aria-label="Mapa de juegos" ref={mapa} tabIndex={-1}>
+          <Proteger key={clave} aviso="No pudimos mostrar el mapa.">
+            <Suspense fallback={<p>Cargando el mapa...</p>}>
+              <Mapa juegos={juegos} respuestas={respuestas} />
+            </Suspense>
+          </Proteger>
+        </section>
+      )}
+    </>
   );
 };
 
