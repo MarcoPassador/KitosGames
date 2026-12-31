@@ -1,10 +1,9 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
-import { TOTAL } from "../datos/recomendador";
 import { crearMotor } from "../juego/motor";
 import Dibujo from "./Dibujo";
 
 const Escena = ({ clave, pregunta, motorRef, pisada, alPisar, alElegir }) => {
-  const { escena, numero, titulo, opciones } = pregunta;
+  const { escena, numero, total, titulo, detalle, opciones } = pregunta;
   const [fallo, setFallo] = useState(null);
   const escenario = useRef(null);
   const fondo = useRef(null);
@@ -41,11 +40,12 @@ const Escena = ({ clave, pregunta, motorRef, pisada, alPisar, alElegir }) => {
           <h2 id={id}>
             {numero && (
               <span className="escena_numero">
-                Pregunta {numero} de {TOTAL}
+                Pregunta {numero} de {total}
               </span>
             )}
             {titulo}
           </h2>
+          {detalle && <p className="escena_detalle">{detalle}</p>}
           {fallo === clave && (
             <p className="escena_ayuda" role="status">
               Pisá una respuesta primero.

@@ -3,8 +3,17 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
-import { buscarPregunta, estaCompleta, recomendar, responder } from "../datos/recomendador";
-import { useRespuestas } from "../utiles/useRespuestas";
+import {
+  buscarPregunta,
+  esLarga,
+  estaCompleta,
+  recortarACorta,
+  responder,
+  SIN_EMPEZAR,
+  volver,
+} from "../datos/preguntas";
+import { recomendar } from "../datos/recomendador";
+import { usePartida } from "../utiles/usePartida";
 import { AvisoVacio } from "./Aviso";
 import ConJuegos from "./ConJuegos";
 import Escena from "./Escena";
@@ -40,10 +49,10 @@ const Pulsador = ({ color, icono, children }) => (
 
 const Maquina = () => {
   const { situacion, juegos } = useJuegos();
-  const [respuestas, setRespuestas] = useRespuestas();
+  const [partida, setPartida] = usePartida();
   const [cofre, setCofre] = useState("");
   const [pisada, setPisada] = useState(-1);
-  const [marca, setMarca] = useState({ partida: "", indice: 0 });
+  const [marca, setMarca] = useState({ clave: "", indice: 0 });
   const maquina = useRef(null);
   const palanca = useRef(null);
   const motor = useRef(null);
@@ -52,23 +61,25 @@ const Maquina = () => {
   const ladoAnterior = useRef(0);
 
   const lista = situacion === "listo";
-  const partida = respuestas.join("-");
-  const terminada = estaCompleta(respuestas) && cofre !== partida;
-  const clave = estaCompleta(respuestas) ? "cofre" : partida;
+  const { modo, respuestas } = partida;
+  const completa = estaCompleta(partida);
+  const clave = [modo, ...respuestas].join("-");
+  const terminada = completa && cofre !== clave;
   const sugeridos = terminada ? recomendar(juegos, respuestas) : [];
-  const marcada = marca.partida === partida ? marca.indice : 0;
+  const anterior = terminada && esLarga(partida) ? recomendar(juegos, recortarACorta(respuestas))[0]?.juego : null;
+  const marcada = marca.clave === clave ? marca.indice : 0;
   const juego = sugeridos[marcada]?.juego;
 
-  const marcar = (indice) => setMarca({ partida, indice });
+  const marcar = (indice) => setMarca({ clave, indice });
 
   const elegir = (id) => {
-    if (estaCompleta(respuestas)) {
+    if (completa) {
       setCofre("");
       return;
     }
-    const nuevas = responder(respuestas, id);
-    if (estaCompleta(nuevas)) setCofre(nuevas.join("-"));
-    setRespuestas(nuevas);
+    const nueva = responder(partida, id);
+    if (estaCompleta(nueva)) setCofre([nueva.modo, ...nueva.respuestas].join("-"));
+    setPartida(nueva);
   };
 
   const empujar = (x, y) => {
@@ -124,7 +135,7 @@ const Maquina = () => {
     };
   }, []);
 
-  const momento = terminada ? partida : clave;
+  const momento = `${clave} ${terminada}`;
   const momentoVisto = useRef(null);
   useEffect(() => {
     if (!lista || momentoVisto.current === momento) return;
@@ -147,7 +158,7 @@ const Maquina = () => {
           {!terminada && (
             <Escena
               clave={clave}
-              pregunta={buscarPregunta(respuestas)}
+              pregunta={buscarPregunta(partida)}
               motorRef={motor}
               pisada={pisada}
               alPisar={setPisada}
@@ -156,9 +167,11 @@ const Maquina = () => {
           )}
           {juego && (
             <Recomendacion
-              key={partida}
+              key={clave}
               sugeridos={sugeridos}
               plataforma={respuestas[0]}
+              anterior={anterior}
+              seguir={esLarga(partida) ? null : () => setPartida({ modo: "largo", respuestas })}
               marcada={marcada}
               marcar={marcar}
               refFoco={refFoco}
@@ -196,14 +209,14 @@ const Maquina = () => {
           )}
           <button
             className="maquina_boton"
-            disabled={!respuestas.length}
-            onClick={() => setRespuestas(respuestas.slice(0, -1))}
+            disabled={!modo}
+            onClick={() => setPartida(volver(partida))}
           >
             <Pulsador color="amarillo" icono={faReply}>
               Volver
             </Pulsador>
           </button>
-          <button className="maquina_boton" disabled={!respuestas.length} onClick={() => setRespuestas([])}>
+          <button className="maquina_boton" disabled={!modo} onClick={() => setPartida(SIN_EMPEZAR)}>
             <Pulsador color="azul" icono={faArrowRotateLeft}>
               Reiniciar
             </Pulsador>

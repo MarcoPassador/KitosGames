@@ -636,6 +636,7 @@ a.boton-agregado:hover {
     color: var(--rojo-oscuro);
 }
 
+.escena_detalle,
 .escena_ayuda {
     margin-top: 6px;
     font-size: 19px;
@@ -667,6 +668,10 @@ a.boton-agregado:hover {
 
 .escena_opciones-3 .opcion:last-child {
     grid-column: 2 / span 2;
+}
+
+.escena_opciones-2 {
+    max-width: 640px;
 }
 
 .escena_opciones-1 .opcion {
@@ -757,6 +762,18 @@ a.boton-agregado:hover {
     flex-wrap: wrap;
     gap: 16px;
     margin-top: 20px;
+}
+
+.recomendacion_comparada {
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: var(--amarillo);
+}
+
+.recomendacion_links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
 }
 
 .recomendacion_link {

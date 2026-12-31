@@ -593,6 +593,101 @@ kkkkkkkkkkkkk
 ....kmmMk
 .....kMk
 ......k`,
+  mapa: `
+kkkkkkkkkkkkk
+kccccccccccck
+kcnnccccrcrck
+kcnnnccccrcck
+kccnccccrcrck
+kcccccrcccCck
+kccrrccccmmck
+kcrccccccmmck
+kccccccccccck
+kkkkkkkkkkkkk`,
+  pocion: `
+....kkk
+....kuk
+...kgggk
+....kgk
+....kgk
+...kgggk
+..kgrrrgk
+.kgrwrrrgk
+.kgrrrrrgk
+.kgrrrrrgk
+..kgrrrgk
+...kkkkk`,
+  bloques: `
+....kkkkk
+....kaaak
+....kaaak
+....kaaak
+kkkkkkkkkkkkk
+krrrktttkvvvk
+krrrktttkvvvk
+krrrktttkvvvk
+kkkkkkkkkkkkk`,
+  rayo: `
+.....kkkkk
+....kaaak
+...kaaak
+..kaaak
+.kaaakkkk
+kaaaaaaak
+kkkkaaak
+...kaak
+..kaak
+..kak
+..kk`,
+  cruz: `
+.kk.....kk
+krrk...krrk
+krrrk.krrrk
+.krrrkrrrk
+..krrrrrk
+...krrrk
+..krrrrrk
+.krrrkrrrk
+krrrk.krrrk
+krrk...krrk
+.kk.....kk`,
+  dado: `
+.kkkkkkkkk
+kccccccccck
+kckkccckkck
+kckkccckkck
+kccccccccck
+kccckkkccck
+kccccccccck
+kckkccckkck
+kckkccckkck
+kccccccccck
+.kkkkkkkkk`,
+  disco: `
+...kkkkkk
+..kggggwgk
+.kggggwwggk
+kggggwwggggk
+kgggkkkkgggk
+kggmkwwkgggk
+kggmkwwkgggk
+kgmmkkkkgggk
+kgmmggggggEk
+.kmgggggEEk
+..kgggggEk
+...kkkkkk`,
+  cartucho: `
+.kkkkkkkkkkk
+kEEEEEEEEEEEk
+keeeeeeeeeeek
+kekkkkkkkkkek
+kekrrrrrrrkek
+kekraaaaarkek
+kekrrrrrrrkek
+kekkkkkkkkkek
+keeeeeeeeeeek
+kkeEeEeEeEekk
+.kkkkkkkkkkk`,
 };
 
 const CON_CONTORNO = [

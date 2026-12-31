@@ -54,24 +54,29 @@ Más juegos, varias plataformas por juego, descripciones y portadas parejas y li
 - **Respaldo:** si Firebase no responde en 6 segundos o el catálogo está vacío, se usa la copia local. El aviso de error aparece solo si tampoco se puede leer la copia.
 
 ### Minijuego: ¿Qué juego hoy?
-Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete preguntas y al final recomienda un juego de la tienda. Es opcional.
+Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete u once preguntas y al final recomienda un juego de la tienda. Es opcional.
 
 - **Inicio:** un banner fijo en el que el mago invita a jugar, con el botón "Empezar a jugar". Reemplaza a la portada de la etapa 3.
 - **Máquina:** tiene su propia página, `/jugar`.
 - **Cómo se juega:** se ve desde arriba. El personaje camina hasta la baldosa de una respuesta y levanta la espada para elegirla. Si no está sobre una baldosa, el mago explica qué hacer.
 - **Controles:** la palanca se arrastra hacia cualquier lado, con mouse o con el dedo; el botón rojo, "Aceptar", levanta la espada y solo se habilita sobre una baldosa. Con teclado, flechas o WASD y Enter o espacio. También se puede tocar una respuesta: el personaje va solo y la elige. Los otros dos botones vuelven una pregunta y reinician.
 - **Guía:** una línea arriba de los controles explica las formas de jugar: palanca y "Aceptar", o tocar la respuesta. En computadora suma el teclado, y en el resultado explica cómo ver las otras sugerencias.
+- **Modos:** se elige al empezar. El corto tiene siete preguntas; el largo, esas mismas y cuatro más. Desde el resultado corto se puede seguir con las cuatro, sin repetir nada. "Volver" en la primera pregunta permite cambiar de modo.
 - **Preguntas:** consola, con quién, qué se busca, dificultad, tiempo, mundo y presupuesto. En Nintendo, la primera tiene un segundo paso para elegir el modelo.
-- **Escenarios:** bosque, pueblo, cueva, montaña nevada, desierto, playa y castillo. El final es en la torre del mago, con un cofre.
+- **Preguntas del largo:** qué te tira más, qué otro mundo te gusta, nuevo o clásico, y qué preferís evitar. Las tres últimas tienen una respuesta neutral. No se ofrece lo que ya se eligió antes.
+- **Familias:** la primera de esas cuatro agrupa los 15 géneros en Vivir aventuras, Subir de nivel, Pensar y armar, y Medir reflejos. Están en el código, no en el catálogo; un test avisa si un género queda sin familia.
+- **Escenarios:** bosque, pueblo, cueva, montaña nevada, desierto, playa y castillo. El largo suma biblioteca, cueva de cristales, ruinas y pantano, y el modo se elige en un jardín. El final es en la torre del mago, con un cofre.
 - **Dibujos:** personajes, escenarios e íconos propios, hechos con píxeles en el código. No hay imágenes externas.
 - **Qué puede salir:** juegos con stock, para esa consola y para esa forma de jugar. En PlayStation y Xbox el resultado dice para qué modelos está; Switch 2 incluye los juegos de Switch, y también lo aclara.
 - **Etiquetas:** cada juego tiene una afinidad de 0 a 3 con cada opción: 0 es lo contrario de lo pedido y 3, justo eso. También con cada forma de jugar, porque hay juegos que se pueden jugar solo pero están pensados para un grupo. Duración, consolas y modos se revisaron con fuentes públicas; tono y dificultad son un criterio editorial apoyado en reseñas.
 - **Modos por consola:** si una consola no tiene un modo, queda anotado en el juego. Por ejemplo, Terraria no se comparte en el sillón en PC.
 - **Cálculo:** van antes los que entran en el presupuesto y, entre ellos, los que cumplen lo que se busca. Después gana el que suma más afinidad; lo opuesto a un gusto resta más de lo que suma un acierto. En un empate va el juego más específico. Si ninguno entra en el presupuesto, el resultado lo avisa.
+- **Cálculo del largo:** las cuatro respuestas suman o restan puntos sobre lo anterior. Los que fallan por completo en más de un gusto van después de los demás.
+- **Evaluación del largo:** en una simulación, el juego en el que piensa la persona sale primero el 66 % de las veces, contra el 44 % del corto. En una comparación a ciegas de 20 partidas donde los modos diferían, dos revisores prefirieron el largo en 15 y en 14. Veían las once respuestas, así que tenían un sesgo a su favor.
 - **Evaluación:** tres revisores compararon a ciegas el cálculo anterior y el nuevo. En la ronda final, con partidas que no se usaron para ajustarlo, prefirieron el nuevo en 82 de 96 juicios.
 - **Límite conocido:** no hay un buen candidato para una historia realista, online y en Switch. En ese caso prioriza la historia.
-- **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad. Se pasa de uno a otro con la palanca.
-- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta40`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta.
+- **Resultado:** el recomendado y otros dos, cada uno con los motivos que cumple de verdad. El largo dice además si las cuatro últimas respuestas cambiaron el recomendado. Se pasa de uno a otro con la palanca.
+- **Dirección:** las respuestas quedan en el link, como `/jugar?respuestas=playstation-solo-accion-desafio-semanas-fantasia-hasta40`. El link completo muestra el resultado directo, y el botón atrás del navegador vuelve una pregunta. El largo agrega `modo=largo`; un link sin modo, como los anteriores, es del corto.
 - **Accesibilidad:** las respuestas son botones reales. Con movimiento reducido no hay transiciones y el personaje llega al instante.
 - **Datos:** no usa servicios externos ni guarda nada de quien juega.
 

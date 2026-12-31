@@ -14,7 +14,7 @@ Las dos versiones están publicadas. El control "Versión 1.0 | 2.0", abajo a la
 | Dirección | [`/v1/`](https://marcopassador.github.io/KitosGames/v1/) | [`/`](https://marcopassador.github.io/KitosGames/) |
 | Catálogo | 4 juegos y 3 plataformas | 65 juegos y 7 consolas |
 | Buscador y filtros | Solo la plataforma | Nombre, plataforma, género, precio y orden, guardados en la dirección |
-| Recomendador | No tiene | [Minijuego de 8 bits](https://marcopassador.github.io/KitosGames/jugar) con siete preguntas |
+| Recomendador | No tiene | [Minijuego de 8 bits](https://marcopassador.github.io/KitosGames/jugar) con siete u once preguntas |
 | Carrito | Se vacía al recargar | Se conserva, con cantidades y deshacer |
 | Compra | Guardaba nombre, apellido y email en la base | La orden lleva solo juegos y total |
 | Errores | Si la base falla, la página queda vacía | Avisa, reintenta o usa una copia del catálogo |

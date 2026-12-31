@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { buscarPlataforma } from "../datos/plataformas";
-import { TOTAL } from "../datos/recomendador";
 import { precio } from "../utiles/formato";
 import BotonCarrito from "./BotonCarrito";
 import Portada from "./Portada";
 
-const GUSTOS = TOTAL - 2;
 const LISTA = new Intl.ListFormat("es");
 
 const aclararVersion = (plataforma, versiones) => {
@@ -16,6 +14,11 @@ const aclararVersion = (plataforma, versiones) => {
   if (versiones.includes(plataforma)) return "";
   return ` Es la versión de ${nombres}, que funciona en tu ${elegida.nombre}.`;
 };
+
+const comparar = (anterior, { id, name }) =>
+  anterior.id === id
+    ? "Con siete respuestas ya era este. Las últimas cuatro lo confirman."
+    : `Con siete respuestas era ${anterior.name}. Con once, gana ${name}.`;
 
 const CopiarLink = () => {
   const [texto, setTexto] = useState("Copiar link del resultado");
@@ -36,8 +39,8 @@ const CopiarLink = () => {
   );
 };
 
-const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
-  const { juego, motivos, versiones, seExcede } = sugeridos[marcada];
+const Recomendacion = ({ sugeridos, plataforma, anterior, seguir, marcada, marcar, refFoco }) => {
+  const { juego, motivos, detalles, versiones, seExcede } = sugeridos[marcada];
 
   return (
     <div className="recomendacion">
@@ -50,13 +53,14 @@ const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
           {juego.name}
         </h2>
         <p className="recomendacion_motivo">
-          Porque buscás {LISTA.format(motivos)}.{" "}
+          Porque buscás {LISTA.format(motivos)}.
+          {detalles.length > 0 && ` Además, ${LISTA.format(detalles)}.`}
           <span className="recomendacion_total">
-            Coincide en {motivos.length} de tus {GUSTOS} gustos.
             {aclararVersion(plataforma, versiones)}
             {seExcede && " Se pasa de tu presupuesto."}
           </span>
         </p>
+        {anterior && marcada === 0 && <p className="recomendacion_comparada">{comparar(anterior, juego)}</p>}
         <p className="recomendacion_precio">{precio(juego.price)}</p>
         <div className="recomendacion_compra">
           <BotonCarrito key={juego.id} juego={juego} texto="Agregar al carrito" />
@@ -68,7 +72,14 @@ const Recomendacion = ({ sugeridos, plataforma, marcada, marcar, refFoco }) => {
             Ver juego
           </Link>
         </div>
-        <CopiarLink />
+        <div className="recomendacion_links">
+          {seguir && (
+            <button className="recomendacion_link" onClick={seguir}>
+              Seguir con 4 preguntas más
+            </button>
+          )}
+          <CopiarLink />
+        </div>
       </div>
       <ul className="recomendacion_sugeridos" aria-label="Juegos sugeridos">
         {sugeridos.map(({ juego: otro }, i) => (

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const RESPUESTAS = ["PlayStation", "Por mi cuenta", "Acción", "Un desafío", "Unas semanas", "Fantasía", "Hasta US$ 40"];
-const COMPLETA = "playstation-solo-accion-desafio-semanas-fantasia-hasta40";
+const CORTAS = ["PlayStation", "Por mi cuenta", "Acción", "Un desafío", "Unas semanas", "Fantasía", "Hasta US$ 40"];
+const LARGAS = ["Subir de nivel", "Ciencia ficción", "Desde 2022", "Pensar mucho"];
+const CORTA = "playstation-solo-accion-desafio-semanas-fantasia-hasta40";
+const LARGA = `${CORTA}-nivel-ciencia-nuevo-pensar`;
 
 const respuesta = (page, nombre) => page.locator(".opcion", { hasText: nombre });
 const aceptar = (page) => page.getByRole("button", { name: "Aceptar" });
@@ -14,6 +16,13 @@ const caminarHastaPisar = (page, teclas) =>
     await expect(page.locator(".opcion[aria-current=true]")).toHaveCount(1, { timeout: 50 });
   }).toPass({ intervals: [0], timeout: 15000 });
 
+const responder = async (page, respuestas, { desde = 1, total }) => {
+  for (const [i, nombre] of respuestas.entries()) {
+    await expect(page.getByText(`Pregunta ${desde + i} de ${total}`)).toBeVisible();
+    await respuesta(page, nombre).click();
+  }
+};
+
 let errores;
 
 test.beforeEach(({ page }) => {
@@ -23,25 +32,29 @@ test.beforeEach(({ page }) => {
 
 test.afterEach(() => expect(errores).toEqual([]));
 
-test("una partida completa termina en una recomendación", async ({ page }) => {
+test("una partida corta termina en una recomendación y puede seguir en la larga", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
   await page.getByRole("link", { name: "Empezar a jugar" }).click();
 
-  for (const [i, nombre] of RESPUESTAS.entries()) {
-    await expect(page.getByText(`Pregunta ${i + 1} de ${RESPUESTAS.length}`)).toBeVisible();
-    await respuesta(page, nombre).click();
-  }
-  await page.waitForURL(conRespuestas(COMPLETA));
+  await respuesta(page, "Modo corto").click();
+  await responder(page, CORTAS, { total: 7 });
+  await page.waitForURL(conRespuestas(CORTA));
   await page.locator(".opcion").click();
 
   await expect(page.getByText("El mago te recomienda")).toBeVisible();
   await page.getByRole("button", { name: "Agregar al carrito" }).click();
   await expect(page.getByRole("link", { name: /carrito/i }).first()).toContainText("1");
+
+  await page.getByRole("button", { name: "Seguir con 4 preguntas más" }).click();
+  await responder(page, LARGAS, { desde: 8, total: 11 });
+  await page.waitForURL(conRespuestas(LARGA));
+  await page.locator(".opcion").click();
+  await expect(page.getByText(/^Con siete respuestas/)).toBeVisible();
 });
 
 test("Aceptar se habilita solo sobre una respuesta", async ({ page }) => {
-  await page.goto("jugar");
+  await page.goto("jugar?modo=corto");
   await expect(respuesta(page, "PC")).toBeVisible();
   await expect(aceptar(page)).toBeDisabled();
 
@@ -53,8 +66,22 @@ test("Aceptar se habilita solo sobre una respuesta", async ({ page }) => {
   await expect(aceptar(page)).toBeDisabled();
 });
 
-test("el link compartido abre el resultado", async ({ page }) => {
-  await page.goto(`jugar?respuestas=${COMPLETA}`);
+test("Volver al principio permite cambiar de modo", async ({ page }) => {
+  await page.goto("jugar?modo=largo");
+  await expect(page.getByText("Pregunta 1 de 11")).toBeVisible();
+  await page.getByRole("button", { name: "Volver", exact: true }).click();
+  await expect(respuesta(page, "Modo corto")).toBeVisible();
+});
+
+test("el link largo abre su resultado", async ({ page }) => {
+  await page.goto(`jugar?modo=largo&respuestas=${LARGA}`);
+  await expect(page.getByText("El mago te recomienda")).toBeVisible();
+  await expect(page.getByText(/^Con siete respuestas/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Seguir con/ })).toHaveCount(0);
+});
+
+test("un link sin modo abre el resultado corto", async ({ page }) => {
+  await page.goto(`jugar?respuestas=${CORTA}`);
   await expect(page.getByText("El mago te recomienda")).toBeVisible();
   await expect(page.getByRole("list", { name: "Juegos sugeridos" }).getByRole("button")).toHaveCount(3);
 

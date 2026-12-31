@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { buscarFamilia } from "./familias";
 import juegos from "./juegos.json";
-import { buscarPregunta, estaCompleta, leerRespuestas, recomendar, responder, TOTAL } from "./recomendador";
+import { buscarPregunta, estaCompleta, responder } from "./preguntas";
+import { recomendar } from "./recomendador";
 
-const COMPLETA = ["playstation", "solo", "accion", "desafio", "semanas", "fantasia", "hasta40"];
+const CORTA = ["playstation", "solo", "accion", "desafio", "semanas", "fantasia", "hasta40"];
 
 const crearJuego = (cambios) => ({
   id: "juego",
@@ -21,49 +23,20 @@ const crearJuego = (cambios) => ({
 });
 
 const idsPara = (plataforma, lista, { modo = "solo", presupuesto = "hasta40" } = {}) =>
-  recomendar(lista, [plataforma, modo, ...COMPLETA.slice(2, -1), presupuesto]).map(({ juego }) => juego.id);
+  recomendar(lista, [plataforma, modo, ...CORTA.slice(2, -1), presupuesto]).map(({ juego }) => juego.id);
 
-const todasLasPartidas = () => {
-  const partidas = [];
-  const seguir = (respuestas) => {
-    if (estaCompleta(respuestas)) {
-      partidas.push(respuestas);
-      return;
-    }
-    for (const { id } of buscarPregunta(respuestas).opciones) seguir(responder(respuestas, id));
-  };
-  seguir([]);
-  return partidas;
+const LARGA = [...CORTA, "nivel", "ciencia", "nuevo", "pensar"];
+
+const recorrer = function* (partida) {
+  if (estaCompleta(partida)) {
+    yield partida.respuestas;
+    return;
+  }
+  for (const { id } of buscarPregunta(partida).opciones) yield* recorrer(responder(partida, id));
 };
 
-describe("leerRespuestas", () => {
-  it.each([
-    ["", []],
-    ["cualquiera", []],
-    ["constructor", []],
-    ["nintendo", ["nintendo"]],
-    ["nintendo-solo", ["nintendo"]],
-    ["switch2-solo", ["switch2", "solo"]],
-    ["pc-solo-nada-desafio", ["pc", "solo"]],
-    [COMPLETA.join("-"), COMPLETA],
-    [`${COMPLETA.join("-")}-extra`, COMPLETA],
-  ])("lee %j", (texto, esperado) => {
-    expect(leerRespuestas(texto)).toEqual(esperado);
-  });
-});
-
-describe("buscarPregunta", () => {
-  it("solo Nintendo pregunta el modelo", () => {
-    expect(buscarPregunta(["nintendo"])).toMatchObject({ numero: 1, titulo: "¿Cuál tenés?" });
-    expect(responder(["nintendo"], "switch")).toEqual(["switch"]);
-    for (const id of ["pc", "playstation", "xbox"]) expect(buscarPregunta([id]).numero).toBe(2);
-  });
-
-  it("al completar las preguntas aparece el cofre", () => {
-    expect(COMPLETA).toHaveLength(TOTAL);
-    expect(buscarPregunta(COMPLETA).escena).toBe("torre");
-  });
-});
+const contrarios = ({ juego: { traits } }, respuestas) =>
+  ["seek", "challenge", "length", "world"].filter((rasgo, i) => !traits[rasgo][respuestas[i + 2]]).length;
 
 describe("recomendar", () => {
   it("descarta los que no tienen stock, consola o forma de jugar", () => {
@@ -115,7 +88,7 @@ describe("recomendar", () => {
   });
 
   it("solo da como motivo lo que cumple bien", () => {
-    const [{ motivos }] = recomendar([crearJuego({ platforms: ["ps5"], traits: { length: { semanas: 1 } } })], COMPLETA);
+    const [{ motivos }] = recomendar([crearJuego({ platforms: ["ps5"], traits: { length: { semanas: 1 } } })], CORTA);
     expect(motivos).toEqual(["jugar por tu cuenta", "acción", "un desafío", "un mundo de fantasía"]);
   });
 
@@ -136,17 +109,79 @@ describe("recomendar", () => {
   });
 
   it("dice para qué modelos está cada juego", () => {
-    const [{ versiones }] = recomendar([crearJuego({ platforms: ["pc", "ps4", "ps5"] })], COMPLETA);
+    const [{ versiones }] = recomendar([crearJuego({ platforms: ["pc", "ps4", "ps5"] })], CORTA);
     expect(versiones).toEqual(["ps5", "ps4"]);
   });
 });
 
-describe("catálogo real", () => {
-  const partidas = todasLasPartidas();
+describe("recomendar en el modo largo", () => {
+  const ordenar = (cambios, respuestas = LARGA) =>
+    recomendar(
+      cambios.map((cambio) => crearJuego({ platforms: ["ps5"], genre: "Puzles", year: 2015, ...cambio })),
+      respuestas
+    );
+  const ids = (sugeridos) => sugeridos.map(({ juego }) => juego.id);
+  const con = (posicion, respuesta) => LARGA.with(posicion, respuesta);
+
+  it.each([
+    ["la familia", { genre: "Rol" }, "es para subir de nivel"],
+    ["el otro mundo", { traits: { world: { fantasia: 3, ciencia: 2 } } }, "también tiene ciencia ficción"],
+    ["la época", { year: 2024 }, "es de 2024"],
+  ])("prefiere el que cumple con %s, y lo dice", (_, cambios, detalle) => {
+    const [primero, segundo] = ordenar([{ id: "otro" }, { id: "cumple", ...cambios }]);
+    expect(primero.juego.id).toBe("cumple");
+    expect(primero.detalles).toContain(detalle);
+    expect(segundo.detalles).not.toContain(detalle);
+  });
+
+  it("baja el que tiene mucho de lo que se quiere evitar", () => {
+    const lista = [{ id: "piensa", traits: { seek: { accion: 3, pensar: 3 } } }, { id: "no-piensa" }];
+    const sugeridos = ordenar(lista);
+    expect(ids(sugeridos)).toEqual(["no-piensa", "piensa"]);
+    expect(sugeridos[0].detalles).toContain("no exige pensar mucho");
+    expect(sugeridos[1].detalles).not.toContain("no exige pensar mucho");
+  });
+
+  it("sin otro mundo, prefiere el que no mezcla", () => {
+    const lista = [{ id: "mezcla", traits: { world: { fantasia: 3, real: 3 } } }, { id: "puro" }];
+    expect(ids(ordenar(lista, con(8, "ninguno")))).toEqual(["puro", "mezcla"]);
+  });
+
+  it("las respuestas neutrales no suman detalles", () => {
+    const [{ detalles }] = ordenar([{}], [...CORTA, "nivel", "ninguno", "igual", "nada"]);
+    expect(detalles).toEqual([]);
+  });
+
+  it("falla en dos gustos y queda atrás, aunque sume más puntos", () => {
+    const lista = [
+      { id: "desentona", genre: "Rol", year: 2024, traits: { length: {}, world: { ciencia: 3 } } },
+      {
+        id: "flojo",
+        players: { solo: 1 },
+        traits: {
+          seek: { accion: 2, pensar: 3 },
+          challenge: { desafio: 1 },
+          length: { semanas: 1 },
+          world: { fantasia: 1 },
+        },
+      },
+    ];
+    const sugeridos = ordenar(lista);
+    expect(sugeridos[1].puntos).toBeGreaterThan(sugeridos[0].puntos);
+    expect(ids(sugeridos)).toEqual(["flojo", "desentona"]);
+  });
+});
+
+// El largo tiene más de un millón y medio de partidas: se prueba una muestra fija
+describe.each([
+  { modo: "corto", cada: 1, cantidad: 6480 },
+  { modo: "largo", cada: 211, cantidad: 7862 },
+])("catálogo real, modo $modo", ({ modo, cada, cantidad }) => {
+  const partidas = [...recorrer({ modo, respuestas: [] })].filter((_, i) => i % cada === 0);
   const resultados = partidas.map((respuestas) => recomendar(juegos, respuestas));
 
-  it("toda partida termina con tres juegos con stock y dentro del presupuesto", () => {
-    expect(partidas).toHaveLength(6480);
+  it("toda partida termina con tres juegos con stock y el primero entra en el presupuesto", () => {
+    expect(partidas).toHaveLength(cantidad);
     for (const sugeridos of resultados) {
       expect(sugeridos).toHaveLength(3);
       expect(sugeridos[0].seExcede).toBe(false);
@@ -166,8 +201,6 @@ describe("catálogo real", () => {
   });
 
   it("casi nunca falla en más de un gusto por completo", () => {
-    const contrarios = ({ juego: { traits } }, respuestas) =>
-      ["seek", "challenge", "length", "world"].filter((rasgo, i) => !traits[rasgo][respuestas[i + 2]]).length;
     const malas = partidas.filter((respuestas, i) => contrarios(resultados[i][0], respuestas) > 1);
     expect(malas.length / partidas.length).toBeLessThan(0.02);
   });
@@ -177,12 +210,18 @@ describe("catálogo real", () => {
     const maximo = Math.max(...Object.values(victorias).map(({ length }) => length));
     expect(maximo / partidas.length).toBeLessThan(0.1);
   });
+});
+
+describe("etiquetas del catálogo", () => {
+  it.each(juegos)("$id tiene una familia", ({ genre }) => {
+    expect(buscarFamilia(genre)).toBeDefined();
+  });
 
   it.each(juegos)("$id tiene etiquetas válidas", ({ platforms, players, without = {}, traits }) => {
     const opciones = Object.fromEntries(
       ["players", "seek", "challenge", "length", "world"].map((rasgo, i) => [
         rasgo,
-        buscarPregunta(COMPLETA.slice(0, i + 1)).opciones.map(({ id }) => id),
+        buscarPregunta({ modo: "corto", respuestas: CORTA.slice(0, i + 1) }).opciones.map(({ id }) => id),
       ])
     );
     for (const [rasgo, afinidades] of Object.entries({ players, ...traits })) {

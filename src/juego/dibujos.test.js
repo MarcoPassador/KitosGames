@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
-import { buscarPregunta } from "../datos/recomendador";
+import { buscarPregunta } from "../datos/preguntas";
 import { COLORES, leerDibujo, NOMBRES } from "./dibujos";
+import { ESCENAS } from "./escenas";
 import { elegirPose } from "./heroe";
 
 it.each(NOMBRES)("%s usa solo colores de la paleta", (nombre) => {
@@ -15,10 +16,15 @@ it("hay una pose para cada dirección y cada paso", () => {
   }
 });
 
-it("cada respuesta tiene su dibujo", () => {
-  const partidas = [[], ["nintendo"], ["pc"]];
-  for (const id of ["solo", "accion", "desafio", "meses", "real"]) partidas.push([...partidas.at(-1), id]);
-  const dibujos = partidas.flatMap((respuestas) => buscarPregunta(respuestas).opciones.map(({ dibujo }) => dibujo));
-  expect(dibujos).toHaveLength(26);
-  for (const dibujo of dibujos) expect(NOMBRES).toContain(dibujo);
+it("cada pregunta tiene su escena, y cada respuesta, su dibujo", () => {
+  const respuestas = ["pc", "solo", "accion", "desafio", "meses", "real", "hasta40", "nivel", "ninguno", "igual"];
+  const partidas = [
+    { modo: "", respuestas: [] },
+    { modo: "largo", respuestas: ["nintendo"] },
+    ...[...respuestas, ""].map((_, i) => ({ modo: "largo", respuestas: respuestas.slice(0, i) })),
+  ];
+  for (const { escena, opciones } of partidas.map(buscarPregunta)) {
+    expect(ESCENAS).toHaveProperty(escena);
+    for (const { dibujo } of opciones) expect(NOMBRES).toContain(dibujo);
+  }
 });
