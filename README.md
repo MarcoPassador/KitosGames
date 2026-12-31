@@ -19,10 +19,10 @@ Las dos versiones están publicadas. El control "Versión 1.0 | 2.0", abajo a la
 | Compra | Guardaba nombre, apellido y email en la base | La orden lleva solo juegos y total |
 | Errores | Si la base falla, la página queda vacía | Avisa, reintenta o usa una copia del catálogo |
 | Recargar una página interna | Daba error 404 | Abre la misma página |
-| Imágenes de Inicio en escritorio | 6 MB | 0,3 MB |
+| Imágenes de Inicio en escritorio | 2,5 MB | 0,3 MB |
 | Herramientas | Create React App | Vite, tests e integración continua |
 
-La 1.0 se compila desde su código de 2022 sin tocarlo, con sus fallas, para que se vea la diferencia: por ejemplo, las portadas se pierden al entrar a una plataforma o a un juego. Al compilar cambian dos cosas: sus direcciones funcionan dentro de `/v1/`, también al recargar, y su compra ya no guarda nada. Usa versiones actuales de sus dependencias.
+La 1.0 se compila desde su código de 2022 sin tocarlo, para que se vea la diferencia. Al compilar cambian dos cosas: sus direcciones funcionan dentro de `/v1/`, también al recargar, y su compra ya no guarda nada. Usa versiones actuales de sus dependencias.
 
 ## Tecnologías
 React, React Router y Firebase, las del proyecto original. Se suman Vite, Vitest, Playwright y ESLint. El minijuego usa Canvas, sin framework.
@@ -56,7 +56,7 @@ Cada etapa se definió por escrito en la [especificación](docs/spec-actualizaci
 Cada cambio en `master` pasa por el lint, los tests y las pruebas de navegador. Si algo falla, no se publica.
 
 ## Uso
-Requiere Node.js 22.
+Requiere Node.js 26.
 
 ```bash
 npm install

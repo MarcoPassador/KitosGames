@@ -106,7 +106,7 @@ Cantidades, validación clara y una sola orden por compra. La orden no guarda da
 Las dos versiones publicadas con un switch, pruebas, README y publicación.
 
 - **Switch:** "Versión 1.0 | 2.0" en todas las páginas de las dos versiones. Lleva a la misma página en la otra; si no existe, a Inicio.
-- **1.0:** en `/v1/`, con el código de 2022 sin tocar, incluidas sus fallas. Al compilarla cambian dos cosas: la dirección base, para que funcione dentro de `/v1/`, y la compra.
+- **1.0:** en `/v1/`, con el código de 2022 sin tocar. Al compilarla cambian dos cosas: la dirección base, para que funcione dentro de `/v1/`, y la compra.
 - **Compra de la 1.0:** muestra el mismo mensaje, pero no guarda la orden. La original guardaba nombre, apellido y email.
 - **Datos de la 1.0:** sigue leyendo la colección `juegos`, que no se modifica.
 - **Catálogo en Firebase:** se carga con un comando que por defecto solo muestra lo que va a escribir. No borra nada ni toca otras colecciones.

@@ -21,6 +21,7 @@ test("la 1.0 se ve y vuelve a la 2.0", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Ver más" })).toHaveCount(4);
   await page.goto("v1/detalle/VNSZEP32pwiORjvjhto2");
   await expect(page.getByRole("heading", { name: "Elden Ring" })).toBeVisible();
+  await expect(page.getByAltText("portada")).toHaveJSProperty("naturalWidth", 400);
   await page.getByRole("navigation", { name: "Versión del sitio" }).getByRole("link", { name: "2.0" }).click();
   await expect(page).toHaveURL(/\/KitosGames\/detalle\/elden-ring$/);
 });

@@ -24,11 +24,6 @@ const CAMBIOS = {
     ["<BrowserRouter>", `<BrowserRouter basename='${BASE_V1}'>`],
     ["<Footer/>", "<Footer/><VersionV1/>"],
   ],
-  // Las rutas relativas de las portadas solo funcionaban en Inicio
-  "src/Components/Items/ItemlistContainer.js": [["img={item.img}", `img={'${BASE_V1}/' + item.img}`]],
-  "src/Components/Items/ItemDetailContainer.js": [
-    ["img={itemdet.img}", `img={itemdet.img && '${BASE_V1}/' + itemdet.img}`],
-  ],
   // La original guardaba nombre, apellido y email en la base
   "src/Components/Checkout/Checkout.js": [
     ["await addDoc(orderRef, orden)", "{ id: Math.random().toString(36).slice(2, 12) }"],

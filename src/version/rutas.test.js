@@ -31,6 +31,11 @@ describe("de la 1.0 a la 2.0", () => {
   );
 });
 
+it("un juego que la 1.0 no tenía lleva a Inicio", () => {
+  const conFicha = juegos.filter(({ id }) => enV1(`/detalle/${id}`) !== "").map(({ id }) => id);
+  expect(conFicha.sort()).toEqual(Object.values(FICHAS).sort());
+});
+
 it("las cuatro fichas de la 1.0 siguen en el catálogo", () => {
   const ids = juegos.map(({ id }) => id);
   expect(ids).toEqual(expect.arrayContaining(Object.values(FICHAS)));

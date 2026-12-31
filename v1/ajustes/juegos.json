@@ -5,7 +5,7 @@
     "category": "pc",
     "price": 5000,
     "stock": 7,
-    "img": "img/juego1.jpg",
+    "img": "/KitosGames/v1/img/juego1.jpg",
     "detail": "Adéntrate en una aventura compleja y desconocida en la que explorarás una impresionante versión alternativa de una historia clásica. Únete a Kratos en un profundo viaje de reflexión, crecimiento, violencia y el deseo de convertirse en un hombre mejor por su hijo. En un mundo de monstruos, dragones y dioses, el peso de la responsabilidad recae sobre tus hombros. Y cuando tu vida está marcada por la sangre y el caos, ¿Cómo puedes evitar los errores del pasado para proteger tu futuro?"
   },
   {
@@ -14,7 +14,7 @@
     "category": "xbox",
     "price": 7000,
     "stock": 15,
-    "img": "img/juego2.jpg",
+    "img": "/KitosGames/v1/img/juego2.jpg",
     "detail": "Álzate, Sinluz, y que la gracia te guíe para abrazar el poder del Círculo de Elden y encumbrarte como señor del Círculo en las Tierras Intermedias. Adentrate en un vasto mundo perfectamente conectado en el que los territorios abiertos estarán repletos de situaciones y mazmorras enormes con diseños complejos y tridimensionales. Mientras exploras, experimentarás el deleite de descubrir amenazas desconocidas y sobrecogedoras, y eso te haré sentir la emoción de la superación."
   },
   {
@@ -23,7 +23,7 @@
     "category": "ps4",
     "price": 6000,
     "stock": 11,
-    "img": "img/juego4.png",
+    "img": "/KitosGames/v1/img/juego4.png",
     "detail": "Únete a Aloy mientras desafía el Oeste Prohibido, una frontera majestuosa, aunque peligrosa, en la que se ocultan nuevas y misteriosas amenazas. Explora tierras remotas, enfréntate a máquinas más grandes e imponentes y descubre increíbles tribus en tu regreso a un futuro lejano en el mundo apocalíptico de Horizon. La tierra se muere. Las rugientes tormentas y una desolación imparable causan estragos entre lo que queda de la humanidad, unas cuantas tribus dispersas, mientras nuevas y temibles máquinas merodean por sus fronteras. La vida en la Tierra se enfrenta a una nueva extinción y nadie sabe por qué."
   },
   {
@@ -32,7 +32,7 @@
     "category": "pc",
     "price": 3800,
     "stock": 10,
-    "img": "img/juego3.png",
+    "img": "/KitosGames/v1/img/juego3.png",
     "detail": "Skyrim, ganador de más de 200 premios al \"Juego del año\", da vida a la fantasía épica con un nivel de detalle asombroso. Skyrim reinventa y revoluciona la fantasía épica de mundo abierto, y dota de vida a un completo mundo virtual listo para ser explorado como se desee. Juega con cualquier tipo de personaje que puedas imaginar y haz lo que quieras: el legendario libre albedrío, la narrativa y las aventuras de The Elder Scrolls se han materializado como nunca antes."
   }
 ]
