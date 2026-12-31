@@ -15,17 +15,37 @@
 
 .mapa_titulo {
     margin-bottom: 6px;
+    font-size: 29px;
 }
 
 .mapa_titulo .maquina_dato {
     margin-bottom: 4px;
 }
 
+.mapa_nota {
+    min-height: 3em;
+}
+
+.mapa_tuyos {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.mapa_saltar {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
 .mapa_podio {
     display: grid;
-    margin: 0 0 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
+}
+
+.mapa_podio[hidden] {
+    visibility: hidden;
 }
 
 .mapa_podio button {
@@ -87,10 +107,23 @@
     stroke-opacity: 0.35;
 }
 
+.cielo_zona {
+    opacity: calc(0.25 + var(--avance) * 0.75);
+    transition: opacity 0.3s;
+}
+
 .cielo_constelacion {
     stroke: var(--amarillo);
     stroke-width: 1.75;
     stroke-linecap: round;
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 0.6s;
+}
+
+.cielo-apagado .cielo_constelacion {
+    stroke-dashoffset: 1;
+    visibility: hidden;
+    transition: none;
 }
 
 .cielo_genero,
@@ -147,6 +180,10 @@
     box-shadow: 0 0 0 2px var(--texto);
 }
 
+.cielo-apagado .estrella[aria-current="true"] {
+    box-shadow: none;
+}
+
 .estrella:focus-visible {
     outline-offset: 2px;
 }
@@ -194,7 +231,7 @@
 
 .estrella:hover .estrella_nombre,
 .estrella:focus-visible .estrella_nombre,
-.cielo:not(:has(.estrella:hover, .estrella:focus-visible)) .estrella[aria-current="true"]:not([data-puesto]) .estrella_nombre {
+.cielo:not(.cielo-apagado, :has(.estrella:hover, .estrella:focus-visible)) .estrella[aria-current="true"]:not([data-puesto]) .estrella_nombre {
     visibility: visible;
 }
 
@@ -292,6 +329,10 @@
 }
 
 @media (min-width: 640px) {
+    .mapa_nota {
+        min-height: 0;
+    }
+
     .mapa_titulo {
         font-size: 40px;
     }

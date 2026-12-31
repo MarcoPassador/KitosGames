@@ -80,6 +80,30 @@ Un juego de 8 bits dentro de una máquina arcade. Un mago hace siete u once preg
 - **Accesibilidad:** las respuestas son botones reales. Con movimiento reducido no hay transiciones y el personaje llega al instante.
 - **Datos:** no usa servicios externos ni guarda nada de quien juega.
 
+### Mapa de juegos
+Al terminar el modo largo, debajo de la máquina, un mapa muestra todos los juegos de la tienda agrupados por género. Toma la idea de [Sky of Sound](https://skyofsound.com/).
+
+- **Cuándo aparece:** solo en el largo y después de abrir el cofre. El resultado tiene un botón que lleva hasta él.
+- **Estrellas:** una por juego. Cada género tiene su nombre, y las cuatro familias, su color. Las líneas finas unen juegos del mismo género; la cercanía entre géneros no significa nada.
+- **Brillo:** sale del mismo orden que usa el recomendador. Cuanto más arriba está un juego, más brilla.
+- **Estrella hueca:** ese juego no se puede jugar así, porque no está en la consola, no tiene esa forma de jugar o no hay stock. La ficha dice cuál es el motivo.
+- **Constelación:** los tres recomendados van numerados y unidos por una línea dorada. El nombre sale de lo que se busca y la dificultad: son 12.
+- **Encendido:** el cielo arranca apagado y suma una respuesta por vez, en unos 3 segundos y medio. Empieza cuando el mapa se ve. "Saltar", tocar una estrella o elegir una etiqueta lo terminan en el momento, y no vuelve a arrancar. Con movimiento reducido aparece ya encendido.
+- **Etiquetas:** un selector enciende los juegos con una de las 14 etiquetas, o todos por igual. Las etiquetas de la ficha hacen lo mismo.
+- **Ficha:** portada, género, año, precio, qué tiene de lo que se busca, etiquetas y el botón para ver el juego.
+- **Tamaños:** dos disposiciones, una ancha desde 768 px y otra alta para celular. Entre estrellas hay siempre 24 px o más.
+- **Teclado:** el cielo es una sola parada de tabulación. Con las flechas se pasa a la estrella más cercana hacia ese lado, y Enter la elige.
+- **Género nuevo:** si el catálogo suma un género que el mapa no conoce, sus juegos van a "Otros".
+- **Si falla:** el mapa se carga aparte. Si no llega, lo dice y la recomendación queda igual.
+- **Afuera:** zoom, arrastre, buscador y sonido, porque los 65 juegos entran en pantalla. También los juegos parecidos: casi un tercio de los pares no tenía sentido.
+
+| Archivo | Qué resuelve |
+|---|---|
+| `datos/mapa.js` | Lugar de cada estrella, zonas, etiquetas, nombres y motivos. Funciones puras |
+| `componentes/Mapa.jsx` | Qué se ve y qué juego está elegido |
+| `componentes/Cielo.jsx`, `PanelMapa.jsx` | Las estrellas y la ficha |
+| `utiles/useEncendido.js` | El encendido, paso a paso |
+
 ### Código del minijuego
 Usa Canvas y un motor propio, sin framework de juegos. Phaser, Excalibur o Kaplay suman entre 69 y 408 KB comprimidos para física, niveles y cámaras que acá no se usan, y las respuestas dejarían de ser botones de la página. Si el juego sumara enemigos, colisiones o niveles, convendría revisar esta decisión.
 
@@ -92,8 +116,8 @@ Usa Canvas y un motor propio, sin framework de juegos. Phaser, Excalibur o Kapla
 | `motor.js` | Une todo con la página: mide, repite cada cuadro y pinta |
 
 ### Pruebas
-- `npm test`: reglas del juego, dibujos y recomendador. Sobre las 6.480 partidas posibles controla que el primero cumpla lo que se busca, que casi nunca falle en más de un gusto y que ningún juego acapare las recomendaciones.
-- `npm run test:e2e`: una partida completa, el botón "Aceptar" y el link compartido, en computadora y celular. Usa la copia local del catálogo, no Firebase.
+- `npm test`: reglas del juego, dibujos, recomendador y mapa. Sobre las 6.480 partidas cortas y una muestra fija de 7.862 largas controla que el primero cumpla lo que se busca, que casi nunca falle en más de un gusto y que ningún juego acapare las recomendaciones. En el mapa, que ninguna estrella se encime con otra ni tape un nombre, y que con las flechas se llegue a todas.
+- `npm run test:e2e`: una partida corta que sigue en la larga, el botón "Aceptar", los links compartidos y el mapa, en computadora y celular. Usa la copia local del catálogo, no Firebase.
 - GitHub Actions corre lint, pruebas y compilación en cada cambio de `master` y en cada pull request.
 
 ## Etapa 5: carrito y compra

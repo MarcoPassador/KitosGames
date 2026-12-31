@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 import { FAMILIAS } from "../datos/familias";
 import { ETIQUETAS, nombrarConstelacion, tieneEtiqueta } from "../datos/mapa";
-import { GUSTOS } from "../datos/preguntas";
+import { contarRespuesta, GUSTOS } from "../datos/preguntas";
 import { ordenar } from "../datos/recomendador";
+import { useEncendido } from "../utiles/useEncendido";
 import Cielo from "./Cielo";
 import "./mapa.css";
 import PanelMapa from "./PanelMapa";
@@ -22,22 +23,43 @@ const Mapa = ({ juegos, respuestas }) => {
   const [ver, setVer] = useState("");
   const [elegido, setElegido] = useState(null);
   const cielo = useRef(null);
+  const pasos = respuestas.length + 1;
+  const [paso, terminar] = useEncendido(cielo, pasos);
+  const avance = paso / pasos;
 
   const ubicables = juegos.filter(({ traits, players }) => traits && players);
   const orden = ordenar(ubicables, respuestas);
   const podio = orden.slice(0, 3).map(({ juego }) => juego);
-  const puestos = new Map(orden.map(({ juego }, i) => [juego.id, i]));
+  const encendido = paso === pasos;
+  const parcial = encendido ? orden : ordenar(ubicables, respuestas.slice(0, paso));
+  const puestos = new Map(parcial.map(({ juego }, i) => [juego.id, i]));
   const juego = elegido ?? podio[0];
   const etiqueta = ETIQUETAS.find(({ clave }) => clave === ver);
 
   const iluminar = ({ id, traits }) => {
     if (ver === TODO) return LUZ_TODO;
     if (etiqueta) return LUZ_AFINIDAD[traits[etiqueta.grupo][etiqueta.valor] ?? 0];
-    return puestos.has(id) ? (1 - puestos.get(id) / orden.length) ** 2 : 0;
+    if (!puestos.has(id)) return 0;
+    return (1 - puestos.get(id) / parcial.length) ** 2 * avance;
+  };
+
+  const elegir = (otro) => {
+    terminar();
+    setElegido(otro);
+  };
+
+  const cambiarVer = (clave) => {
+    terminar();
+    setVer(clave);
+  };
+
+  const saltar = (evento) => {
+    evento.currentTarget.closest(".mapa").focus({ preventScroll: true });
+    terminar();
   };
 
   const verEtiqueta = (clave) => {
-    setVer(clave);
+    cambiarVer(clave);
     cielo.current.scrollIntoView({ block: "nearest" });
   };
 
@@ -47,13 +69,19 @@ const Mapa = ({ juegos, respuestas }) => {
         <div>
           <h2 className="titulo mapa_titulo">
             <span className="maquina_dato">Tu mapa de juegos</span>
-            {nombrarConstelacion(respuestas)}
+            {encendido ? nombrarConstelacion(respuestas) : "Armando tu cielo"}
           </h2>
-          <p role="status">{describir(ver, etiqueta, ubicables)}</p>
+          <p className="mapa_nota" role="status">
+            {encendido ? (
+              describir(ver, etiqueta, ubicables)
+            ) : (
+              <span aria-hidden="true">{contarRespuesta(respuestas, paso - 1)}</span>
+            )}
+          </p>
         </div>
         <div className="campo">
           <label htmlFor="mapa-ver">Qué estrellas brillan</label>
-          <select id="mapa-ver" value={ver} onChange={(evento) => setVer(evento.target.value)}>
+          <select id="mapa-ver" value={ver} onChange={(evento) => cambiarVer(evento.target.value)}>
             <option value="">Según tus respuestas</option>
             <option value={TODO}>Todas por igual</option>
             {GUSTOS.map(({ id, titulo }) => (
@@ -69,16 +97,23 @@ const Mapa = ({ juegos, respuestas }) => {
         </div>
       </div>
 
-      <ol className="mapa_podio" aria-label="Tu constelación">
-        {podio.map((otro, i) => (
-          <li key={otro.id}>
-            <button aria-current={otro === juego} onClick={() => setElegido(otro)}>
-              <span className="mapa_puesto">{i + 1}</span>
-              {otro.name}
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className="mapa_tuyos">
+        {!encendido && (
+          <button className="boton boton-linea mapa_saltar" onClick={saltar}>
+            Saltar
+          </button>
+        )}
+        <ol className="mapa_podio" aria-label="Tu constelación" hidden={!encendido}>
+          {podio.map((otro, i) => (
+            <li key={otro.id}>
+              <button aria-current={otro === juego} onClick={() => elegir(otro)}>
+                <span className="mapa_puesto">{i + 1}</span>
+                {otro.name}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div className="mapa_cuerpo">
         <Cielo
@@ -86,7 +121,8 @@ const Mapa = ({ juegos, respuestas }) => {
           juegos={ubicables}
           podio={podio}
           elegido={juego}
-          elegir={setElegido}
+          elegir={elegir}
+          avance={avance}
           iluminar={iluminar}
           estaHueca={({ id }) => !puestos.has(id)}
         />
@@ -100,7 +136,7 @@ const Mapa = ({ juegos, respuestas }) => {
         </ul>
         <PanelMapa
           juego={juego}
-          evaluado={orden[puestos.get(juego.id)]}
+          evaluado={orden.find((evaluado) => evaluado.juego === juego)}
           puesto={podio.indexOf(juego)}
           respuestas={respuestas}
           ver={ver}

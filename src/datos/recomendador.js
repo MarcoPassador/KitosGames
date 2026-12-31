@@ -41,22 +41,23 @@ const AFINAR = {
 const seJuegaEn = ({ platforms, without }, modo, consola) =>
   platforms.includes(consola) && !without?.[modo]?.includes(consola);
 
-// Todos los que se pueden jugar así, del mejor al peor
+// Todos los que se pueden jugar así, del mejor al peor. Acepta una partida a medio responder
 export const ordenar = (juegos, respuestas) => {
   const elegido = nombrar(respuestas);
   const { consola, jugadores } = elegido;
   const { consolas } = buscarCategoria(consola);
   const anterior = buscarPlataforma(consola)?.tambien;
-  const { maximo } = buscarOpcion("presupuesto", elegido.presupuesto);
+  const maximo = buscarOpcion("presupuesto", elegido.presupuesto)?.maximo ?? Infinity;
+  const gustos = GUSTOS.filter(({ id }) => elegido[id]);
   const afinar = Object.keys(AFINAR).filter((pregunta) => elegido[pregunta]);
 
   const evaluar = (juego) => {
-    const motivos = [buscarOpcion("jugadores", jugadores).motivo];
-    let puntos = PESO_MODO * PUNTOS[juego.players[jugadores]];
+    const motivos = jugadores ? [buscarOpcion("jugadores", jugadores).motivo] : [];
+    let puntos = jugadores ? PESO_MODO * PUNTOS[juego.players[jugadores]] : 0;
     let sobrante = 0;
     let fallas = 0;
 
-    for (const { id, peso } of GUSTOS) {
+    for (const { id, peso } of gustos) {
       const { [elegido[id]]: afinidad = 0, ...otras } = juego.traits[id];
       puntos += peso * PUNTOS[afinidad];
       sobrante += peso * sumar(otras);
@@ -80,7 +81,7 @@ export const ordenar = (juegos, respuestas) => {
   };
 
   return juegos
-    .filter(({ stock, traits, players }) => traits && stock > 0 && players[jugadores])
+    .filter(({ stock, traits, players }) => traits && stock > 0 && (!jugadores || players[jugadores]))
     .map(evaluar)
     .filter(({ versiones }) => versiones.length)
     .sort(

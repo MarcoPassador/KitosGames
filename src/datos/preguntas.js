@@ -161,6 +161,12 @@ export const nombrar = (respuestas) =>
 export const buscarOpcion = (pregunta, respuesta) =>
   PREGUNTAS.find(({ id }) => id === pregunta).opciones.find(({ id }) => id === respuesta);
 
+export const contarRespuesta = (respuestas, i) => {
+  const { id, titulo } = PREGUNTAS[i];
+  const { nombre } = id === "consola" ? buscarCategoria(respuestas[i]) : buscarOpcion(id, respuestas[i]);
+  return `${titulo} ${nombre}`;
+};
+
 const opcionesDe = ({ opciones, distintaDe }, respuestas) =>
   opciones.filter(({ id }) => !distintaDe || id !== nombrar(respuestas)[distintaDe]);
 

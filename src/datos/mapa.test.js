@@ -76,6 +76,16 @@ it("los tres primeros del orden son los recomendados", () => {
   expect(primeros.map(({ juego }) => juego.id)).toEqual(recomendar(juegos, LARGA).map(({ juego }) => juego.id));
 });
 
+it("se puede ordenar a medio responder, y un juego descartado no vuelve", () => {
+  let anteriores = juegos;
+  for (const i of LARGA.keys()) {
+    const quedan = ordenar(juegos, LARGA.slice(0, i + 1)).map(({ juego }) => juego);
+    expect(quedan.length).toBeGreaterThan(0);
+    expect(anteriores).toEqual(expect.arrayContaining(quedan));
+    anteriores = quedan;
+  }
+});
+
 it("cada etiqueta enciende algún juego", () => {
   expect(ETIQUETAS).toHaveLength(14);
   for (const etiqueta of ETIQUETAS) {

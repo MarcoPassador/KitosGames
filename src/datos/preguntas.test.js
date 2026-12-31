@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buscarPregunta, estaCompleta, leerPartida, recortarACorta, responder, SIN_EMPEZAR, volver } from "./preguntas";
+import {
+  buscarPregunta,
+  contarRespuesta,
+  estaCompleta,
+  leerPartida,
+  recortarACorta,
+  responder,
+  SIN_EMPEZAR,
+  volver,
+} from "./preguntas";
 
 const CORTA = ["playstation", "solo", "accion", "desafio", "semanas", "fantasia", "hasta40"];
 const LARGA = [...CORTA, "nivel", "ciencia", "nuevo", "pensar"];
@@ -74,5 +83,11 @@ describe("recorrido", () => {
   it("volver deshace una respuesta y, al principio, el modo", () => {
     expect(volver({ modo: "largo", respuestas: ["pc", "solo"] })).toEqual({ modo: "largo", respuestas: ["pc"] });
     expect(volver({ modo: "largo", respuestas: [] })).toEqual(SIN_EMPEZAR);
+  });
+
+  it("cuenta cada respuesta con su pregunta", () => {
+    expect(contarRespuesta(LARGA, 0)).toBe("¿Dónde vas a jugar? PlayStation");
+    expect(contarRespuesta(["switch2"], 0)).toBe("¿Dónde vas a jugar? Switch 2");
+    expect(contarRespuesta(LARGA, 10)).toBe("¿Qué preferís evitar? Pensar mucho");
   });
 });

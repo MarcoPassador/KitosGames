@@ -6,7 +6,8 @@ const FLECHAS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], Arrow
 
 const linea = (a, b) => `M${a.x} ${a.y}L${b.x} ${b.y}`;
 
-const Cielo = ({ ref, juegos, podio, elegido, elegir, iluminar, estaHueca }) => {
+const Cielo = ({ ref, juegos, podio, elegido, elegir, iluminar, estaHueca, avance }) => {
+  const encendido = avance === 1;
   const forma = FORMAS[useMedia("(min-width: 768px)") ? "ancha" : "alta"];
   const generos = useMemo(() => ubicar(juegos, forma), [juegos, forma]);
   const estrellas = generos.flatMap((genero) => genero.estrellas);
@@ -36,16 +37,16 @@ const Cielo = ({ ref, juegos, podio, elegido, elegir, iluminar, estaHueca }) => 
 
   return (
     <div
-      className="cielo"
+      className={encendido ? "cielo" : "cielo cielo-apagado"}
       ref={ref}
       role="group"
       aria-label="Estrellas. Con las flechas pasás de una a otra"
-      style={{ aspectRatio: `${forma.ancho} / ${forma.alto}` }}
+      style={{ aspectRatio: `${forma.ancho} / ${forma.alto}`, "--avance": avance }}
       onKeyDown={moverFoco}
     >
       <svg className="cielo_fondo" viewBox={`0 0 ${forma.ancho} ${forma.alto}`} aria-hidden="true">
         {ubicarZonas(forma).map(({ id, color, x, y, ancho, alto }) => (
-          <g key={id}>
+          <g key={id} className="cielo_zona">
             <radialGradient id={`zona-${id}`}>
               <stop offset="0" stopColor={color} stopOpacity="0.32" />
               <stop offset="0.5" stopColor={color} stopOpacity="0.16" />
@@ -57,7 +58,9 @@ const Cielo = ({ ref, juegos, podio, elegido, elegir, iluminar, estaHueca }) => 
         {generos.map(({ nombre, color, trazos }) => (
           <path key={nombre} className="cielo_trazos" stroke={color} d={trazos.map(([a, b]) => linea(a, b)).join("")} />
         ))}
-        <path className="cielo_constelacion" d={otras.map((otra) => linea(primera, otra)).join("")} />
+        {otras.map((otra) => (
+          <path key={otra.juego.id} className="cielo_constelacion" pathLength="1" d={linea(primera, otra)} />
+        ))}
       </svg>
       <ul>
         {generos.map((genero) => (
@@ -71,7 +74,7 @@ const Cielo = ({ ref, juegos, podio, elegido, elegir, iluminar, estaHueca }) => 
                   <button
                     className="estrella"
                     data-id={juego.id}
-                    data-puesto={podio.indexOf(juego) + 1 || undefined}
+                    data-puesto={(encendido && podio.indexOf(juego) + 1) || undefined}
                     data-hueca={estaHueca(juego) || undefined}
                     data-lado={x < forma.ancho / 3 ? "izquierda" : x > (forma.ancho * 2) / 3 ? "derecha" : undefined}
                     data-borde={y < 50 || undefined}

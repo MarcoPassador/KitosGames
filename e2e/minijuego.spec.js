@@ -80,7 +80,38 @@ test("el link largo abre su resultado", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Seguir con/ })).toHaveCount(0);
 });
 
+test.describe("encendido del mapa", () => {
+  const titulo = (page, name) => page.getByRole("region", { name: "Mapa de juegos" }).getByRole("heading", { name });
+
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install();
+    await page.goto(`jugar?modo=largo&respuestas=${LARGA}`);
+    await expect(titulo(page, "Armando tu cielo")).toBeVisible();
+    await page.clock.pauseAt(Date.now() + 60_000);
+  });
+
+  test("suma las respuestas de a una cuando el cielo se ve", async ({ page }) => {
+    const avanzarHasta = (elemento) =>
+      expect(async () => {
+        await page.clock.runFor(320);
+        await expect(elemento).toBeVisible({ timeout: 250 });
+      }).toPass({ intervals: [0] });
+
+    await page.getByRole("button", { name: "Ver tu mapa de juegos" }).click();
+    await avanzarHasta(page.getByText("¿Qué preferís evitar? Pensar mucho"));
+    await expect(titulo(page, "Armando tu cielo")).toBeVisible();
+    await avanzarHasta(titulo(page, "El Rayo Indomable"));
+  });
+
+  test("se puede saltar", async ({ page }) => {
+    await page.getByRole("button", { name: "Saltar" }).click();
+    await expect(titulo(page, "El Rayo Indomable")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Tu constelación" }).getByRole("button")).toHaveCount(3);
+  });
+});
+
 test("el mapa muestra los juegos por género y enciende etiquetas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`jugar?modo=largo&respuestas=${LARGA}`);
   const mapa = page.getByRole("region", { name: "Mapa de juegos" });
   await expect(mapa.getByRole("heading", { name: "El Rayo Indomable" })).toBeVisible();
