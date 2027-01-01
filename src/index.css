@@ -416,6 +416,10 @@ a.boton-agregado:hover {
     color: var(--amarillo);
 }
 
+.campo select:disabled {
+    opacity: 0.5;
+}
+
 .campo input::placeholder {
     color: var(--texto-suave);
     opacity: 1;
@@ -508,13 +512,14 @@ a.boton-agregado:hover {
     transform: translateX(-50%) rotate(-6deg);
 }
 
-.banner_portadas img {
+.banner_portadas > * {
     width: 120px;
     max-width: none;
+    background-color: var(--superficie);
     border-radius: 8px;
 }
 
-.banner_portadas img:nth-child(even) {
+.banner_portadas > :nth-child(even) {
     transform: translateY(24px);
 }
 
@@ -1422,7 +1427,7 @@ a.boton-agregado:hover {
         mask-image: linear-gradient(to right, transparent, black 45%);
     }
 
-    .banner_portadas img:first-child {
+    .banner_portadas > :first-child {
         display: none;
     }
 
@@ -1687,7 +1692,7 @@ a.boton-agregado:hover {
         grid-column: auto;
     }
 
-    .banner_portadas img {
+    .banner_portadas > * {
         width: 150px;
     }
 }

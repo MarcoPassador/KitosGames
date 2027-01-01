@@ -8,7 +8,7 @@ const CAMPOS = [
   { nombre: "email", etiqueta: "Email", type: "email", autoComplete: "email", validar: validarEmail },
 ];
 
-const FormularioCompra = ({ enviando, fallo, alEnviar }) => {
+const FormularioCompra = ({ cargando, enviando, fallo, alEnviar }) => {
   const [datos, setDatos] = useState({ nombre: "", apellido: "", email: "" });
   const [revisados, setRevisados] = useState([]);
 
@@ -42,8 +42,8 @@ const FormularioCompra = ({ enviando, fallo, alEnviar }) => {
           No pudimos confirmar tu orden. Tu carrito sigue guardado: volvé a intentar, no se va a duplicar.
         </p>
       )}
-      <button className="boton" disabled={enviando}>
-        {enviando ? "Enviando..." : "Confirmar compra"}
+      <button className="boton" disabled={cargando || enviando}>
+        {cargando ? "Cargando tu compra..." : enviando ? "Enviando..." : "Confirmar compra"}
       </button>
     </form>
   );

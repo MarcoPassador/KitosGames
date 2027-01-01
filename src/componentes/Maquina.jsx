@@ -17,6 +17,7 @@ import { usePartida } from "../utiles/usePartida";
 import { AvisoVacio } from "./Aviso";
 import ConJuegos from "./ConJuegos";
 import Escena from "./Escena";
+import { EsqueletoMapa, EsqueletoRecomendacion } from "./Esqueletos";
 import Guia from "./Guia";
 import Palanca from "./Palanca";
 import Pantalla from "./Pantalla";
@@ -64,11 +65,12 @@ const Maquina = () => {
   const apretadas = useRef(new Set());
   const ladoAnterior = useRef(0);
 
-  const lista = situacion === "listo";
   const { modo, respuestas } = partida;
   const completa = estaCompleta(partida);
   const clave = [modo, ...respuestas].join("-");
   const terminada = completa && cofre !== clave;
+  // Solo el resultado necesita el catálogo: se puede jugar mientras llega
+  const lista = !terminada || situacion === "listo";
   const sugeridos = terminada ? recomendar(juegos, respuestas) : [];
   const anterior = terminada && esLarga(partida) ? recomendar(juegos, recortarACorta(respuestas))[0]?.juego : null;
   const marcada = marca.clave === clave ? marca.indice : 0;
@@ -165,34 +167,34 @@ const Maquina = () => {
           ¿Qué juego hoy?
         </h1>
         <Pantalla juego={juego} className="maquina_pantalla">
-          <ConJuegos>
-            {!terminada && (
-              <Escena
-                clave={clave}
-                pregunta={buscarPregunta(partida)}
-                motorRef={motor}
-                pisada={pisada}
-                alPisar={setPisada}
-                alElegir={elegir}
-              />
-            )}
-            {juego && (
-              <Recomendacion
-                key={clave}
-                sugeridos={sugeridos}
-                plataforma={respuestas[0]}
-                anterior={anterior}
-                seguir={esLarga(partida) ? null : () => setPartida({ modo: "largo", respuestas })}
-                verMapa={conMapa ? verMapa : null}
-                marcada={marcada}
-                marcar={marcar}
-                refFoco={refFoco}
-              />
-            )}
-            {terminada && !juego && (
-              <AvisoVacio Titulo="h2">No quedan juegos para esa combinación</AvisoVacio>
-            )}
-          </ConJuegos>
+          {terminada ? (
+            <ConJuegos esqueleto={<EsqueletoRecomendacion />}>
+              {juego ? (
+                <Recomendacion
+                  key={clave}
+                  sugeridos={sugeridos}
+                  plataforma={respuestas[0]}
+                  anterior={anterior}
+                  seguir={esLarga(partida) ? null : () => setPartida({ modo: "largo", respuestas })}
+                  verMapa={conMapa ? verMapa : null}
+                  marcada={marcada}
+                  marcar={marcar}
+                  refFoco={refFoco}
+                />
+              ) : (
+                <AvisoVacio Titulo="h2">No quedan juegos para esa combinación</AvisoVacio>
+              )}
+            </ConJuegos>
+          ) : (
+            <Escena
+              clave={clave}
+              pregunta={buscarPregunta(partida)}
+              motorRef={motor}
+              pisada={pisada}
+              alPisar={setPisada}
+              alElegir={elegir}
+            />
+          )}
         </Pantalla>
         <div className="maquina_tablero">
           <Guia terminada={terminada} />
@@ -210,7 +212,7 @@ const Maquina = () => {
             ) : (
               <button
                 className="maquina_boton maquina_boton-principal"
-                disabled={!lista || terminada || pisada < 0}
+                disabled={terminada || pisada < 0}
                 onMouseDown={(evento) => evento.preventDefault()}
                 onClick={() => motor.current.espada()}
               >
@@ -239,7 +241,7 @@ const Maquina = () => {
       {conMapa && (
         <section className="mapa" aria-label="Mapa de juegos" ref={mapa} tabIndex={-1}>
           <Proteger key={clave} aviso="No pudimos mostrar el mapa.">
-            <Suspense fallback={<p>Cargando el mapa...</p>}>
+            <Suspense fallback={<EsqueletoMapa />}>
               <Mapa juegos={juegos} respuestas={respuestas} />
             </Suspense>
           </Proteger>

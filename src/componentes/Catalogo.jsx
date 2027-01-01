@@ -4,6 +4,7 @@ import { useJuegos } from "../contextos/JuegosContext";
 import { buscarCategoria, MARCAS } from "../datos/plataformas";
 import { simplificar } from "../utiles/formato";
 import { Aviso } from "./Aviso";
+import { EsqueletoCatalogo } from "./Esqueletos";
 import TarjetaJuego from "./TarjetaJuego";
 
 const PRECIOS = [
@@ -34,12 +35,12 @@ const filtrar = (juegos, { categoria, buscar, genero, rango, orden }) => {
   return orden ? visibles.sort(orden.comparar) : visibles;
 };
 
-const Selector = ({ nombre, valor, vacio, cambiar, children }) => {
+const Selector = ({ nombre, valor, vacio, cambiar, disabled, children }) => {
   const id = useId();
   return (
     <div className="campo">
       <label htmlFor={id}>{nombre}</label>
-      <select id={id} value={valor} onChange={(e) => cambiar(e.target.value)}>
+      <select id={id} value={valor} disabled={disabled} onChange={(e) => cambiar(e.target.value)}>
         <option value="">{vacio}</option>
         {children}
       </select>
@@ -50,7 +51,8 @@ const Selector = ({ nombre, valor, vacio, cambiar, children }) => {
 const Opcion = ({ id, nombre }) => <option value={id}>{nombre}</option>;
 
 const Catalogo = ({ categoria = "", tituloTarjeta }) => {
-  const { juegos } = useJuegos();
+  const { situacion, juegos } = useJuegos();
+  const cargando = situacion === "cargando";
   const { search } = useLocation();
   const navegar = useNavigate();
   const [parametros, setParametros] = useSearchParams();
@@ -107,6 +109,7 @@ const Catalogo = ({ categoria = "", tituloTarjeta }) => {
           nombre="Género"
           vacio="Todos"
           valor={genero}
+          disabled={cargando}
           cambiar={(valor) => cambiar("genero", valor)}
         >
           {generos.map((nombre) => (
@@ -135,9 +138,11 @@ const Catalogo = ({ categoria = "", tituloTarjeta }) => {
         </Selector>
       </div>
       <p className="catalogo_total" role="status">
-        {visibles.length === 1 ? "1 juego" : `${visibles.length} juegos`}
+        {cargando ? "Cargando juegos..." : visibles.length === 1 ? "1 juego" : `${visibles.length} juegos`}
       </p>
-      {visibles.length > 0 ? (
+      {cargando ? (
+        <EsqueletoCatalogo />
+      ) : visibles.length > 0 ? (
         <ul className="catalogo">
           {visibles.map((juego) => (
             <TarjetaJuego key={juego.id} juego={juego} Titulo={tituloTarjeta} />

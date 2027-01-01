@@ -1,16 +1,11 @@
 import { useJuegos } from "../contextos/JuegosContext";
 import { Aviso } from "./Aviso";
 
-const ConJuegos = ({ children }) => {
+// Sin esqueleto, el contenido resuelve por su cuenta qué mostrar mientras carga
+const ConJuegos = ({ esqueleto, children }) => {
   const { situacion, reintentar } = useJuegos();
 
-  if (situacion === "cargando") {
-    return (
-      <Aviso>
-        <p className="aviso_titulo">Cargando juegos...</p>
-      </Aviso>
-    );
-  }
+  if (situacion === "cargando" && esqueleto) return esqueleto;
 
   if (situacion === "error") {
     return (

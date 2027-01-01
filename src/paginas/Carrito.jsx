@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { AvisoVacio } from "../componentes/Aviso";
 import ConJuegos from "../componentes/ConJuegos";
+import { EsqueletoRenglones } from "../componentes/Esqueletos";
 import Renglon from "../componentes/Renglon";
 import { useCarrito } from "../contextos/CarritoContext";
 import { precio } from "../utiles/formato";
@@ -22,7 +23,7 @@ const Carrito = () => {
   return (
     <div className="angosto">
       <h1 className="titulo">Carrito de compras</h1>
-      <ConJuegos>
+      <ConJuegos esqueleto={items.length > 0 && <EsqueletoRenglones cantidad={items.length} />}>
         {quitado && (
           <div className="deshacer" key={quitado.texto}>
             <p role="status">{quitado.texto}</p>

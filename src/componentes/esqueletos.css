@@ -1,0 +1,85 @@
+.esqueleto {
+    pointer-events: none;
+}
+
+.esqueleto :is(.tarjeta_nombre, .ficha_nombre, .renglon_nombre, .recomendacion_nombre) {
+    line-height: 1.15;
+}
+
+.hueso {
+    display: block;
+    max-width: 100%;
+    background-color: var(--superficie);
+    border-radius: var(--radio);
+}
+
+.esqueleto .hueso:is(.boton, .cantidad) {
+    background-color: var(--superficie);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.esqueleto .hueso-linea {
+    position: relative;
+    background: none;
+}
+
+.hueso-linea::before {
+    content: "";
+    position: absolute;
+    inset: calc((1lh - 0.75em) / 2) 0;
+    background-color: var(--superficie);
+    border-radius: 4px;
+}
+
+.compra_resumen .hueso-linea::before {
+    background-color: rgb(63 106 108 / 0.5);
+}
+
+.esqueleto .total .hueso {
+    display: inline-block;
+}
+
+.hueso-boton {
+    width: 200px;
+}
+
+.hueso-mapa {
+    --pixel: 5px;
+    display: grid;
+    place-items: center;
+    height: 600px;
+    background-color: var(--pantalla);
+}
+
+.hueso.hueso-portada {
+    --pixel: 4px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    aspect-ratio: 2 / 3;
+    opacity: 1;
+}
+
+.hueso.hueso-portada:is(.renglon_portada, .recomendacion_sugerido) {
+    --pixel: 2px;
+}
+
+/* Termina antes de 5 segundos: los filtros ya se pueden usar mientras tanto */
+.hueso .dibujo {
+    opacity: 0.4;
+    mix-blend-mode: luminosity;
+    animation: latir 1.5s ease-in-out calc(var(--turno, 0) * 0.15s) 3;
+}
+
+@keyframes latir {
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@media (min-width: 1000px) {
+    .hueso.hueso-portada:is(.tarjeta_portada, .ficha_portada) {
+        --pixel: 5px;
+    }
+}

@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import { useJuegos } from "../contextos/JuegosContext";
 import Dibujo from "./Dibujo";
+import { EsqueletoBanner } from "./Esqueletos";
 import Portada from "./Portada";
 
 const Banner = () => {
-  const { juegos } = useJuegos();
+  const { situacion, juegos } = useJuegos();
 
   return (
     <section className="banner">
@@ -19,6 +20,7 @@ const Banner = () => {
         </Link>
       </div>
       <div className="banner_portadas">
+        {situacion === "cargando" && <EsqueletoBanner />}
         {juegos.slice(8, 13).map((juego) => (
           <Portada key={juego.id} juego={juego} tamanos="170px" />
         ))}

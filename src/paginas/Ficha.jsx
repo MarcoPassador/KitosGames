@@ -4,6 +4,7 @@ import { AvisoVacio } from "../componentes/Aviso";
 import BotonCarrito from "../componentes/BotonCarrito";
 import Cantidad from "../componentes/Cantidad";
 import ConJuegos from "../componentes/ConJuegos";
+import { EsqueletoFicha } from "../componentes/Esqueletos";
 import Pantalla from "../componentes/Pantalla";
 import Plataformas from "../componentes/Plataformas";
 import Portada from "../componentes/Portada";
@@ -65,7 +66,7 @@ const Ficha = () => {
 
   if (!juego) {
     return (
-      <ConJuegos>
+      <ConJuegos esqueleto={<EsqueletoFicha />}>
         <AvisoVacio Titulo="h1">No encontramos ese juego</AvisoVacio>
       </ConJuegos>
     );
