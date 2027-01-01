@@ -39,6 +39,7 @@ Cada etapa se definió por escrito en la [especificación](docs/spec-actualizaci
 7. **Carrito y compra.** Cantidades con tope de stock, errores debajo de cada campo y una sola orden por compra.
 8. **Cierre.** La 1.0 publicada junto a la 2.0, y publicación automática.
 9. **Modo largo y mapa.** Cuatro preguntas más y un mapa con todos los juegos por género. Antes de programarlo se probó con un prototipo, y de ahí salió qué dejar afuera.
+10. **Carga.** Mientras llega el catálogo, cada pantalla muestra su forma. Se compararon cuatro estilos y se midió que la página no salte al llegar los datos.
 
 ### Decisiones
 - **Motor propio para el minijuego:** se evaluaron Phaser, Excalibur y Kaplay. Suman entre 69 y 408 KB comprimidos para una sola pantalla con un personaje.

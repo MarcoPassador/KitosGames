@@ -19,7 +19,7 @@ Componentes ordenados, carrito que se conserva al recargar, y avisos de carga y 
 
 - **Orden:** `paginas` tiene una pantalla por dirección, `componentes` las piezas compartidas y `contextos` los juegos y el carrito.
 - **Juegos:** se piden una sola vez al entrar. Las categorías, las fichas y el carrito usan esa misma lista.
-- **Carga y error:** mientras llegan, lo dice. Si fallan o tardan más de 10 segundos, avisa y ofrece reintentar sin recargar la página.
+- **Carga y error:** mientras llegan, lo dice y muestra la forma de la página (etapa 7). Si fallan o tardan más de 10 segundos, avisa y ofrece reintentar sin recargar la página.
 - **Sin resultados:** una categoría vacía, un juego que no existe y un carrito vacío lo dicen y ofrecen volver a Inicio.
 - **Carrito:** se conserva al recargar y se comparte entre pestañas. Guarda solo juego y cantidad; nombre, precio y stock salen siempre del catálogo. Lo que ya no existe no se muestra, y la cantidad nunca supera el stock.
 - **Compra:** mientras se envía, el botón queda bloqueado. Si falla, avisa y conserva el carrito y los datos. Una orden que falló no se envía sola más tarde.
@@ -117,7 +117,7 @@ Usa Canvas y un motor propio, sin framework de juegos. Phaser, Excalibur o Kapla
 
 ### Pruebas
 - `npm test`: reglas del juego, dibujos, recomendador y mapa. Sobre las 6.480 partidas cortas y una muestra fija de 7.862 largas controla que el primero cumpla lo que se busca, que casi nunca falle en más de un gusto y que ningún juego acapare las recomendaciones. En el mapa, que ninguna estrella se encime con otra ni tape un nombre, y que con las flechas se llegue a todas.
-- `npm run test:e2e`: una partida corta que sigue en la larga, el botón "Aceptar", los links compartidos y el mapa, en computadora y celular. Usa la copia local del catálogo, no Firebase.
+- `npm run test:e2e`: una partida corta que sigue en la larga, el botón "Aceptar", los links compartidos, el mapa y la carga con el catálogo demorado, en computadora y celular. Usa la copia local del catálogo, no Firebase.
 - GitHub Actions corre lint, pruebas y compilación en cada cambio de `master` y en cada pull request.
 
 ## Etapa 5: carrito y compra
@@ -141,3 +141,13 @@ Las dos versiones publicadas con un switch, pruebas, README y publicación.
 - **Catálogo en Firebase:** se carga con un comando que por defecto solo muestra lo que va a escribir. No borra nada ni toca otras colecciones.
 - **Publicación:** GitHub Actions publica solo si pasan el lint, los tests y las pruebas de navegador.
 - **Al compartir:** ícono propio, y título, descripción e imagen para redes.
+
+## Etapa 7: carga
+Mientras llega el catálogo, cada pantalla muestra su forma en lugar de un cartel solo.
+
+- **Dónde:** Inicio, catálogo, ficha, carrito, resumen de la compra, resultado del minijuego y mapa.
+- **Forma:** usa las mismas clases que el contenido real, así ocupa casi el mismo lugar y la página no salta al llegar los datos.
+- **Aspecto:** bloques lisos y, en cada portada, un dibujo del minijuego en los tonos de la página.
+- **Movimiento:** los dibujos laten por turno y se detienen antes de los 5 segundos. Con movimiento reducido quedan quietos.
+- **Texto:** "Cargando..." siempre visible, y un solo aviso para lectores de pantalla.
+- **Lo que no depende del catálogo funciona enseguida:** buscar, jugar, completar los datos de la compra y ver el carrito vacío. El filtro de género espera, porque sus opciones salen del catálogo.
