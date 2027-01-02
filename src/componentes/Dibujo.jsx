@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { dibujo } from "../juego/pintor";
 
 const Dibujo = ({ nombre }) => {
   const lienzo = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const imagen = dibujo(nombre);
     const { current } = lienzo;
     current.width = imagen.width;
